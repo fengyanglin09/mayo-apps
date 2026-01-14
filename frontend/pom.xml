@@ -11,7 +11,7 @@
 
   </parent>
 
-  <artifactId>frontend</artifactId>
+  <artifactId>frontendold</artifactId>
   <name>frontend</name>
   <packaging>pom</packaging>
 
