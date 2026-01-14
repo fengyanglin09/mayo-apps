@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="20260114-01" author="m245951">
+        <createTable tableName="app_user">
+            <column computed="true" name="id"  type="bigserial">
+                <constraints primaryKey="true" primaryKeyName="pk_appuser"/>
+            </column>
+            <column computed="false" name="email_address" type="varchar(100)"/>
+            <column computed="false" name="lan_id" type="varchar(100)">
+                <constraints unique="true" uniqueConstraintName="unique_user_lanid"/>
+            </column>
+            <column computed="false" name="first_name" type="varchar(100)"/>
+            <column computed="false" name="last_name" type="varchar(100)"/>
+            <column computed="false" name="full_name" type="varchar(255)"/>
+            <column computed="false" name="version" type="int" defaultValue="0"/>
+            <column computed="false" name="access_date_time" type="timestamptz"/>
+            <column computed="false" name="department" type="varchar(255)"/>
+            <column computed="false" name="job_title" type="varchar(255)"/>
+            <column computed="false" name="photo" type="bytea"/>
+
+        </createTable>
+
+        <createTable tableName="app_user_role">
+            <column computed="true" name="id" type="bigserial">
+                <constraints primaryKey="true" primaryKeyName="pk_appuserrole"/>
+            </column>
+            <column computed="false" name="app_user_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_appuserrole_appuser" references="app_user(id)"/>
+            </column>
+            <column computed="false" name="role" type="varchar(25)"/>
+        </createTable>
+
+
+        <createTable tableName="user_access">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" primaryKeyName="pk_user_access"/>
+            </column>
+            <column computed="false" name="app_user_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_appuseraccess_appuser" references="app_user(id)"/>
+            </column>
+            <column computed="false" name="access_date_time" type="timestamptz"/>
+        </createTable>
+
+
+        <rollback>
+            <dropTable tableName="app_user_role"/>
+            <dropTable tableName="user_access"/>
+            <dropTable tableName="app_user"/>
+        </rollback>
+
+    </changeSet>
+
+
+
+
+</databaseChangeLog>
