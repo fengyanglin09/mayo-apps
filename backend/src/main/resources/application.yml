@@ -72,8 +72,13 @@ spring:
 
   jpa:
     hibernate:
+      ddl-auto: validate
       naming:
-        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: false  #flip to true only for debugging purpose
+    properties:
+      hibernate:
+        format_sql: true
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.xml
