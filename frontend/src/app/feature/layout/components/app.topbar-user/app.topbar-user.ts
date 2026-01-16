@@ -1,5 +1,4 @@
 import {AfterViewInit, ChangeDetectorRef, Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
-import {StyleClass} from 'primeng/styleclass';
 import {Avatar} from 'primeng/avatar';
 import {ButtonDirective} from 'primeng/button';
 import {Ripple} from 'primeng/ripple';
@@ -7,13 +6,11 @@ import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {AppSession} from '../../../../shared/models/appSession.model';
 import {AppConfigurationService} from '../../../../core/services/app-configuration';
 import {AppAuthenticationService} from '../../../../core/services/app-authentication';
-import {AppConfiguration} from '../../models/app.configuration.model';
 import {AppUser} from '../../../../shared/models/appUser.model';
 
 @Component({
   selector: '[app-topbar-user]',
   imports: [
-    StyleClass,
     Avatar,
     ButtonDirective,
     Ripple,

@@ -19,6 +19,7 @@ import {AppBreadcrumb} from '../../components/app.breadcrumb/app.breadcrumb';
     AppTopbar,
     AppSidebarMenu,
     AppEnvironmentRibbon,
+    AppBreadcrumb,
 
   ],
   templateUrl: './app.layout.html',

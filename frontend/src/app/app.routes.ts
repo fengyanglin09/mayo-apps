@@ -11,7 +11,8 @@ export const routes: Routes = [
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     children:[
-      {path: 'forms', component: RtuseForms, data: {breadcrumb: 'Showcase'}},
+      {path:'', redirectTo: 'forms/prioritization', pathMatch: 'full'},
+      {path: 'forms/:type', component: RtuseForms, data: {breadcrumb: 'forms'}},
     ]
   },
   {path: 'error', component: AppError},
