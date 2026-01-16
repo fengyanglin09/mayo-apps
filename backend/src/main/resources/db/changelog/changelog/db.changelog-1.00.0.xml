@@ -5,8 +5,8 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
 
     <changeSet id="20260114-01" author="m245951">
-        <createTable tableName="app_user">
-            <column computed="true" name="id"  type="bigserial">
+        <createTable tableName="app_user" schemaName="dbo">
+            <column autoIncrement="true" computed="false" name="id"  type="bigint">
                 <constraints primaryKey="true" primaryKeyName="pk_appuser"/>
             </column>
             <column computed="false" name="email_address" type="varchar(100)"/>
@@ -17,32 +17,32 @@
             <column computed="false" name="last_name" type="varchar(100)"/>
             <column computed="false" name="full_name" type="varchar(255)"/>
             <column computed="false" name="version" type="int" defaultValue="0"/>
-            <column computed="false" name="access_date_time" type="timestamptz"/>
+            <column computed="false" name="access_date_time" type="datetime2"/>
             <column computed="false" name="department" type="varchar(255)"/>
             <column computed="false" name="job_title" type="varchar(255)"/>
-            <column computed="false" name="photo" type="bytea"/>
+            <column computed="false" name="photo" type="varbinary(max)"/>
 
         </createTable>
 
-        <createTable tableName="app_user_role">
-            <column computed="true" name="id" type="bigserial">
+        <createTable tableName="app_user_role" schemaName="dbo">
+            <column autoIncrement="true" computed="false" name="id" type="bigint">
                 <constraints primaryKey="true" primaryKeyName="pk_appuserrole"/>
             </column>
             <column computed="false" name="app_user_id" type="bigint">
                 <constraints nullable="false" foreignKeyName="fk_appuserrole_appuser" references="app_user(id)"/>
             </column>
-            <column computed="false" name="role" type="varchar(25)"/>
+            <column computed="false" name="role" type="varchar(100)"/>
         </createTable>
 
 
-        <createTable tableName="user_access">
-            <column name="id" type="bigserial">
+        <createTable tableName="user_access" schemaName="dbo">
+            <column autoIncrement="true" computed="false" name="id" type="bigint">
                 <constraints primaryKey="true" primaryKeyName="pk_user_access"/>
             </column>
             <column computed="false" name="app_user_id" type="bigint">
                 <constraints nullable="false" foreignKeyName="fk_appuseraccess_appuser" references="app_user(id)"/>
             </column>
-            <column computed="false" name="access_date_time" type="timestamptz"/>
+            <column computed="false" name="access_date_time" type="datetime2"/>
         </createTable>
 
 

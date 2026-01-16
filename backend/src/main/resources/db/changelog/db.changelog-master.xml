@@ -13,8 +13,9 @@
     <property name="clobType" value="clob" dbms="mysql, oracle, mssql, mariadb, postgresql"/>
     <property name="uuidType" value="uuid" dbms="h2, mssql"/>
 
-    <include file="/db/changelog/changelog/db.changelog-1.00.0.xml" relativeToChangelogFile="false"/>
+   <include file="/db/changelog/changelog/db.changelog-0.00.0-baseline.xml" relativeToChangelogFile="false"/>
 
+   <include file="/db/changelog/changelog/db.changelog-1.00.0.xml" relativeToChangelogFile="false"/>
 
 
 </databaseChangeLog>

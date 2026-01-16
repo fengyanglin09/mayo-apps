@@ -59,20 +59,34 @@ spring:
           entra:
             issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
 
-  h2:
-    console:
-      enabled: true
-      path: /h2-console # Optional: Set the path for the H2 console - http://localhost:8080/h2-console
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console # Optional: Set the path for the H2 console - http://localhost:8080/h2-console
+#
+#  datasource:
+#    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password:
 
   datasource:
-    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    hikari:
+      connection-test-query: SELECT 1
+      minimum-idle: 20
+      maximum-pool-size: 60
+      pool-name: gfr-pool
+      idle-timeout: 10000
+    driver-class-name: net.sourceforge.jtds.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+
+    username: ${LANID}
+    password: ${LANPW}
+    url: jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: none
       naming:
         physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
     show-sql: false  #flip to true only for debugging purpose
@@ -82,4 +96,4 @@ spring:
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.xml
-    enabled: true
+    enabled: false

@@ -84,6 +84,17 @@
             <scope>runtime</scope>
         </dependency>
 
+<!--        <dependency>-->
+<!--            <groupId>com.microsoft.sqlserver</groupId>-->
+<!--            <artifactId>mssql-jdbc</artifactId>-->
+<!--            <scope>runtime</scope>-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>net.sourceforge.jtds</groupId>
+            <artifactId>jtds</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -207,13 +218,16 @@
                         <artifactId>liquibase-maven-plugin</artifactId>
                         <configuration>
                             <!--                            <url>jdbc:postgresql://localhost:5432/smash-webapp-d_db_secondary</url>-->
-                            <url>jdbc:postgresql://localhost:5432/spaa-dashboard-d_db</url>
+                            <url>jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true</url>
                             <username>${db-user}</username>
                             <password>${db-pass}</password>
+                            <changelogSchemaName>dbo</changelogSchemaName>
+                            <outputSchemas>dbo</outputSchemas>
                             <changeLogFile>db/changelog/db.changelog-master.xml</changeLogFile>
                             <migrationSqlOutputFile>target/liquibase/update-dev.sql</migrationSqlOutputFile>
                             <outputChangeLogFile>target/liquibase/migration-dev.xml</outputChangeLogFile>
-                            <diffTypes>functions</diffTypes>
+
+<!--                            <diffTypes>functions</diffTypes>-->
                             <!--                            <diffTypes>tables,views,columns,indexes,foreignkeys,primarykeys,sequences,functions,data</diffTypes>-->
                             <!--                            <clearCheckSums>true</clearCheckSums>-->
                             <!--                            <force>true</force>-->
