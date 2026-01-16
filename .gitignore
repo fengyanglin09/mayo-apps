@@ -1,3 +1,13 @@
 /.idea/
 /frontend/dist/*
 /frontend/node_modules/*
+
+/backend/src/main/resources/static/chunk-MHWY62NY.js
+/backend/src/main/resources/static/chunk-XKZSH2FN.js
+/backend/src/main/resources/static/main-KTYH5VAV.js
+/backend/src/main/resources/static/media/primeicons-4GST5W3O.woff2
+/backend/src/main/resources/static/media/primeicons-DHQU4SEP.svg
+/backend/src/main/resources/static/media/primeicons-GEFHGEHP.ttf
+/backend/src/main/resources/static/media/primeicons-P53SE5CV.woff
+/backend/src/main/resources/static/media/primeicons-RSSEDYLY.eot
+/backend/src/main/resources/static/styles-UFYL5OMV.css
