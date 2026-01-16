@@ -1,4 +1,4 @@
-import {AfterViewInit, ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
 import {StyleClass} from 'primeng/styleclass';
 import {Avatar} from 'primeng/avatar';
 import {ButtonDirective} from 'primeng/button';
@@ -26,6 +26,32 @@ import {AppUser} from '../../../../shared/models/appUser.model';
   styleUrl: './app.topbar-user.scss'
 })
 export class AppTopbarUser implements OnInit, AfterViewInit {
+
+  @ViewChild('userMenuRoot', { static: true }) userMenuRoot!: ElementRef<HTMLElement>;
+  @ViewChild('userMenuPanel', { static: true }) userMenuPanel!: ElementRef<HTMLElement>;
+
+  toggleUserMenu(event: MouseEvent) {
+    event.stopPropagation();
+
+    const panel = this.userMenuPanel.nativeElement;
+    panel.classList.toggle('hidden');
+  }
+
+  private hideUserMenu() {
+    this.userMenuPanel.nativeElement.classList.add('hidden');
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const root = this.userMenuPanel.nativeElement;
+    const target = event.target as Node;
+
+    // If click is outside the root wrapper, close it
+    if (!root.contains(target)) {
+      this.hideUserMenu();
+    }
+  }
+
   userMenuItems: any = [{label: 'Profile', icon: 'fa-solid fa-user', routerLink: ['/profile']}];
 
   appSession?: AppSession;

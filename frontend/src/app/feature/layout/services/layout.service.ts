@@ -188,7 +188,7 @@ export class LayoutService {
 
       return of({
         baseUrl: "",
-        applicationName: "MQML App",
+        applicationName: "RTUSE",
         environmentName: "Dev",
         environmentRibbonVisible: true,
         sessionMonitor: {
