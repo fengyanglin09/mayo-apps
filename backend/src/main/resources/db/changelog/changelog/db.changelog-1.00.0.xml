@@ -55,6 +55,267 @@
     </changeSet>
 
 
+    <changeSet id="20260117-1" author="m245951">
+        <createView viewName="form_view" schemaName="dbo">
+            <![CDATA[
+            SELECT
+                f.id,
+                CASE WHEN f.preliminaryId > 0 THEN 'Prelim' ELSE 'RTU' END AS [Type],
+                f.trackingNumber,
+                f.preliminaryId,
+                f.requestId,
+                f.submittedDt,
+                f.propSubDt,
+                f.testName,
+
+                Consultant.siteId     AS consultantSiteId,
+                Consultant.otherSite  AS consultantOtherSite,
+                Consultant.name       AS consultantName,
+                Consultant.lanId      AS consultantLanId,
+
+                Consultant2.siteId    AS consultant2SiteId,
+                Consultant2.otherSite AS consultant2OtherSite,
+                Consultant2.name      AS consultant2Name,
+                Consultant2.lanId     AS consultant2LanId,
+
+                Submitter.name        AS submitterName,
+                Submitter.lanId       AS submitterLanId,
+
+                LiaisonAssig.name     AS liaisonAssigName,
+                LiaisonAssig.lanId    AS liaisonAssigLanId,
+
+                f.regulatoryAssigned,
+                s.priorityId,
+
+                p.phaseDefId,
+                pd.phase,
+
+                -- Safe bit conversion (supports Y/N, 1/0, true/false); defaults to 0
+                CASE
+                    WHEN d.monitorApp IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), d.monitorApp)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS monitorApp,
+
+                CASE r.modstoExistingTest WHEN 1 THEN 'Mod' ELSE 'New' END AS TestType,
+                CASE r.sentOutsideMayo    WHEN 1 THEN 'Yes' ELSE 'No'  END AS SendOut,
+
+                d.relatedSearches,
+
+                CASE
+                    WHEN r.fdaApproved IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.fdaApproved)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS fdaApproved,
+
+                CASE
+                    WHEN r.pcrBasedTest IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.pcrBasedTest)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS pcrBasedTest,
+
+                CASE
+                    WHEN r.mlpaBasedTest IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.mlpaBasedTest)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS mlpaBasedTest,
+
+                CASE
+                    WHEN r.luminexPlatform IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.luminexPlatform)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS luminexPlatform,
+
+                r.regulatoryDueDt,
+                s.notes,
+
+                CASE
+                    WHEN reg.informedConsentNeeded IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), reg.informedConsentNeeded)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS informedConsentNeeded,
+
+                CASE
+                    WHEN reg.informedConsentCompleted IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), reg.informedConsentCompleted)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS informedConsentCompleted,
+
+                reg.productUseId,
+                f.analytes,
+                d.monitorAppDesc
+            FROM dbo.Form AS f
+                     JOIN dbo.Person AS Consultant
+                          ON Consultant.formId = f.id AND Consultant.type = 'Consultant'
+                     JOIN dbo.Person AS Submitter
+                          ON Submitter.formId = f.id AND Submitter.type = 'Submitter'
+                     LEFT JOIN dbo.Person AS Consultant2
+                               ON Consultant2.formId = f.id AND Consultant2.type = 'Consultant2'
+                     LEFT JOIN dbo.Person AS LiaisonAssig
+                               ON LiaisonAssig.formId = f.id AND LiaisonAssig.type = 'LiaisonAssig'
+                     LEFT JOIN dbo.Status AS s
+                               ON s.id = f.statusId
+
+            -- Latest Phase row for this status (replaces the big GROUP BY subquery)
+                     OUTER APPLY (
+                SELECT TOP (1)
+                    ph.phaseDefId,
+                    ph.updt_user,
+                    ph.updt_time,
+                    ph.phaseDesc
+                FROM dbo.Phase ph
+                WHERE ph.statusId = s.id
+                ORDER BY ph.updt_time DESC
+            ) AS p
+
+                     LEFT JOIN dbo.PhaseDef AS pd
+                               ON pd.id = p.phaseDefId
+                     LEFT JOIN dbo.Disposition AS d
+                               ON d.id = f.dispositionId
+                     LEFT JOIN dbo.Request AS r
+                               ON r.id = f.requestId
+                     LEFT JOIN dbo.Regulatory AS reg
+                               ON reg.id = r.regulatoryId;
+                        GO
+            ]]>
+        </createView>
+
+        <rollback>
+            <dropView viewName="form_view"/>
+        </rollback>
+
+    </changeSet>
+
+    <changeSet id="1768684203146-1" author="m245951">
+        <createView viewName="k_form_view" schemaName="dbo">
+            <![CDATA[
+            SELECT
+                f.id,
+                CASE WHEN f.preliminaryId > 0 THEN 'Prelim' ELSE 'RTU' END AS [Type],
+                f.trackingNumber,
+                f.preliminaryId,
+                f.requestId,
+                f.submittedDt,
+                f.propSubDt,
+                f.testName,
+
+                Consultant.name  AS consultantName,
+                Consultant.lanId AS consultantLanId,
+
+                Consultant2.name  AS consultant2Name,
+                Consultant2.lanId AS consultant2LanId,
+
+                Submitter.name  AS submitterName,
+                Submitter.lanId AS submitterLanId,
+
+                LiaisonAssig.name  AS liaisonAssigName,
+                LiaisonAssig.lanId AS liaisonAssigLanId,
+
+                f.regulatoryAssigned,
+                s.priorityId,
+
+                p.phaseDefId,
+                pd.phase,
+
+                -- Safe bit conversion (supports Y/N, 1/0, TRUE/FALSE). Defaults to 0.
+                CASE
+                    WHEN d.monitorApp IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), d.monitorApp)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS monitorApp,
+
+                CASE r.modstoExistingTest WHEN 1 THEN 'Mod' ELSE 'New' END AS TestType,
+                CASE r.sentOutsideMayo    WHEN 1 THEN 'Yes' ELSE 'No'  END AS SendOut,
+
+                d.relatedSearches,
+
+                CASE
+                    WHEN r.fdaApproved IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.fdaApproved)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS fdaApproved,
+
+                CASE
+                    WHEN r.pcrBasedTest IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.pcrBasedTest)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS pcrBasedTest,
+
+                CASE
+                    WHEN r.mlpaBasedTest IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.mlpaBasedTest)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS mlpaBasedTest,
+
+                CASE
+                    WHEN r.luminexPlatform IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), r.luminexPlatform)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS luminexPlatform,
+
+                r.regulatoryDueDt,
+                s.notes,
+
+                CASE
+                    WHEN reg.informedConsentNeeded IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), reg.informedConsentNeeded)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS informedConsentNeeded,
+
+                CASE
+                    WHEN reg.informedConsentCompleted IS NULL THEN CONVERT(bit, 0)
+                    WHEN UPPER(LTRIM(RTRIM(CONVERT(varchar(10), reg.informedConsentCompleted)))) IN ('1','Y','YES','T','TRUE') THEN CONVERT(bit, 1)
+                    ELSE CONVERT(bit, 0)
+                        END AS informedConsentCompleted,
+
+                reg.productUseId,
+                f.analytes,
+                d.monitorAppDesc
+            FROM dbo.Form AS f
+            JOIN dbo.Person AS Consultant
+                ON Consultant.formId = f.id
+               AND Consultant.type = 'Consultant'
+            JOIN dbo.Person AS Submitter
+                ON Submitter.formId = f.id
+               AND Submitter.type = 'Submitter'
+            LEFT JOIN dbo.Person AS Consultant2
+                ON Consultant2.formId = f.id
+               AND Consultant2.type = 'Consultant2'
+            LEFT JOIN dbo.Person AS LiaisonAssig
+                ON LiaisonAssig.formId = f.id
+               AND LiaisonAssig.type = 'LiaisonAssig'
+            LEFT JOIN dbo.Status AS s
+                ON s.id = f.statusId
+
+            -- Latest Phase row for this Status
+            OUTER APPLY (
+                SELECT TOP (1)
+                    ph.phaseDefId,
+                    ph.updt_user,
+                    ph.updt_time,
+                    ph.phaseDesc
+                FROM dbo.Phase ph
+                WHERE ph.statusId = s.id
+                ORDER BY ph.updt_time DESC, ph.id DESC
+            ) AS p
+
+            LEFT JOIN dbo.PhaseDef AS pd
+                ON pd.id = p.phaseDefId
+            LEFT JOIN dbo.Disposition AS d
+                ON d.id = f.dispositionId
+            LEFT JOIN dbo.Request AS r
+                ON r.id = f.requestId
+            LEFT JOIN dbo.Regulatory AS reg
+                ON reg.id = r.regulatoryId;
+            GO
+            ]]>
+        </createView>
+
+        <rollback>
+            <dropView viewName="k_form_view"/>
+        </rollback>
+
+    </changeSet>
 
 
 </databaseChangeLog>
