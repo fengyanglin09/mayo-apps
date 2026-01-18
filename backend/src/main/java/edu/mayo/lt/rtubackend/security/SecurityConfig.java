@@ -1,0 +1,64 @@
+package edu.mayo.lt.rtubackend.security;
+
+
+import edu.mayo.lt.rtubackend.security.authenticationHandler.OAuth2LoginSuccessHandler;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+//        http.securityMatcher(); // to limit security filter to specific request patterns if needed
+
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                              "/favicon.ico",
+                                // Angular build outputs
+                                "/*.js", "/*.css", "/*.woff2", "/*.woff", "/*.ttf", "/*.png", "/*.svg",
+                                // Optional for assets folder
+                                "/assets/**", "/static/**"
+                        ).permitAll()
+                        .requestMatchers(
+                                "/appAuthenticate",
+                                "/appLogin"
+                        ).permitAll()
+
+                        .anyRequest()
+                        .fullyAuthenticated()
+                        //.hasAnyRole("EDITOR", "ADMIN", "USER") // restrict all other endpoints to authenticated users with specific roles
+                )
+                .oauth2Login(oauth -> oauth
+                        .loginPage("/appAuthenticate")//this prevents default login page showing up
+                        .successHandler(oAuth2LoginSuccessHandler))
+                .formLogin(AbstractHttpConfigurer::disable) // Disable form login
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/") //specifies where the user is redirected after a successful logout (e.g., /).
+                        .logoutUrl("/appLogout") //defines the endpoint that triggers the logout process (e.g., /appLogout). When a user accesses this URL, Spring Security logs them out.
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                )
+                .exceptionHandling(exception -> exception.accessDeniedPage("/appAccessdenied"))
+                .sessionManagement(session -> session
+                        .maximumSessions(1)
+                        .maxSessionsPreventsLogin(false) // allows new login, invalidates old session, otherwise, user cannot login again if max is reached
+                        .expiredUrl("/appLogin?session-expired") // redirect to Angular route instead of sending 401
+                )
+                // Disable CSRF since Angular handles it client-side
+                .csrf(AbstractHttpConfigurer::disable);
+
+        return http.build();
+    }
+}

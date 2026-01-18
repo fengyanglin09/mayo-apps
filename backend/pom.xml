@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>edu.mayo.lt.sptap</groupId>
+        <artifactId>spaa-rtuse</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+
+    <artifactId>backend</artifactId>
+    <name>backend</name>
+    <description>backend</description>
+
+    <packaging>war</packaging>
+
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+    <dependencies>
+
+        <dependency>
+            <groupId>edu.mayo.lt.sptap</groupId>
+            <artifactId>spap-common-sdk-core</artifactId>
+            <version>1.0.0b20251208034832</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jooq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-liquibase</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+<!--        <dependency>-->
+<!--            <groupId>tools.jackson.core</groupId>-->
+<!--            <artifactId>jackson-databind</artifactId>-->
+<!--            <version>3.0.3</version>-->
+<!--            <scope>compile</scope>-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+<!--        <dependency>-->
+<!--            <groupId>com.microsoft.sqlserver</groupId>-->
+<!--            <artifactId>mssql-jdbc</artifactId>-->
+<!--            <scope>runtime</scope>-->
+<!--        </dependency>-->
+
+        <dependency>
+            <groupId>net.sourceforge.jtds</groupId>
+            <artifactId>jtds</artifactId>
+            <version>1.3.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+
+        <finalName>spaa-rtuse</finalName>
+
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+            </resource>
+        </resources>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+            </plugin>
+
+
+            <!--            // this plugin copies static resources to the output directory-->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-static</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}/src/main/resources/static</directory>
+                                    <filtering>false</filtering>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--            The repackage goal makes your WAR executable with embedded Tomcat.-->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+<!--                <version>${spring.boot.version}</version>-->
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Add Generated Sources to Compilation -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src/main/generated</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+
+
+        </plugins>
+    </build>
+
+    <profiles>
+
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.liquibase</groupId>
+                        <artifactId>liquibase-maven-plugin</artifactId>
+                        <configuration>
+                            <!--                            <url>jdbc:postgresql://localhost:5432/smash-webapp-d_db_secondary</url>-->
+                            <url>jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true</url>
+                            <username>${db-user}</username>
+                            <password>${db-pass}</password>
+                            <changelogSchemaName>dbo</changelogSchemaName>
+                            <outputSchemas>dbo</outputSchemas>
+                            <changeLogFile>db/changelog/db.changelog-master.xml</changeLogFile>
+                            <migrationSqlOutputFile>target/liquibase/update-dev.sql</migrationSqlOutputFile>
+                            <outputChangeLogFile>target/liquibase/migration-dev.xml</outputChangeLogFile>
+
+<!--                            <diffTypes>functions</diffTypes>-->
+                            <!--                            <diffTypes>tables,views,columns,indexes,foreignkeys,primarykeys,sequences,functions,data</diffTypes>-->
+                            <!--                            <clearCheckSums>true</clearCheckSums>-->
+                            <!--                            <force>true</force>-->
+                            <!--                            <changeSetAuthor>m245951</changeSetAuthor>-->
+                            <!--                            <changeSetId>20250919-5</changeSetId>-->
+                        </configuration>
+                    </plugin>
+
+
+
+                    <!-- jOOQ Code Generation from Database -->
+                    <plugin>
+                        <groupId>org.jooq</groupId>
+                        <artifactId>jooq-codegen-maven</artifactId>
+
+                        <configuration>
+                            <jdbc>
+                                <driver>net.sourceforge.jtds.jdbc.Driver</driver>
+                                <url>jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true</url>
+                                <user>${db-user}</user>
+                                <password>${db-pass}</password>
+                            </jdbc>
+
+                            <generator>
+                                <database>
+                                    <name>org.jooq.meta.jdbc.JDBCDatabase</name>
+                                    <inputSchema>dbo</inputSchema>
+                                    <includes>.*</includes>
+                                    <excludes>databasechangelog|databasechangeloglock</excludes>
+                                </database>
+
+                                <target>
+                                    <packageName>edu.mayo.lt.generated.jooq</packageName>
+                                    <directory>src/main/generated</directory>
+                                    <clean>true</clean>
+                                </target>
+                            </generator>
+                        </configuration>
+                    </plugin>
+
+
+
+
+                </plugins>
+
+            </build>
+        </profile>
+
+        <profile>
+            <id>test</id>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.liquibase</groupId>
+                        <artifactId>liquibase-maven-plugin</artifactId>
+                        <configuration>
+                            <url>jdbc:postgresql://localhost:5432/spaa-dashboard-t_db</url>
+                            <username>${db-user}</username>
+                            <password>${db-pass}</password>
+                            <changeLogFile>db/changelog/db.changelog-master.xml</changeLogFile>
+                            <migrationSqlOutputFile>target/liquibase/update-test.sql</migrationSqlOutputFile>
+                        </configuration>
+                    </plugin>
+
+
+                    <!-- jOOQ Code Generation from Database -->
+                    <plugin>
+                        <groupId>org.jooq</groupId>
+                        <artifactId>jooq-codegen-maven</artifactId>
+                        <version>3.19.1</version>
+
+                        <executions>
+                            <execution>
+                                <id>jooq-codegen</id>
+                                <phase>none</phase> <!-- Don't run automatically, only manually -->
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+
+                        <configuration>
+                            <jdbc>
+                                <driver>org.postgresql.Driver</driver>
+                                <url>jdbc:postgresql://localhost:5432/spaa-dashboard-t_db</url>
+                                <user>${db-user}</user>
+                                <password>${db-pass}</password>
+                            </jdbc>
+                            <generator>
+                                <database>
+                                    <name>org.jooq.meta.postgres.PostgresDatabase</name>
+                                    <inputSchema>public</inputSchema>
+                                    <includes>.*</includes>
+                                    <excludes>databasechangelog|databasechangeloglock</excludes>
+                                </database>
+                                <target>
+                                    <packageName>edu.mayo.lt.sptap.generated.jooq</packageName>
+                                    <directory>src/main/generated/jooq</directory>
+                                    <clean>true</clean>
+                                </target>
+                                <generate>
+                                    <pojos>true</pojos>
+                                    <pojosEqualsAndHashCode>true</pojosEqualsAndHashCode>
+                                    <pojosToString>true</pojosToString>
+                                    <javaTimeTypes>true</javaTimeTypes>
+                                    <fluentSetters>true</fluentSetters>
+                                </generate>
+                            </generator>
+                        </configuration>
+                    </plugin>
+
+                </plugins>
+
+            </build>
+        </profile>
+
+    </profiles>
+
+</project>

@@ -1,0 +1,209 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>edu.mayo.lt.sptap</groupId>
+    <artifactId>spaa-rtuse</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+    <name>spaa-rtuse</name>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.1</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <modules>
+        <module>frontend</module>
+        <module>backend</module>
+    </modules>
+
+
+    <properties>
+        <revision>1.0.0</revision>
+        <java.version>17</java.version>
+        <spring.boot.version>4.0.1</spring.boot.version>
+        <flatten.plugin.version>1.7.3</flatten.plugin.version>
+        <microsoft-graph>6.50.0</microsoft-graph>
+        <azure-identity>1.15.4</azure-identity>
+        <spring-cloud-azure-dependencies>5.23.0</spring-cloud-azure-dependencies>
+        <com.google.cloud>7.4.1</com.google.cloud>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.azure.spring</groupId>
+                <artifactId>spring-cloud-azure-dependencies</artifactId>
+                <version>${spring-cloud-azure-dependencies}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <!-- Include the sdk as a dependency -->
+                <groupId>com.microsoft.graph</groupId>
+                <artifactId>microsoft-graph</artifactId>
+                <!--x-release-please-start-version-->
+                <version>${microsoft-graph}</version>
+                <!--x-release-please-end-->
+            </dependency>
+
+            <dependency>
+                <!-- This dependency is only needed if you are using a TokenCredential object for authentication -->
+                <groupId>com.azure</groupId>
+                <artifactId>azure-identity</artifactId>
+                <version>${azure-identity}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.google.cloud</groupId>
+                <artifactId>spring-cloud-gcp-dependencies</artifactId>
+                <version>${com.google.cloud}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>flatten-maven-plugin</artifactId>
+                    <version>${flatten.plugin.version}</version>
+                    <executions>
+                        <!-- Flatten before install/deploy -->
+                        <execution>
+                            <id>flatten</id>
+                            <phase>process-resources</phase>
+                            <goals>
+                                <goal>flatten</goal>
+                            </goals>
+                            <configuration>
+                                <!-- Flatten mode that resolves parents/dependencies -->
+                                <flattenMode>resolveCiFriendliesOnly</flattenMode>
+
+                                <!-- 🟢 Automatically replace the original pom.xml -->
+                                <updatePomFile>true</updatePomFile>
+                            </configuration>
+                        </execution>
+
+                        <!-- Clean up on mvn clean -->
+                        <execution>
+                            <id>flatten.clean</id>
+                            <phase>clean</phase>
+                            <goals>
+                                <goal>clean</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+
+
+                <!--                this ensures that all the modules use the same Java version-->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <release>${java.version}</release>
+                        <encoding>UTF-8</encoding>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>1.18.32</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.3.0</version>
+                    <configuration>
+                        <archive>
+                            <manifest>
+                                <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                            </manifest>
+                        </archive>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.3.1</version>
+                    <configuration>
+                        <encoding>UTF-8</encoding>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.jooq</groupId>
+                    <artifactId>jooq-codegen-maven</artifactId>
+                    <version>3.19.29</version>
+
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.jooq</groupId>
+                            <artifactId>jooq-codegen</artifactId>
+                            <version>3.19.29</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.jooq</groupId>
+                            <artifactId>jooq-meta</artifactId>
+                            <version>3.19.29</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.jooq</groupId>
+                            <artifactId>jooq-meta-extensions</artifactId>
+                            <version>3.19.29</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>net.sourceforge.jtds</groupId>
+                            <artifactId>jtds</artifactId>
+                            <version>1.3.1</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>GBSCAD</id>
+            <url>https://pkgs.dev.azure.com/mclm/_packaging/GBSCAD/maven/v1</url>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>GBSCAD</id>
+            <url>https://pkgs.dev.azure.com/mclm/_packaging/GBSCAD/maven/v1</url>
+        </pluginRepository>
+    </pluginRepositories>
+
+
+
+</project>

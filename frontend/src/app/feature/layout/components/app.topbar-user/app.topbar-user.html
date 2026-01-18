@@ -1,0 +1,95 @@
+<!--<div #userMenuRoot class="user-menu-root">-->
+  <a
+    #userMenuRoot
+    type="button"
+    class="user-menu-trigger"
+    (click)="toggleUserMenu($event)"
+  >
+    <p-avatar
+      [image]="userPhotoUrl ?? 'assets/images/user.png'"
+      shape="circle"
+    ></p-avatar>
+  </a>
+
+
+  <div
+    #userMenuPanel
+    class="hidden user-profile-container"
+  >
+    <ul class="list-none p-0 m-0">
+      <li class="user-profile">
+        <p-avatar
+          [image]="userPhotoUrl ?? 'assets/images/user.png'"
+          class="role-avatar p-mr-2"
+          size="xlarge"
+          shape="circle"
+        ></p-avatar>
+
+        <span class="user-details">
+          <div class="basic-info">
+            <div class="name">{{ appSession?.user?.fullName }}</div>
+            <div class="job-title">{{ appSession?.user?.jobTitle }}</div>
+            <div class="department">{{ appSession?.user?.department }}</div>
+
+            <div class="btn-edit" *ngIf="appSession?.isSupportUser">
+              <button
+                pButton
+                pRipple
+                type="button"
+                class="p-button-rounded p-button-outlined p-button-sm"
+                icon="fa fa-user-edit"
+                [style]="{ color: '#337ab7' }"
+              ></button>
+            </div>
+          </div>
+
+          <div class="roles">
+            <span *ngFor="let role of appSession?.user?.roles" class="role-pill">
+              {{ role }}
+            </span>
+          </div>
+        </span>
+      </li>
+
+      <li class="environment">
+        <a
+          class="cursor-pointer flex items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2"
+          pRipple
+          (click)="appConfiguration.configuration.environmentRibbonVisible =
+            !appConfiguration.configuration.environmentRibbonVisible"
+        >
+          <i
+            class="fa mr-2"
+            [ngClass]="{
+              'fa-eye success': appConfiguration.configuration.environmentRibbonVisible,
+              'fa-eye-slash danger': !appConfiguration.configuration.environmentRibbonVisible
+            }"
+          ></i>
+          <span>Environment Ribbon</span>
+        </a>
+      </li>
+
+      <li>
+        <a
+          class="cursor-pointer flex items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2"
+          pRipple
+          (click)="appConfiguration.clearCache()"
+        >
+          <i class="fa mr-2 fa-solid fa-broom text-primary-700"></i>
+          <span>Clear Application Cache</span>
+        </a>
+      </li>
+
+      <li>
+        <a
+          class="cursor-pointer flex items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2"
+          pRipple
+          (click)="logout()"
+        >
+          <i class="pi pi-power-off mr-2"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+<!--</div>-->
