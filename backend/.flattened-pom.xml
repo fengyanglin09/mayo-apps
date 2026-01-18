@@ -93,6 +93,7 @@
         <dependency>
             <groupId>net.sourceforge.jtds</groupId>
             <artifactId>jtds</artifactId>
+            <version>1.3.1</version>
         </dependency>
 
         <dependency>
@@ -242,40 +243,6 @@
                     <plugin>
                         <groupId>org.jooq</groupId>
                         <artifactId>jooq-codegen-maven</artifactId>
-                        <version>3.19.29</version>
-
-                        <dependencies>
-                            <!-- REQUIRED: contains org.jooq.meta.sqlserver.SQLServerDatabase -->
-                            <dependency>
-                                <groupId>org.jooq</groupId>
-                                <artifactId>jooq-meta</artifactId>
-                                <version>3.19.29</version>
-                            </dependency>
-
-                            <!-- REQUIRED: generator internals (safe to include explicitly) -->
-                            <dependency>
-                                <groupId>org.jooq</groupId>
-                                <artifactId>jooq-codegen</artifactId>
-                                <version>3.19.29</version>
-                            </dependency>
-
-                            <!-- Your SQL Server JDBC driver -->
-                            <dependency>
-                                <groupId>net.sourceforge.jtds</groupId>
-                                <artifactId>jtds</artifactId>
-                                <version>1.3.1</version>
-                            </dependency>
-                        </dependencies>
-
-                        <executions>
-                            <execution>
-                                <id>jooq-codegen</id>
-                                <phase>none</phase>
-                                <goals>
-                                    <goal>generate</goal>
-                                </goals>
-                            </execution>
-                        </executions>
 
                         <configuration>
                             <jdbc>
@@ -287,7 +254,7 @@
 
                             <generator>
                                 <database>
-                                    <name>org.jooq.meta.sqlserver.SQLServerDatabase</name>
+                                    <name>org.jooq.meta.jdbc.JDBCDatabase</name>
                                     <inputSchema>dbo</inputSchema>
                                     <includes>.*</includes>
                                     <excludes>databasechangelog|databasechangeloglock</excludes>
@@ -298,17 +265,10 @@
                                     <directory>src/main/generated</directory>
                                     <clean>true</clean>
                                 </target>
-
-                                <generate>
-                                    <pojos>true</pojos>
-                                    <pojosEqualsAndHashCode>true</pojosEqualsAndHashCode>
-                                    <pojosToString>true</pojosToString>
-                                    <javaTimeTypes>true</javaTimeTypes>
-                                    <fluentSetters>true</fluentSetters>
-                                </generate>
                             </generator>
                         </configuration>
                     </plugin>
+
 
 
 
