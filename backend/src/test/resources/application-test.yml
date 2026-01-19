@@ -1,0 +1,39 @@
+
+spring:
+
+  datasource:
+    hikari:
+      connection-test-query: SELECT 1
+      minimum-idle: 20
+      maximum-pool-size: 60
+      pool-name: gfr-pool
+      idle-timeout: 10000
+    driver-class-name: net.sourceforge.jtds.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+
+    username: ${LANID}
+    password: ${LANPW}
+    url: jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true
+
+  jooq:
+    sql-dialect: default
+
+  security:
+    oauth2:
+      client:
+        registration:
+          entra:        # you can name it "azure" or "entra"
+            client-id: ${AZURE_CLIENT_ID}
+            client-secret: ${AZURE_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            #            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+              - offline_access  #this is what tells Azure AD to issue a refresh token.
+        #              - User.Read
+        #              - Group.Read.All
+        provider:
+          entra:
+            issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0

@@ -33,23 +33,43 @@ public record PageResponse<T>(
         List<T> items,
         PageMeta meta
 ) {
+
+    public record Sort(
+            String sortBy,
+            String sortOrder // 'asc' | 'desc'
+    ){}
+
+    public record Filter(
+            String field,
+            String value
+    ){}
+
     public record PageMeta(
             int page,          // 0-based
             int size,
             long totalItems,
             int totalPages,
             boolean hasNext,
-            boolean hasPrevious
+            boolean hasPrevious,
+            List<Sort> sorts,
+            List<Filter> filters
     ) {}
 
-    public static <T> PageResponse<T> of(List<T> items, int page, int size, long totalItems) {
+    public static <T> PageResponse<T> of(
+            List<T> items,
+            int page,
+            int size,
+            long totalItems,
+            List<Sort> sorts,
+            List<Filter> filters
+            ) {
         int totalPages = size <= 0 ? 0 : (int) Math.ceil((double) totalItems / (double) size);
         boolean hasPrevious = page > 0;
         boolean hasNext = page + 1 < totalPages;
 
         return new PageResponse<>(
                 items,
-                new PageMeta(page, size, totalItems, totalPages, hasNext, hasPrevious)
+                new PageMeta(page, size, totalItems, totalPages, hasNext, hasPrevious, sorts, filters)
         );
     }
 }

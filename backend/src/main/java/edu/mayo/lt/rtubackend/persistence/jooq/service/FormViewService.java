@@ -30,12 +30,17 @@ public class FormViewService {
     public FormViewService(FormViewRepository formViewRepository) {
         this.formViewRepository = formViewRepository;
 
-        List<FormViewRepository.FormViewRow> forms = this.formViewRepository.findAllFormsByPhaseAndType(WAITING_FOR_PRIORITIZATION_PHASE, RTU_FORM);
-
-        PageResponse<FormViewRepository.FormViewRow> forms1 = this.formViewRepository.findPaginatedFormsByPhaseAndType(WAITING_FOR_PRIORITIZATION_PHASE, RTU_FORM, 1, 10);
-
-        int i = 0;
+//        List<FormViewRepository.FormViewRow> forms = this.formViewRepository.findAllFormsByPhaseAndType(WAITING_FOR_PRIORITIZATION_PHASE, RTU_FORM);
+//
+//        PageResponse<FormViewRepository.FormViewRow> forms1 = this.formViewRepository.findPaginatedFormsByPhaseAndType(WAITING_FOR_PRIORITIZATION_PHASE, RTU_FORM, 1, 10);
+//
+//        int i = 0;
     }
+
+
+//    public PageResponse<FormViewRepository.FormViewRow> getFormViewsByPhaseAndTypePaginated(String phasePattern, String formType, int page, int size) {
+//        return formViewRepository.findPaginatedFormsByPhaseAndType(phasePattern, formType, page, size);
+//    }
 
 
 }

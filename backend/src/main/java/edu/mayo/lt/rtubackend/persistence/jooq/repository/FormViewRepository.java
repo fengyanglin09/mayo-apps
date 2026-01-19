@@ -2,6 +2,8 @@ package edu.mayo.lt.rtubackend.persistence.jooq.repository;
 
 
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
+import edu.mayo.lt.rtubackend.persistence.jooq.util.JooqFilterUtils;
+import edu.mayo.lt.rtubackend.persistence.jooq.util.JooqSortUtils;
 import lombok.RequiredArgsConstructor;
 import org.jooq.*;
 import org.jooq.Record;
@@ -9,8 +11,10 @@ import org.jooq.impl.DSL;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import static edu.mayo.lt.generated.jooq.tables.FormView.FORM_VIEW;
 import static org.jooq.impl.DSL.*;
@@ -129,23 +133,48 @@ public class FormViewRepository {
     }
 
 
-    public PageResponse<FormViewRow> findPaginatedFormsByPhaseAndType(
-            String phase,
-            String type,
+
+
+    public PageResponse<FormViewRow> findPaginatedForms(
             int page,
-            int size
+            int size,
+            List<PageResponse.Sort> sorts,
+            List<PageResponse.Filter> filters
     ) {
-        if (phase == null || phase.isBlank() || type == null || type.isBlank() || size <= 0 || page < 0) {
-            return PageResponse.of(List.of(), page, size, 0);
+        // normalize inputs
+        sorts = Objects.requireNonNullElse(sorts, List.of());
+        filters = Objects.requireNonNullElse(filters, List.of());
+
+        if (size <= 0 || page < 0) {
+            return PageResponse.of(List.of(), page, size, 0L, sorts, filters);
         }
 
         final int offset = page * size;
-        final int fromRn = offset + 1; //from row number
-        final int toRn = offset + size; // to row number
+        final int fromRn = offset + 1;
+        final int toRn = offset + size;
 
-        final Condition condition = FORM_VIEW.PHASE.eq(phase)
-                .and(FORM_VIEW.TYPE.eq(type));
+        // ---- allow-lists (recommended; adjust to your API) ----
+        final Set<String> allowedFilterFields = Set.of(
+                "phase", "type", "trackingNumber", "testName",
+                "priorityId", "requestId", "preliminaryId",
+                "consultantLanId", "submitterLanId",
+                "monitorApp", "fdaApproved",
+                "propSubDt", "submittedDt"
+        );
 
+        final Set<String> allowedSortFields = Set.of(
+                "propSubDt", "submittedDt", "trackingNumber",
+                "priorityId", "phase", "type", "testName"
+        );
+
+        // ---- build WHERE condition from filters ----
+        final Condition condition = JooqFilterUtils.andAll(
+                FORM_VIEW,
+                filters,
+                allowedFilterFields
+        );
+
+        // ---- count ----
         final Long totalItemsObj = dslContext
                 .selectCount()
                 .from(FORM_VIEW)
@@ -155,32 +184,38 @@ public class FormViewRepository {
         final long totalItems = totalItemsObj == null ? 0L : totalItemsObj;
 
         if (totalItems == 0L) {
-            return PageResponse.of(List.of(), page, size, 0);
+            return PageResponse.of(List.of(), page, size, 0L, sorts, filters);
         }
 
-        // SQL Server-friendly "NULLS LAST":
-        // ORDER BY (propSubDt IS NULL) ASC, propSubDt DESC, id DESC
-        final SortField<Integer> propSubDtNullsLast =
-                when(FORM_VIEW.PROPSUBDT.isNull(), inline(1))
-                        .otherwise(inline(0))
-                        .asc();
+        // ---- build ORDER BY (compound sorts) ----
+        // Default order if no sorts provided: propSubDt desc (nulls last)
+        List<SortField<?>> defaultOrder = new ArrayList<>();
+        defaultOrder.addAll(JooqSortUtils.defaultNullsLastDesc(FORM_VIEW.PROPSUBDT));
 
+        final List<SortField<?>> orderBy = JooqSortUtils.toOrderBy(
+                FORM_VIEW,
+                sorts,
+                allowedSortFields,
+                JooqSortUtils.NullsPolicy.LAST,
+                defaultOrder,
+                FORM_VIEW.ID.desc() // stable paging tie-breaker
+        );
+
+        // ---- SQL Server paging using ROW_NUMBER ----
         final Field<Integer> RN = field(name("rn"), Integer.class);
 
-        final Select<Record> numbered = dslContext
+        final Table<?> numbered = dslContext
                 .select(
-                        rowNumber().over(orderBy(
-                                propSubDtNullsLast,
-                                FORM_VIEW.PROPSUBDT.desc(),
-                                FORM_VIEW.ID.desc()
-                        )).as("rn"),
+                        rowNumber().over(orderBy(orderBy)).as("rn"),
                         FORM_VIEW.asterisk()
                 )
                 .from(FORM_VIEW)
-                .where(condition);
+                .where(condition)
+                .asTable("x");
 
+        // ---- fetch page ----
         List<FormViewRow> items = dslContext
-                .selectFrom(numbered.asTable("x"))
+                .selectFrom(numbered)
                 .where(RN.between(fromRn, toRn))
                 .orderBy(RN.asc())
                 .fetch(r -> new FormViewRow(
@@ -227,9 +262,7 @@ public class FormViewRepository {
                         r.get(FORM_VIEW.MONITORAPPDESC)
                 ));
 
-        return PageResponse.of(items, page, size, totalItems);
+        return PageResponse.of(items, page, size, totalItems, sorts, filters);
     }
-
-
 
 }
