@@ -105,6 +105,11 @@ public class FormView extends TableImpl<FormViewRecord> {
     public final TableField<FormViewRecord, Long> CONSULTANTSITEID = createField(DSL.name("consultantSiteId"), SQLDataType.BIGINT, this, "");
 
     /**
+     * The column <code>dbo.form_view.consultantSiteName</code>.
+     */
+    public final TableField<FormViewRecord, String> CONSULTANTSITENAME = createField(DSL.name("consultantSiteName"), SQLDataType.VARCHAR(100), this, "");
+
+    /**
      * The column <code>dbo.form_view.consultantOtherSite</code>.
      */
     public final TableField<FormViewRecord, String> CONSULTANTOTHERSITE = createField(DSL.name("consultantOtherSite"), SQLDataType.VARCHAR(100), this, "");
@@ -123,6 +128,11 @@ public class FormView extends TableImpl<FormViewRecord> {
      * The column <code>dbo.form_view.consultant2SiteId</code>.
      */
     public final TableField<FormViewRecord, Long> CONSULTANT2SITEID = createField(DSL.name("consultant2SiteId"), SQLDataType.BIGINT, this, "");
+
+    /**
+     * The column <code>dbo.form_view.consultant2SiteName</code>.
+     */
+    public final TableField<FormViewRecord, String> CONSULTANT2SITENAME = createField(DSL.name("consultant2SiteName"), SQLDataType.VARCHAR(100), this, "");
 
     /**
      * The column <code>dbo.form_view.consultant2OtherSite</code>.

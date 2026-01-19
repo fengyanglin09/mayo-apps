@@ -168,325 +168,353 @@ public class FormViewRecord extends TableRecordImpl<FormViewRecord> {
     }
 
     /**
+     * Setter for <code>dbo.form_view.consultantSiteName</code>.
+     */
+    public void setConsultantsitename(String value) {
+        set(9, value);
+    }
+
+    /**
+     * Getter for <code>dbo.form_view.consultantSiteName</code>.
+     */
+    public String getConsultantsitename() {
+        return (String) get(9);
+    }
+
+    /**
      * Setter for <code>dbo.form_view.consultantOtherSite</code>.
      */
     public void setConsultantothersite(String value) {
-        set(9, value);
+        set(10, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultantOtherSite</code>.
      */
     public String getConsultantothersite() {
-        return (String) get(9);
+        return (String) get(10);
     }
 
     /**
      * Setter for <code>dbo.form_view.consultantName</code>.
      */
     public void setConsultantname(String value) {
-        set(10, value);
+        set(11, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultantName</code>.
      */
     public String getConsultantname() {
-        return (String) get(10);
+        return (String) get(11);
     }
 
     /**
      * Setter for <code>dbo.form_view.consultantLanId</code>.
      */
     public void setConsultantlanid(String value) {
-        set(11, value);
+        set(12, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultantLanId</code>.
      */
     public String getConsultantlanid() {
-        return (String) get(11);
+        return (String) get(12);
     }
 
     /**
      * Setter for <code>dbo.form_view.consultant2SiteId</code>.
      */
     public void setConsultant2siteid(Long value) {
-        set(12, value);
+        set(13, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultant2SiteId</code>.
      */
     public Long getConsultant2siteid() {
-        return (Long) get(12);
+        return (Long) get(13);
+    }
+
+    /**
+     * Setter for <code>dbo.form_view.consultant2SiteName</code>.
+     */
+    public void setConsultant2sitename(String value) {
+        set(14, value);
+    }
+
+    /**
+     * Getter for <code>dbo.form_view.consultant2SiteName</code>.
+     */
+    public String getConsultant2sitename() {
+        return (String) get(14);
     }
 
     /**
      * Setter for <code>dbo.form_view.consultant2OtherSite</code>.
      */
     public void setConsultant2othersite(String value) {
-        set(13, value);
+        set(15, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultant2OtherSite</code>.
      */
     public String getConsultant2othersite() {
-        return (String) get(13);
+        return (String) get(15);
     }
 
     /**
      * Setter for <code>dbo.form_view.consultant2Name</code>.
      */
     public void setConsultant2name(String value) {
-        set(14, value);
+        set(16, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultant2Name</code>.
      */
     public String getConsultant2name() {
-        return (String) get(14);
+        return (String) get(16);
     }
 
     /**
      * Setter for <code>dbo.form_view.consultant2LanId</code>.
      */
     public void setConsultant2lanid(String value) {
-        set(15, value);
+        set(17, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.consultant2LanId</code>.
      */
     public String getConsultant2lanid() {
-        return (String) get(15);
+        return (String) get(17);
     }
 
     /**
      * Setter for <code>dbo.form_view.submitterName</code>.
      */
     public void setSubmittername(String value) {
-        set(16, value);
+        set(18, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.submitterName</code>.
      */
     public String getSubmittername() {
-        return (String) get(16);
+        return (String) get(18);
     }
 
     /**
      * Setter for <code>dbo.form_view.submitterLanId</code>.
      */
     public void setSubmitterlanid(String value) {
-        set(17, value);
+        set(19, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.submitterLanId</code>.
      */
     public String getSubmitterlanid() {
-        return (String) get(17);
+        return (String) get(19);
     }
 
     /**
      * Setter for <code>dbo.form_view.liaisonAssigName</code>.
      */
     public void setLiaisonassigname(String value) {
-        set(18, value);
+        set(20, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.liaisonAssigName</code>.
      */
     public String getLiaisonassigname() {
-        return (String) get(18);
+        return (String) get(20);
     }
 
     /**
      * Setter for <code>dbo.form_view.liaisonAssigLanId</code>.
      */
     public void setLiaisonassiglanid(String value) {
-        set(19, value);
+        set(21, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.liaisonAssigLanId</code>.
      */
     public String getLiaisonassiglanid() {
-        return (String) get(19);
+        return (String) get(21);
     }
 
     /**
      * Setter for <code>dbo.form_view.regulatoryAssigned</code>.
      */
     public void setRegulatoryassigned(Boolean value) {
-        set(20, value);
+        set(22, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.regulatoryAssigned</code>.
      */
     public Boolean getRegulatoryassigned() {
-        return (Boolean) get(20);
+        return (Boolean) get(22);
     }
 
     /**
      * Setter for <code>dbo.form_view.priorityId</code>.
      */
     public void setPriorityid(Long value) {
-        set(21, value);
+        set(23, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.priorityId</code>.
      */
     public Long getPriorityid() {
-        return (Long) get(21);
+        return (Long) get(23);
     }
 
     /**
      * Setter for <code>dbo.form_view.phaseDefId</code>.
      */
     public void setPhasedefid(Long value) {
-        set(22, value);
+        set(24, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.phaseDefId</code>.
      */
     public Long getPhasedefid() {
-        return (Long) get(22);
+        return (Long) get(24);
     }
 
     /**
      * Setter for <code>dbo.form_view.phase</code>.
      */
     public void setPhase(String value) {
-        set(23, value);
+        set(25, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.phase</code>.
      */
     public String getPhase() {
-        return (String) get(23);
+        return (String) get(25);
     }
 
     /**
      * Setter for <code>dbo.form_view.monitorApp</code>.
      */
     public void setMonitorapp(Boolean value) {
-        set(24, value);
+        set(26, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.monitorApp</code>.
      */
     public Boolean getMonitorapp() {
-        return (Boolean) get(24);
+        return (Boolean) get(26);
     }
 
     /**
      * Setter for <code>dbo.form_view.TestType</code>.
      */
     public void setTesttype(String value) {
-        set(25, value);
+        set(27, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.TestType</code>.
      */
     public String getTesttype() {
-        return (String) get(25);
+        return (String) get(27);
     }
 
     /**
      * Setter for <code>dbo.form_view.SendOut</code>.
      */
     public void setSendout(String value) {
-        set(26, value);
+        set(28, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.SendOut</code>.
      */
     public String getSendout() {
-        return (String) get(26);
+        return (String) get(28);
     }
 
     /**
      * Setter for <code>dbo.form_view.relatedSearches</code>.
      */
     public void setRelatedsearches(String value) {
-        set(27, value);
+        set(29, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.relatedSearches</code>.
      */
     public String getRelatedsearches() {
-        return (String) get(27);
+        return (String) get(29);
     }
 
     /**
      * Setter for <code>dbo.form_view.fdaApproved</code>.
      */
     public void setFdaapproved(Boolean value) {
-        set(28, value);
+        set(30, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.fdaApproved</code>.
      */
     public Boolean getFdaapproved() {
-        return (Boolean) get(28);
+        return (Boolean) get(30);
     }
 
     /**
      * Setter for <code>dbo.form_view.pcrBasedTest</code>.
      */
     public void setPcrbasedtest(Boolean value) {
-        set(29, value);
+        set(31, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.pcrBasedTest</code>.
      */
     public Boolean getPcrbasedtest() {
-        return (Boolean) get(29);
+        return (Boolean) get(31);
     }
 
     /**
      * Setter for <code>dbo.form_view.mlpaBasedTest</code>.
      */
     public void setMlpabasedtest(Boolean value) {
-        set(30, value);
+        set(32, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.mlpaBasedTest</code>.
      */
     public Boolean getMlpabasedtest() {
-        return (Boolean) get(30);
+        return (Boolean) get(32);
     }
 
     /**
      * Setter for <code>dbo.form_view.luminexPlatform</code>.
      */
     public void setLuminexplatform(Boolean value) {
-        set(31, value);
+        set(33, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.luminexPlatform</code>.
      */
     public Boolean getLuminexplatform() {
-        return (Boolean) get(31);
+        return (Boolean) get(33);
     }
 
     /**
@@ -499,7 +527,7 @@ public class FormViewRecord extends TableRecordImpl<FormViewRecord> {
      */
     @Deprecated
     public void setRegulatoryduedt(Object value) {
-        set(32, value);
+        set(34, value);
     }
 
     /**
@@ -512,91 +540,91 @@ public class FormViewRecord extends TableRecordImpl<FormViewRecord> {
      */
     @Deprecated
     public Object getRegulatoryduedt() {
-        return get(32);
+        return get(34);
     }
 
     /**
      * Setter for <code>dbo.form_view.notes</code>.
      */
     public void setNotes(String value) {
-        set(33, value);
+        set(35, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.notes</code>.
      */
     public String getNotes() {
-        return (String) get(33);
+        return (String) get(35);
     }
 
     /**
      * Setter for <code>dbo.form_view.informedConsentNeeded</code>.
      */
     public void setInformedconsentneeded(Boolean value) {
-        set(34, value);
+        set(36, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.informedConsentNeeded</code>.
      */
     public Boolean getInformedconsentneeded() {
-        return (Boolean) get(34);
+        return (Boolean) get(36);
     }
 
     /**
      * Setter for <code>dbo.form_view.informedConsentCompleted</code>.
      */
     public void setInformedconsentcompleted(Boolean value) {
-        set(35, value);
+        set(37, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.informedConsentCompleted</code>.
      */
     public Boolean getInformedconsentcompleted() {
-        return (Boolean) get(35);
+        return (Boolean) get(37);
     }
 
     /**
      * Setter for <code>dbo.form_view.productUseId</code>.
      */
     public void setProductuseid(Long value) {
-        set(36, value);
+        set(38, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.productUseId</code>.
      */
     public Long getProductuseid() {
-        return (Long) get(36);
+        return (Long) get(38);
     }
 
     /**
      * Setter for <code>dbo.form_view.analytes</code>.
      */
     public void setAnalytes(String value) {
-        set(37, value);
+        set(39, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.analytes</code>.
      */
     public String getAnalytes() {
-        return (String) get(37);
+        return (String) get(39);
     }
 
     /**
      * Setter for <code>dbo.form_view.monitorAppDesc</code>.
      */
     public void setMonitorappdesc(String value) {
-        set(38, value);
+        set(40, value);
     }
 
     /**
      * Getter for <code>dbo.form_view.monitorAppDesc</code>.
      */
     public String getMonitorappdesc() {
-        return (String) get(38);
+        return (String) get(40);
     }
 
     // -------------------------------------------------------------------------
@@ -613,7 +641,7 @@ public class FormViewRecord extends TableRecordImpl<FormViewRecord> {
     /**
      * Create a detached, initialised FormViewRecord
      */
-    public FormViewRecord(Long id, String type, String trackingnumber, Long preliminaryid, Long requestid, Object submitteddt, Object propsubdt, String testname, Long consultantsiteid, String consultantothersite, String consultantname, String consultantlanid, Long consultant2siteid, String consultant2othersite, String consultant2name, String consultant2lanid, String submittername, String submitterlanid, String liaisonassigname, String liaisonassiglanid, Boolean regulatoryassigned, Long priorityid, Long phasedefid, String phase, Boolean monitorapp, String testtype, String sendout, String relatedsearches, Boolean fdaapproved, Boolean pcrbasedtest, Boolean mlpabasedtest, Boolean luminexplatform, Object regulatoryduedt, String notes, Boolean informedconsentneeded, Boolean informedconsentcompleted, Long productuseid, String analytes, String monitorappdesc) {
+    public FormViewRecord(Long id, String type, String trackingnumber, Long preliminaryid, Long requestid, Object submitteddt, Object propsubdt, String testname, Long consultantsiteid, String consultantsitename, String consultantothersite, String consultantname, String consultantlanid, Long consultant2siteid, String consultant2sitename, String consultant2othersite, String consultant2name, String consultant2lanid, String submittername, String submitterlanid, String liaisonassigname, String liaisonassiglanid, Boolean regulatoryassigned, Long priorityid, Long phasedefid, String phase, Boolean monitorapp, String testtype, String sendout, String relatedsearches, Boolean fdaapproved, Boolean pcrbasedtest, Boolean mlpabasedtest, Boolean luminexplatform, Object regulatoryduedt, String notes, Boolean informedconsentneeded, Boolean informedconsentcompleted, Long productuseid, String analytes, String monitorappdesc) {
         super(FormView.FORM_VIEW);
 
         setId(id);
@@ -625,10 +653,12 @@ public class FormViewRecord extends TableRecordImpl<FormViewRecord> {
         setPropsubdt(propsubdt);
         setTestname(testname);
         setConsultantsiteid(consultantsiteid);
+        setConsultantsitename(consultantsitename);
         setConsultantothersite(consultantothersite);
         setConsultantname(consultantname);
         setConsultantlanid(consultantlanid);
         setConsultant2siteid(consultant2siteid);
+        setConsultant2sitename(consultant2sitename);
         setConsultant2othersite(consultant2othersite);
         setConsultant2name(consultant2name);
         setConsultant2lanid(consultant2lanid);
