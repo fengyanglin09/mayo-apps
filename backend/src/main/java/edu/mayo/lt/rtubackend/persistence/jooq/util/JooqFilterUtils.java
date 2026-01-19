@@ -1,6 +1,6 @@
 package edu.mayo.lt.rtubackend.persistence.jooq.util;
 
-import edu.mayo.lt.rtubackend.common.model.PageResponse;
+import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import org.jooq.Condition;
 import org.jooq.Field;
 import org.jooq.Table;
@@ -8,11 +8,16 @@ import org.jooq.impl.DSL;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.time.*;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
-import java.util.*;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
-import static org.jooq.impl.DSL.*;
+import static org.jooq.impl.DSL.noCondition;
 
 /**
  * Generic filter builder that is SQL Server friendly (no ILIKE).
@@ -36,7 +41,7 @@ public final class JooqFilterUtils {
     /** AND all filters together. Returns noCondition() if filters is null/empty or all invalid. */
     public static Condition andAll(
             Table<?> table,
-            List<PageResponse.Filter> filters,
+            List<PageRequest.Filter> filters,
             Set<String> allowedFields
     ) {
         Condition c = noCondition();
@@ -53,7 +58,7 @@ public final class JooqFilterUtils {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static Condition toCondition(
             Table<?> table,
-            PageResponse.Filter filter,
+            PageRequest.Filter filter,
             Set<String> allowedFields
     ) {
         if (table == null || filter == null) return null;

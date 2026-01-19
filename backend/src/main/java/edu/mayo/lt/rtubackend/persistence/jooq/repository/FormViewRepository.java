@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.persistence.jooq.repository;
 
 
+import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
 import edu.mayo.lt.rtubackend.persistence.jooq.util.JooqFilterUtils;
 import edu.mayo.lt.rtubackend.persistence.jooq.util.JooqSortUtils;
@@ -138,15 +139,15 @@ public class FormViewRepository {
     public PageResponse<FormViewRow> findPaginatedForms(
             int page,
             int size,
-            List<PageResponse.Sort> sorts,
-            List<PageResponse.Filter> filters
+            List<PageRequest.Sort> sorts,
+            List<PageRequest.Filter> filters
     ) {
         // normalize inputs
         sorts = Objects.requireNonNullElse(sorts, List.of());
         filters = Objects.requireNonNullElse(filters, List.of());
 
         if (size <= 0 || page < 0) {
-            return PageResponse.of(List.of(), page, size, 0L, sorts, filters);
+            return PageResponse.of(List.of(), page, size, 0L);
         }
 
         final int offset = page * size;
@@ -184,7 +185,7 @@ public class FormViewRepository {
         final long totalItems = totalItemsObj == null ? 0L : totalItemsObj;
 
         if (totalItems == 0L) {
-            return PageResponse.of(List.of(), page, size, 0L, sorts, filters);
+            return PageResponse.of(List.of(), page, size, 0L);
         }
 
         // ---- build ORDER BY (compound sorts) ----
@@ -262,7 +263,7 @@ public class FormViewRepository {
                         r.get(FORM_VIEW.MONITORAPPDESC)
                 ));
 
-        return PageResponse.of(items, page, size, totalItems, sorts, filters);
+        return PageResponse.of(items, page, size, totalItems);
     }
 
 }

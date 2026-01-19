@@ -1,12 +1,18 @@
 package edu.mayo.lt.rtubackend.persistence.jooq.util;
 
-import edu.mayo.lt.rtubackend.common.model.PageResponse;
-import org.jooq.*;
+import edu.mayo.lt.rtubackend.common.model.PageRequest;
+import org.jooq.Field;
+import org.jooq.SortField;
+import org.jooq.Table;
 import org.jooq.impl.DSL;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
-import static org.jooq.impl.DSL.*;
+import static org.jooq.impl.DSL.inline;
+import static org.jooq.impl.DSL.when;
 
 public final class JooqSortUtils {
 
@@ -33,7 +39,7 @@ public final class JooqSortUtils {
      */
     public static List<SortField<?>> toOrderBy(
             Table<?> table,
-            List<PageResponse.Sort> sorts,
+            List<PageRequest.Sort> sorts,
             Set<String> allowedFields,
             NullsPolicy nullsPolicy,
             List<SortField<?>> defaultOrder,
@@ -44,7 +50,7 @@ public final class JooqSortUtils {
         List<SortField<?>> orderBy = new ArrayList<>();
         sorts = Objects.requireNonNullElse(sorts, List.of());
 
-        for (PageResponse.Sort s : sorts) {
+        for (PageRequest.Sort s : sorts) {
             if (s == null || s.sortBy() == null || s.sortBy().isBlank()) continue;
 
             String sortBy = s.sortBy().trim();

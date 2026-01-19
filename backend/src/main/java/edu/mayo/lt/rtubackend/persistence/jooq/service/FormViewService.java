@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.persistence.jooq.service;
 
 
+import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
 import edu.mayo.lt.rtubackend.persistence.jooq.repository.FormViewRepository;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class FormViewService {
 
     /* Phase defs */
@@ -27,20 +29,15 @@ public class FormViewService {
     private final FormViewRepository formViewRepository;
 
 
-    public FormViewService(FormViewRepository formViewRepository) {
-        this.formViewRepository = formViewRepository;
 
-//        List<FormViewRepository.FormViewRow> forms = this.formViewRepository.findAllFormsByPhaseAndType(WAITING_FOR_PRIORITIZATION_PHASE, RTU_FORM);
-//
-//        PageResponse<FormViewRepository.FormViewRow> forms1 = this.formViewRepository.findPaginatedFormsByPhaseAndType(WAITING_FOR_PRIORITIZATION_PHASE, RTU_FORM, 1, 10);
-//
-//        int i = 0;
+    public PageResponse<FormViewRepository.FormViewRow> getPaginatedForms(
+            int page,
+            int size,
+            List<PageRequest.Sort> sorts,
+            List<PageRequest.Filter> filters
+    ) {
+        return formViewRepository.findPaginatedForms(page, size, sorts, filters);
     }
-
-
-//    public PageResponse<FormViewRepository.FormViewRow> getFormViewsByPhaseAndTypePaginated(String phasePattern, String formType, int page, int size) {
-//        return formViewRepository.findPaginatedFormsByPhaseAndType(phasePattern, formType, page, size);
-//    }
 
 
 }

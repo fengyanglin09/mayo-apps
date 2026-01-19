@@ -34,15 +34,6 @@ public record PageResponse<T>(
         PageMeta meta
 ) {
 
-    public record Sort(
-            String sortBy,
-            String sortOrder // 'asc' | 'desc'
-    ){}
-
-    public record Filter(
-            String field,
-            String value
-    ){}
 
     public record PageMeta(
             int page,          // 0-based
@@ -50,18 +41,14 @@ public record PageResponse<T>(
             long totalItems,
             int totalPages,
             boolean hasNext,
-            boolean hasPrevious,
-            List<Sort> sorts,
-            List<Filter> filters
+            boolean hasPrevious
     ) {}
 
     public static <T> PageResponse<T> of(
             List<T> items,
             int page,
             int size,
-            long totalItems,
-            List<Sort> sorts,
-            List<Filter> filters
+            long totalItems
             ) {
         int totalPages = size <= 0 ? 0 : (int) Math.ceil((double) totalItems / (double) size);
         boolean hasPrevious = page > 0;
@@ -69,7 +56,7 @@ public record PageResponse<T>(
 
         return new PageResponse<>(
                 items,
-                new PageMeta(page, size, totalItems, totalPages, hasNext, hasPrevious, sorts, filters)
+                new PageMeta(page, size, totalItems, totalPages, hasNext, hasPrevious)
         );
     }
 }

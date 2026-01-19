@@ -27,7 +27,7 @@ export class FormViewPage implements OnInit {
       .pipe(untilDestroyed(this))
       .pipe(
         switchMap(trigger => {
-          return this.formViewService.getFormView('undefined', 'null', 2);
+          return this.formViewService.getPaginatedFormViews({} as any);
         })
       )
       .subscribe(response => {

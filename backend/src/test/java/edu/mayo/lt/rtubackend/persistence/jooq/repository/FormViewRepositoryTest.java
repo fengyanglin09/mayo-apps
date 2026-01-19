@@ -1,13 +1,8 @@
 package edu.mayo.lt.rtubackend.persistence.jooq.repository;
 
 
+import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
-import org.jooq.DSLContext;
-import org.jooq.Record;
-import org.jooq.Result;
-import org.jooq.Table;
-import org.jooq.impl.DSL;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,8 +12,6 @@ import org.springframework.test.context.ActiveProfiles;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
-        import static org.mockito.Mockito.*;
 
 
 
@@ -28,20 +21,18 @@ import static org.junit.jupiter.api.Assertions.*;
 class FormViewRepositoryTest {
 
     @Autowired
-    private DSLContext dslContext;
-    @Autowired
     private FormViewRepository repository;
 
     @Test
     void findPaginatedForms_realDatabase_smokeTest() {
-        List<PageResponse.Filter> filters = List.of(
-                new PageResponse.Filter("phase", "Waiting for prioritization"),
-                new PageResponse.Filter("Type", "RTU")
+        List<PageRequest.Filter> filters = List.of(
+                new PageRequest.Filter("phase", "Waiting for prioritization"),
+                new PageRequest.Filter("Type", "RTU")
         );
 
-        List<PageResponse.Sort> sorts = List.of(
-                new PageResponse.Sort("propSubDt", "desc"),
-                new PageResponse.Sort("priorityId", "asc")
+        List<PageRequest.Sort> sorts = List.of(
+                new PageRequest.Sort("propSubDt", "desc"),
+                new PageRequest.Sort("priorityId", "asc")
         );
 
         PageResponse<FormViewRepository.FormViewRow> page =
