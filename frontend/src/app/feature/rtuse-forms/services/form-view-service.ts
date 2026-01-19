@@ -13,7 +13,7 @@ export class FormViewService {
   private apiClient = inject(ApiClientService);
 
   getPaginatedFormViews(request: PageRequest): Observable<PageResponse<FormViewRow>> {
-    return this.apiClient.post<PageResponse<any>>('/api/form-views/page', request);
+    return this.apiClient.post<PageResponse<any>>('api/form-views/page', request);
   }
 
 }

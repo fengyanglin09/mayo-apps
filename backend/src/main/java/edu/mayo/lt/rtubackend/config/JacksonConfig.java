@@ -24,6 +24,7 @@ public class JacksonConfig {
             // Your other toggles
             builder.disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS);
             builder.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+            builder.disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES);
         };
     }
 }
