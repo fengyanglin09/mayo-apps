@@ -69,11 +69,13 @@
                 f.testName,
 
                 Consultant.siteId     AS consultantSiteId,
+                consultantSite.name   AS consultantSiteName,
                 Consultant.otherSite  AS consultantOtherSite,
                 Consultant.name       AS consultantName,
                 Consultant.lanId      AS consultantLanId,
 
                 Consultant2.siteId    AS consultant2SiteId,
+                consultant2Site.name  AS consultant2SiteName,
                 Consultant2.otherSite AS consultant2OtherSite,
                 Consultant2.name      AS consultant2Name,
                 Consultant2.lanId     AS consultant2LanId,
@@ -156,7 +158,7 @@
                      LEFT JOIN dbo.Status AS s
                                ON s.id = f.statusId
 
-            -- Latest Phase row for this status (replaces the big GROUP BY subquery)
+                -- Latest Phase row for this status (replaces the big GROUP BY subquery)
                      OUTER APPLY (
                 SELECT TOP (1)
                     ph.phaseDefId,
@@ -175,7 +177,12 @@
                      LEFT JOIN dbo.Request AS r
                                ON r.id = f.requestId
                      LEFT JOIN dbo.Regulatory AS reg
-                               ON reg.id = r.regulatoryId;
+                               ON reg.id = r.regulatoryId
+                     LEFT JOIN dbo.Site AS consultantSite
+                               ON consultantSite.id = Consultant.siteId
+                     LEFT JOIN dbo.Site AS consultant2Site
+                               ON consultant2Site.id = Consultant2.siteId;
+
                         GO
             ]]>
         </createView>
@@ -186,7 +193,7 @@
 
     </changeSet>
 
-    <changeSet id="1768684203146-1" author="m245951">
+    <changeSet id="20260117-2" author="m245951">
         <createView viewName="k_form_view" schemaName="dbo">
             <![CDATA[
             SELECT

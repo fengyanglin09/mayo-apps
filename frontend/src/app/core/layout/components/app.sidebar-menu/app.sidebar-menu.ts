@@ -6,6 +6,7 @@ import {Menu} from 'primeng/menu';
 import {Badge} from 'primeng/badge';
 import {Ripple} from 'primeng/ripple';
 import {RouterLink} from '@angular/router';
+import {SideMenuService} from '../../../services/side-menu.service';
 
 
 @Component({
@@ -32,6 +33,7 @@ export class AppSidebarMenu implements OnInit {
 
   constructor(
     private layoutService: LayoutService,
+    private sideMenuService: SideMenuService
   ) {
     effect(() => {
       this.visible = this.layoutService.getSideMenuMobileActiveStatus()
@@ -52,56 +54,7 @@ export class AppSidebarMenu implements OnInit {
   }
 
   ngOnInit() {
-    this.items = [
-      // {
-      //   separator: true
-      // },
-      {
-        label: 'Work Showcase',
-        items: [
-          {
-            label: 'List Of Apps',
-            icon: 'pi pi-th-large',
-            // shortcut: '⌘+N',
-            command(event: MenuItemCommandEvent) {
-              console.log('Menu item clicked');
-            },
-            routerLink:['/showcase']
-          },
-          {
-            label: 'Search',
-            icon: 'pi pi-search',
-            // shortcut: '⌘+S'
-          }
-        ]
-      },
-      {
-        label: 'Components',
-        items: [
-          {
-            label: 'Settings',
-            icon: 'pi pi-cog',
-            // shortcut: '⌘+O'
-          },
-          {
-            label: 'Messages',
-            icon: 'pi pi-inbox',
-            badge: '2'
-          },
-          {
-            label: 'Logout',
-            icon: 'pi pi-sign-out',
-            // shortcut: '⌘+Q'
-            command: () => {
-              // this.authService.logout();
-            }
-          }
-        ]
-      },
-      // {
-      //   separator: true
-      // }
-    ];
+    this.items = this.sideMenuService.items;
   }
 
 

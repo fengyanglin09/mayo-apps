@@ -33,6 +33,8 @@ public record PageResponse<T>(
         List<T> items,
         PageMeta meta
 ) {
+
+
     public record PageMeta(
             int page,          // 0-based
             int size,
@@ -42,7 +44,12 @@ public record PageResponse<T>(
             boolean hasPrevious
     ) {}
 
-    public static <T> PageResponse<T> of(List<T> items, int page, int size, long totalItems) {
+    public static <T> PageResponse<T> of(
+            List<T> items,
+            int page,
+            int size,
+            long totalItems
+            ) {
         int totalPages = size <= 0 ? 0 : (int) Math.ceil((double) totalItems / (double) size);
         boolean hasPrevious = page > 0;
         boolean hasNext = page + 1 < totalPages;
