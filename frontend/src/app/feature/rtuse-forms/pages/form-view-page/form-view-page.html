@@ -8,6 +8,7 @@
 
   <p-table
       [tableStyle]="{ 'min-width': '75rem' }"
+      [scrollable]="true"
       scrollHeight="650px"
       [columns]="cols"
       [value]="formView"
@@ -27,27 +28,44 @@
     <ng-template #header let-columns>
       <tr>
 
-          @for ( header of cols; track header.field) {
-            @if (header.sortable){
-              <th [pSortableColumn]= "header.field" style="width:20%">
-                <div class="flex items-center gap-2">
-                  {{header.header}}
-                  <p-sortIcon [field] = "header.field" />
-                </div>
-              </th>
+        @for (header of cols; track header.field) {
+          <th
+            style="width:20%"
+            [pSortableColumn]="header.sortable ? header.field : undefined"
+          >
+            <div class="flex items-center gap-2">
+              <span>{{ header.header }}</span>
 
-            } @else if (header.filterable){
-              <th>
-                {{header.header}}
-              </th>
-            } @else {
-              <th>
-                {{header.header}}
-              </th>
-            }
-          }
+              @if (header.sortable) {
+                <p-sortIcon [field]="header.field"></p-sortIcon>
+              }
 
-<!--        <th *ngFor="let col of columns" style="width: 20%;">-->
+              @if (header.filterable) {
+                <span>
+
+                  <p-columnFilter
+                    [field]="header.field"
+                    display="menu"
+                    matchMode="contains"
+                    [showMenu]="true"
+                    [showMatchModes]="false"
+                    [showOperator]="false"
+                    [showAddButton]="false"
+                    [showButtons]="true"
+                    [showApplyButton]="true"
+                    [showClearButton]="true"
+                  >
+                </p-columnFilter>
+
+
+                </span>
+              }
+            </div>
+          </th>
+        }
+
+
+        <!--        <th *ngFor="let col of columns" style="width: 20%;">-->
 <!--          {{col.header}}-->
 <!--        </th>-->
       </tr>

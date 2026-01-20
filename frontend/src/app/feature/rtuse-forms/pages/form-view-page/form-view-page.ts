@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import {FormViewService} from '../../services/form-view-service';
 import {FormViewRow} from '../../services/form-view-service.model';
 import {TableLazyLoadEvent, TableModule} from 'primeng/table';
@@ -7,6 +7,8 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {NgForOf, NgStyle} from '@angular/common';
 import {Skeleton} from 'primeng/skeleton';
 import {createPageRequest, Filter, PageRequest, Sort} from '../../../../shared/models/pageRequest.model';
+import {FormsModule} from '@angular/forms';
+import {InputText} from 'primeng/inputtext';
 
 
 @UntilDestroy()
@@ -16,12 +18,15 @@ import {createPageRequest, Filter, PageRequest, Sort} from '../../../../shared/m
     NgForOf,
     Skeleton,
     NgStyle,
-    TableModule
+    TableModule,
+    FormsModule,
+    InputText
   ],
   templateUrl: './form-view-page.html',
   styleUrl: './form-view-page.css',
 })
-export class FormViewPage implements OnInit {
+export class FormViewPage implements OnInit, AfterViewInit {
+
 
 
   private formViewService = inject(FormViewService);
@@ -55,6 +60,10 @@ export class FormViewPage implements OnInit {
     this.loadFormViewLazy(null);
   }
 
+  ngAfterViewInit(): void {
+    this.cdr.detectChanges();
+  }
+
 
   loadFormViewLazy(event?: TableLazyLoadEvent | null) {
     const first = event?.first ?? 0;
@@ -62,44 +71,112 @@ export class FormViewPage implements OnInit {
     const page  = Math.floor(first / rows);
     const size  = rows;
 
+    const sorts = this.toApiSorts(event);
 
-    const sortField = event?.sortField ?? 'propSubDt'; // pick a default
-    const sortOrder = event?.sortOrder === -1 ? 'desc' : 'asc';
-
-    const sorts: Sort[]  = [{ sortBy: sortField as string, sortOrder }]
-
-    // console.log(sorts)
-
-    // this where the default filters is set
-    const filters: Filter[] = [
+    const defaultFilters: Filter[] = [
       { field: 'phase', value: 'Waiting for prioritization' },
       { field: 'Type', value: 'RTU' }
     ];
 
+    const userFilters = this.toApiFilters(event);
+
+
+    // console.log(userFilters);
+
+    const filters = this.mergeFilters(defaultFilters, userFilters);
+
     const pageRequest = createPageRequest({ page, size, filters, sorts });
 
-    // ✅ turn on immediately (no microtask)
     this.loading = true;
-    this.cdr.detectChanges(); // ensure mask appears immediately (optional)
 
     this.formViewService.getPaginatedFormViews(pageRequest)
       .pipe(
         untilDestroyed(this),
-        finalize(() => {
-          // ✅ hide on next macrotask so PrimeNG overlay repaints reliably
-          setTimeout(() => {
-            this.loading = false;
-            this.cdr.detectChanges();
-          }, 0);
-        })
+        finalize(() => setTimeout(() => {
+          this.loading = false;
+          this.cdr.detectChanges();
+        },1))
       )
       .subscribe(response => {
-        this.formView = [...(response.items ?? [])];
-        this.totalRecords = response.meta.totalItems ?? 0;
-
-        // ✅ update rows now
-        this.cdr.detectChanges();
+        // 1) Clear quickly (forces PrimeNG to rebuild rows)
+        // 2) Next microtask: apply real data
+        // queueMicrotask(() => {
+          this.formView = [...(response.items ?? [])];
+          this.totalRecords = response.meta.totalItems ?? 0;
+          this.cdr.detectChanges();
+        // });
       });
+  }
+
+
+
+  private mergeFilters(defaults: Filter[], user: Filter[]): Filter[] {
+    const map = new Map<string, Filter>();
+
+    for (const f of defaults) map.set(f.field, f);
+    for (const f of user) map.set(f.field, f); // user overrides
+
+    return Array.from(map.values());
+  }
+
+
+  private toApiFilters(event?: TableLazyLoadEvent | null): Filter[] {
+    const out: Filter[] = [];
+
+    console.log('event.filters:', event?.filters);
+
+    const f = event?.filters;
+    if (!f) return out;
+
+    for (const [field, meta] of Object.entries(f)) {
+      if (!meta) continue;
+
+      // meta can be a single object or an array (depending on filter mode)
+      const metas = Array.isArray(meta) ? meta : [meta];
+
+      for (const m of metas) {
+        const value = (m as any)?.value;
+
+        // ignore empty values (null/undefined/empty string)
+        if (value === null || value === undefined) continue;
+        if (typeof value === 'string' && value.trim() === '') continue;
+
+        out.push({ field, value: String(value) });
+      }
+    }
+
+    return out;
+  }
+
+
+  private toApiSorts(event?: TableLazyLoadEvent | null): Sort[] {
+    // default sort
+    const defaultSort: Sort = {
+      sortBy: 'propSubDt',
+      sortOrder: 'desc'
+    };
+
+    if (!event) {
+      return [defaultSort];
+    }
+
+    // Multi-sort support (future-proof)
+    if (event.multiSortMeta?.length) {
+      return event.multiSortMeta.map(m => ({
+        sortBy: m.field,
+        sortOrder: m.order === -1 ? 'desc' : 'asc'
+      }));
+    }
+
+    // Single sort
+    if (event.sortField) {
+      return [{
+        sortBy: event.sortField as string,
+        sortOrder: event.sortOrder === -1 ? 'desc' : 'asc'
+      }];
+    }
+
+    return [defaultSort];
   }
 
 
