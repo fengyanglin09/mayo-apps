@@ -14,13 +14,13 @@ export class SideMenuService {
       label: 'RTUSE Forms',
       items: [
         {
-          label: 'List Of Apps',
+          label: 'lists to be prioritized',
           icon: 'pi pi-th-large',
           // shortcut: '⌘+N',
           command(event: MenuItemCommandEvent) {
-            console.log('Menu item clicked');
+            // console.log('Menu item clicked');
           },
-          routerLink:['/showcase']
+          routerLink:['/forms/prioritization']
         },
         {
           label: 'Search',
