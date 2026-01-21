@@ -6,6 +6,7 @@ import {firstValueFrom} from 'rxjs';
 import {NgClass} from '@angular/common';
 import {AppTopbarSearch} from '../app.topbar-search/app.topbar-search';
 import {AppTopbarUser} from '../app.topbar-user/app.topbar-user';
+import {AppConfigurationService} from '../../../services/app-configuration';
 
 @Component({
   selector: '[app-topbar]',
@@ -26,6 +27,8 @@ export class AppTopbar implements OnInit {
 
     layoutService = inject(LayoutService);
 
+    appConfigService = inject(AppConfigurationService);
+
     appConfig?: AppConfiguration;
 
     isSideMenuOpen: boolean = false;
@@ -38,7 +41,7 @@ export class AppTopbar implements OnInit {
 
 
     async ngOnInit(): Promise<void> {
-        this.appConfig = await firstValueFrom(this.layoutService.getConfiguration());
+        this.appConfig = this.appConfigService.configuration;
     }
 
     toggleSideMenu(): void {

@@ -58,6 +58,7 @@ export class AppTopbarUser implements OnInit, AfterViewInit {
   userPhotoUrl?: string;
 
 
+
   constructor(
     public appConfiguration: AppConfigurationService,
     public appAuthenticationService: AppAuthenticationService,

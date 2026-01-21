@@ -28,6 +28,8 @@ import {AppBreadcrumb} from '../../components/app.breadcrumb/app.breadcrumb';
 })
 export class AppLayout {
 
+  protected environmentName: string = '';
+
   @ViewChild(AppSidebarMenu, {static: true}) sidebarMenu!: AppSidebarMenu;
 
   constructor(
@@ -63,5 +65,6 @@ export class AppLayout {
       [`layout-menu-profile-${layoutConfig.menuProfilePosition}`]: true
     };
   });
+
 
 }

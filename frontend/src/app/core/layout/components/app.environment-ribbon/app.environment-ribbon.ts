@@ -1,6 +1,7 @@
 import {Component, Input} from '@angular/core';
-import {AppStyle} from '../../../../shared/models/appApi.model';
+
 import {NgClass, NgStyle} from '@angular/common';
+import {AppStyle} from '../../models/app.configuration.model';
 
 
 @Component({

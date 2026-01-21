@@ -1,10 +1,12 @@
+export declare type AppStyle = { [klass: string]: any; } | null | undefined;
+
 export interface AppConfiguration {
   baseUrl: string
   applicationName: string;
   applicationDescription?: string;
   environmentName: string
   environmentRibbonVisible: boolean
-  sessionMonitor: AppSessionMonitorConfiguration
+  sessionMonitor?: AppSessionMonitorConfiguration
   applicationFooter: AppApplicationFooterConfiguration;
 }
 
