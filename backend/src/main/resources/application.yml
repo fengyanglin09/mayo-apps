@@ -39,6 +39,8 @@ spring:
   profiles:
     active: ${ENV_PROFILE:dev}
 
+
+
   security:
     oauth2:
       client:
@@ -98,3 +100,21 @@ spring:
     change-log: classpath:db/changelog/db.changelog-master.xml
     enabled: false
 
+app:
+  sftp:
+    host: dev.imftportal.mayo.edu
+    port: 22
+    username: ${cleo_user}
+    password: ${cleo_pass}   # or use privateKey below
+    # privateKey: classpath:/keys/id_rsa
+    # privateKeyPassphrase: ""
+    remote:
+      inboundDir: /inbound
+      archiveDir: /archive
+      errorDir: /error
+    local:
+      workDir: ./work/sftp
+    poll:
+      fixedDelay: 10s   # ms
+      maxMessagesPerPoll: 5
+    pattern: "*.mxl"
