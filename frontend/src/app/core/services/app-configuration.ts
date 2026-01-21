@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import {Observable, of} from 'rxjs';
 import {environment} from '../../../environments/environment';
-import {AppConfiguration} from '../../shared/models/appApi.model';
+import {AppConfiguration} from '../layout/models/app.configuration.model';
+
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +10,7 @@ import {AppConfiguration} from '../../shared/models/appApi.model';
 export class AppConfigurationService {
 
   configuration: AppConfiguration = {
-    applicationName: '',
+    applicationName: 'RTU',
     baseUrl: '',
     environmentName: 'development',
     environmentRibbonVisible: false,
@@ -22,23 +23,43 @@ export class AppConfigurationService {
   constructor() {
   }
 
-  // getConfiguration(): Observable<AppConfiguration> {
-  //   return of({
-  //     applicationName: 'MQML Showcase',
-  //     applicationDescription: 'Showcase for the MQML Angular library',
-  //     baseUrl: environment.baseUrl,
-  //     environmentName: 'Demo',
-  //     environmentRibbonVisible: true,
-  //     sessionMonitor: {
-  //       enabled: false,
-  //       idleDuration: 30 * 60, // 30 minutes,
-  //       debug: true
-  //     },
-  //     applicationFooter: {
-  //       leftContent: '<span>Please contact the App developers to report any bugs or improvements</span>'
-  //     }
-  //   });
-  // }
+  getConfiguration(): Observable<AppConfiguration> {
+
+    // return this.applicationService.fetchEnvironmentInfo()
+    //   .pipe(
+    //     map(info=> {
+    //       return {
+    //         baseUrl: environment.baseUrl,
+    //         applicationName: this.title.getTitle(),
+    //         environmentName: info.environment,
+    //         environmentRibbonVisible: info.environmentRibbon ??= true,
+    //         sessionMonitor: {
+    //           enabled: true,
+    //           idleDuration: 120 * 60 // 2 hours
+    //         },
+    //         applicationFooter: {
+    //           leftContent: `<span> For immediate assistance, call Help Desk (4-5500) and reference ${this.title.getTitle()} (System ID: ${this.applicationCI}). Otherwise, <a target="_new" href="https://mcsm.service-now.com/serviceconnect?id=sc_cat_item_guide&amp;sys_id=5d3aa41387cacd900d4011783cbb359c&amp;sysparm_category=3c0d800bdb0560d49986166e1396190a" class="underline text-blue-600 font-medium">Submit a Ticket</a></span>`,
+    //           rightContent: `© ${new Date().getFullYear()} Mayo Foundation for Medical Education and Research. All rights reserved.`
+    //         }
+    //       }
+    //     })
+    //   );
+
+    return of({
+      baseUrl: "",
+      applicationName: "RTUSE",
+      environmentName: "Dev",
+      environmentRibbonVisible: true,
+      sessionMonitor: {
+        enabled: true,
+        idleDuration: 120 * 60 // 2 hours
+      },
+      applicationFooter: {
+        leftContent: ``,
+        rightContent: ``
+      }
+    })
+  }
 
   clearCache(): void {
     window.localStorage.clear();

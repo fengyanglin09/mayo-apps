@@ -11,45 +11,108 @@ export class SideMenuService {
     //   separator: true
     // },
     {
-      label: 'RTUSE Forms',
+      label: 'RTU Lists',
       items: [
         {
-          label: 'List Of Apps',
-          icon: 'pi pi-th-large',
+          label: 'Waiting List',
+          icon: 'fa fa-list',
           // shortcut: '⌘+N',
           command(event: MenuItemCommandEvent) {
-            console.log('Menu item clicked');
+            // console.log('Menu item clicked');
           },
-          routerLink:['/showcase']
+          routerLink:['/forms/prioritization']
         },
         {
-          label: 'Search',
-          icon: 'pi pi-search',
-          // shortcut: '⌘+S'
+          label: 'Active List',
+          icon: 'fa fa-bolt',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/active']
+        },
+        {
+          label: 'Licensing List',
+          icon: 'fa fa-id-card',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/licensing']
+        },
+        {
+          label: 'Cleared List',
+          icon: 'fa fa-check-square',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/cleared']
+        },
+        {
+          label: 'Taken-Off List',
+          icon: 'fa fa-archive',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/taken-off']
         }
       ]
     },
     {
-      label: 'Components',
+      label: 'Tasks & Tools',
       items: [
         {
-          label: 'Settings',
-          icon: 'pi pi-cog',
+          label: 'My Workload',
+          icon: 'fa fa-tasks',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/taken-off']
+        },
+        {
+          label: 'Advanced Search',
+          icon: 'fa fa-search',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/taken-off']
+        },
+        {
+          label: 'Letter Template',
+          icon: 'fa fa-envelope',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/taken-off']
+        },
+      ]
+    },
+    {
+      label: 'General',
+      items: [
+        {
+          label: 'About',
+          icon: 'fa fa-info-circle',
           // shortcut: '⌘+O'
         },
         {
-          label: 'Messages',
-          icon: 'pi pi-inbox',
-          badge: '2'
+          label: 'Division & Lab',
+          icon: 'fa fa-flask',
+          // badge: '2'
         },
-        {
-          label: 'Logout',
-          icon: 'pi pi-sign-out',
-          // shortcut: '⌘+Q'
-          command: () => {
-            // this.authService.logout();
-          }
-        }
+        // {
+        //   label: 'Logout',
+        //   icon: 'pi pi-sign-out',
+        //   // shortcut: '⌘+Q'
+        //   command: () => {
+        //     // this.authService.logout();
+        //   }
+        // }
       ]
     },
     // {

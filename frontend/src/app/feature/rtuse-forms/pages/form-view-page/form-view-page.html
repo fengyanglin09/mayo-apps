@@ -1,1 +1,115 @@
-<p>form-view-page works!</p>
+<div class="card">
+
+<!--  <div class="mb-4">-->
+<!--    <p-button type="button" icon="pi pi-chevron-left" (click)="prev()" [disabled]="isFirstPage()" text />-->
+<!--    <p-button type="button" icon="pi pi-refresh" (click)="reset()" text />-->
+<!--    <p-button type="button" icon="pi pi-chevron-right" (click)="next()" [disabled]="isLastPage()" text />-->
+<!--  </div>-->
+
+  <p-table
+      [tableStyle]="{ 'min-width': '75rem' }"
+      [scrollable]="true"
+      scrollHeight="650px"
+      [columns]="cols"
+      [value]="formView"
+      [lazy]="true"
+      (onLazyLoad)="loadFormViewLazy($event)"
+      [paginator]="true"
+      [paginatorPosition]="'top'"
+      [rows]="15"
+      [rowsPerPageOptions]="[5, 15, 30]"
+      [totalRecords]="totalRecords"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      [sortField]="sortField"
+      [sortOrder]="sortOrder"
+      [loading]="loading"
+  >
+    <ng-template #header let-columns>
+      <tr>
+
+        @for (header of cols; track header.field) {
+          <th
+            style="width:20%"
+            [pSortableColumn]="header.sortable ? header.field : undefined"
+          >
+            <div class="flex items-center gap-2">
+              <span>{{ header.header }}</span>
+
+              @if (header.sortable) {
+                <p-sortIcon [field]="header.field"></p-sortIcon>
+              }
+
+              @if (header.filterable) {
+                <span>
+
+                  <p-columnFilter
+                    [field]="header.field"
+                    display="menu"
+                    matchMode="contains"
+                    [showMenu]="true"
+                    [showMatchModes]="false"
+                    [showOperator]="false"
+                    [showAddButton]="false"
+                    [showButtons]="true"
+                    [showApplyButton]="true"
+                    [showClearButton]="true"
+                  >
+                </p-columnFilter>
+
+
+                </span>
+              }
+            </div>
+          </th>
+        }
+
+
+        <!--        <th *ngFor="let col of columns" style="width: 20%;">-->
+<!--          {{col.header}}-->
+<!--        </th>-->
+      </tr>
+    </ng-template>
+    <ng-template #body let-rowData let-columns="columns">
+      <tr style="height:46px">
+        <td *ngFor="let col of columns">
+          {{rowData[col.field]}}
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template #loadingbody let-columns="columns">
+      <tr style="height:46px">
+        <td *ngFor="let col of columns; let even = even">
+          <p-skeleton [ngStyle]="{'width': even ? (col.field === 'year' ? '30%' : '40%') : '60%'}" />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #paginatorleft>
+
+      @switch (formViewType) {
+        @case ('prioritization') {
+          <span class="font-bold text-2xl">Pending Prioritization List</span>
+        }
+        @case ('active') {
+          <span class="font-bold text-2xl">Active List</span>
+        }
+        @case ('licensing') {
+          <span class="font-bold text-2xl">Licensing List</span>
+        }
+        @case ('cleared') {
+          <span class="font-bold text-2xl">Cleared List</span>
+        }
+        @case ('taken-off') {
+          <span class="font-bold text-2xl">Taken-Off List</span>
+        }
+        @case ('topbar-search') {
+          <span class="font-bold text-2xl">Topbar Search Results</span>
+        }
+      }
+
+
+    </ng-template>
+
+  </p-table>
+</div>

@@ -53,8 +53,8 @@ export class ApiClientService {
     }
 
     private buildUrl(url: string): string {
-        console.log('baseUrl:', this.baseUrl);
-        console.log('finalUrl:', `${this.baseUrl}/${url}`);
+        // console.log('baseUrl:', this.baseUrl);
+        // console.log('finalUrl:', `${this.baseUrl}/${url}`);
         return url.startsWith('http')
             ? url
             : `${this.baseUrl}/${url}`;
