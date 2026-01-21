@@ -2,7 +2,7 @@ import {AfterViewInit, ChangeDetectorRef, Component, inject, OnInit} from '@angu
 import {FormViewService} from '../../services/form-view-service';
 import {FormViewRow} from '../../services/form-view-service.model';
 import {TableLazyLoadEvent, TableModule} from 'primeng/table';
-import {filter, finalize, Subject, switchMap} from 'rxjs';
+import {filter, finalize, Subject, switchMap, combineLatest} from 'rxjs';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {NgForOf, NgStyle} from '@angular/common';
 import {Skeleton} from 'primeng/skeleton';
@@ -53,8 +53,22 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
 
+    combineLatest([
+      this.route.params,
+      this.route.queryParams
+    ]).subscribe(([params, queryParams]) => {
+      this.formViewType = params['type'];
+      const value = queryParams['paramName'];
+    })
+
+
+
     this.route.params.subscribe(params => {
       this.formViewType = params['type'];
+    });
+
+    this.route.queryParams.subscribe(params => {
+      const value = params['paramName'];
     });
 
     this.cols = [
