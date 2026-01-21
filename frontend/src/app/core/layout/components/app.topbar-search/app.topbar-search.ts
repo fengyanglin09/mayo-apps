@@ -53,7 +53,7 @@ export class AppTopbarSearch implements OnInit {
 
   onSearch() {
     this.onSearchSelected(this.selectedSearchItem, this.searchTerm);
-    console.log('onSearchSelected', this.selectedSearchItem);
+    // console.log('onSearchSelected', this.selectedSearchItem);
   }
 
   /**
@@ -62,21 +62,16 @@ export class AppTopbarSearch implements OnInit {
    * @param searchTerm
    */
   onSearchSelected(menuItem: AppSearchMenuItem, searchTerm?: string) {
-    const searchType = (menuItem as any)['searchType'];
-    console.log(searchType);
-    console.log('hahaha:' + searchTerm);
+    // const searchType = (menuItem as any)['searchType'];
     this.router.navigate(
       ['/forms/topbar-search'],
-      // {
-      //   queryParams: {
-      //     ["query"]: CommonUtils.serializeObject({
-      //       [menuItem.searchParam]: [{
-      //         value: this.getSearchTermByFilterType(searchTerm?.trim(), searchType),
-      //         matchMode: menuItem.searchMatchMode
-      //       }]
-      //     })
-      //   }
-      // }
+      {
+        queryParams: {
+          searchType: menuItem.searchParam,
+          searchTerm: searchTerm
+
+        }
+      }
     );
   }
 
