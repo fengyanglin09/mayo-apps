@@ -1,6 +1,10 @@
-::ng-deep .p-drawer {
+:host ::ng-deep .p-drawer {
   width: 17rem !important;
+  z-index: 800;
 }
+
+
+
 
 /* Add to your component CSS */
 .drawer-overlay {

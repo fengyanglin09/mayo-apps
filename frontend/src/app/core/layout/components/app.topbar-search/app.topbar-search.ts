@@ -8,6 +8,7 @@ import {SplitButton} from 'primeng/splitbutton';
 import {of} from 'rxjs';
 import {Router} from '@angular/router';
 import {InputText} from 'primeng/inputtext';
+import {TopbarSearchService} from '../../../services/topbar-search.service';
 
 
 @Component({
@@ -29,12 +30,15 @@ export class AppTopbarSearch implements OnInit {
   selectedSearchItem!: AppSearchMenuItem;
   searchTerm: string = '';
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private topbarSearchService: TopbarSearchService
+  ) {
 
   }
 
   ngOnInit(): void {
-        this.searchOptions = this.getSearchMenu().menuItems.map((item: AppSearchMenuItem) => {
+        this.searchOptions = this.topbarSearchService.getSearchMenu().menuItems.map((item: AppSearchMenuItem) => {
           return {
             id: item.id,
             label: item.label,
@@ -43,12 +47,13 @@ export class AppTopbarSearch implements OnInit {
           }
         })
 
-        this.selectedSearchItem = this.getSearchMenu().menuItems[0];
+        this.selectedSearchItem = this.topbarSearchService.getSearchMenu().menuItems[0];
     }
 
 
   onSearch() {
-    this.onSearchSelected(this.selectedSearchItem)
+    this.onSearchSelected(this.selectedSearchItem, this.searchTerm);
+    console.log('onSearchSelected', this.selectedSearchItem);
   }
 
   /**
@@ -58,8 +63,10 @@ export class AppTopbarSearch implements OnInit {
    */
   onSearchSelected(menuItem: AppSearchMenuItem, searchTerm?: string) {
     const searchType = (menuItem as any)['searchType'];
+    console.log(searchType);
+    console.log('hahaha:' + searchTerm);
     this.router.navigate(
-      ['/search'],
+      ['/forms/topbar-search'],
       // {
       //   queryParams: {
       //     ["query"]: CommonUtils.serializeObject({
@@ -73,52 +80,5 @@ export class AppTopbarSearch implements OnInit {
     );
   }
 
-
-  getSearchMenu(): AppSearchMenu {
-    return {
-      selectedIndex: 0,
-      menuItems: [
-        {
-          id: 'softLabOrderNumber',
-          label: 'Soft Lab Order',
-          icon: 'fa fa-vials',
-          searchParam: 'softLabOrderNumber',
-          searchMatchMode: 'equals',
-        },
-        {
-          id: 'softOrderNumber',
-          label: 'Soft Order',
-          icon: 'fa fa-vial',
-          searchParam: 'softOrderNumber',
-          searchMatchMode: 'equals'
-        },
-        {
-          id: 'patientLastName',
-          label: 'Patient Last Name',
-          icon: 'fa-solid fa-user',
-          searchMatchMode: 'equals',
-          searchParam: 'patientLastName'
-        },
-        {
-          id: 'patientMpi',
-          label: 'Patient MPI',
-          icon: 'fa-solid fa-user',
-          searchParam: 'patientMpi',
-          searchMatchMode: 'equals',
-        },
-        {
-          id: 'patientMrn',
-          label: 'Patient MRN',
-          icon: 'fa-solid fa-user',
-          searchParam: 'patientMrn',
-          searchMatchMode: 'equals'
-        }
-      ],
-      onSearch: (searchTerm: string, menuItem: MenuItem) => {
-        this.onSearchSelected(menuItem as AppSearchMenuItem, searchTerm);
-        return of(void 0);
-      }
-    }
-  };
 
 }

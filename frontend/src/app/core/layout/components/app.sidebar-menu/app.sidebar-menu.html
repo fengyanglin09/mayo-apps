@@ -2,16 +2,18 @@
 
 
 <p-drawer header=""
+
           [(visible)]="visible"
           (onShow)="onShowMenu()"
           (onHide)="onCloseMenu()"
           (visibleChange)="onVisibleChange($event)"
-          [modal]="true"
           position="left"
-          [baseZIndex]=800
-          [autoZIndex]="true"
-          [fullScreen]="false"
+
+          [autoZIndex]="false"
+          [fullScreen]="true"
           [closable]="false"
+
+          [maskStyle]="{ 'background': 'transparent', 'z-index': '600' }"
 >
 
 

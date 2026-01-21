@@ -12,5 +12,5 @@ export interface AppSearchMenuItem {
 export interface AppSearchMenu {
   selectedIndex: number;
   menuItems: AppSearchMenuItem[];
-  onSearch(searchTerm: string, menuItem: MenuItem): Observable<void>;
+  onSearch? (searchTerm: string, menuItem: MenuItem): Observable<void>;
 }

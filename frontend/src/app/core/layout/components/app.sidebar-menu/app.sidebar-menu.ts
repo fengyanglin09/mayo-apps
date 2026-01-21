@@ -50,7 +50,7 @@ export class AppSidebarMenu implements OnInit {
   }
 
   onVisibleChange($event: boolean) {
-    this.layoutService.setSideMenuMobileActive(this.visible);
+    this.layoutService.setSideMenuMobileActive($event);
   }
 
   ngOnInit() {

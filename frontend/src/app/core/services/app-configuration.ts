@@ -12,7 +12,7 @@ export class AppConfigurationService {
     applicationName: '',
     baseUrl: '',
     environmentName: 'development',
-    environmentRibbonVisible: false,
+    environmentRibbonVisible: true,
 
     applicationFooter: {
       leftContent: ''
