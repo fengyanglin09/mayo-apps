@@ -87,6 +87,25 @@
 
     <ng-template #paginatorleft>
 
+      @switch (formViewType) {
+        @case ('prioritization') {
+          <span class="font-bold text-2xl">Pending Prioritization List</span>
+        }
+        @case ('active') {
+          <span class="font-bold text-2xl">Active List</span>
+        }
+        @case ('licensing') {
+          <span class="font-bold text-2xl">Licensing List</span>
+        }
+        @case ('cleared') {
+          <span class="font-bold text-2xl">Cleared List</span>
+        }
+        @case ('taken-off') {
+          <span class="font-bold text-2xl">Taken-Off List</span>
+        }
+      }
+
+
     </ng-template>
 
   </p-table>

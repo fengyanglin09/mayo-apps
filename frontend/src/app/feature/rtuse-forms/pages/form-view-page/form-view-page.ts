@@ -10,6 +10,7 @@ import {createPageRequest, Filter, PageRequest, Sort} from '../../../../shared/m
 import {FormsModule} from '@angular/forms';
 import {InputText} from 'primeng/inputtext';
 import {mergeFilters, toApiFilters, toApiSorts} from '../../../../shared';
+import {ActivatedRoute, Router} from '@angular/router';
 
 
 @UntilDestroy()
@@ -28,11 +29,15 @@ import {mergeFilters, toApiFilters, toApiSorts} from '../../../../shared';
 })
 export class FormViewPage implements OnInit, AfterViewInit {
 
-
+  formViewType: string = "";
 
   private formViewService = inject(FormViewService);
 
   private cdr = inject(ChangeDetectorRef);
+
+  private router = inject(Router);
+
+  private route = inject(ActivatedRoute);
 
   sortField: string = 'propSubDt'; // default sort column
   sortOrder: number = 1;        // 1 = asc, -1 = desc
@@ -47,6 +52,10 @@ export class FormViewPage implements OnInit, AfterViewInit {
   protected loading: boolean = false;
 
   ngOnInit(): void {
+
+    this.route.params.subscribe(params => {
+      this.formViewType = params['type'];
+    });
 
     this.cols = [
       { field: 'trackingNumber', header: 'Tracking #', sortable: false, filterable: true },

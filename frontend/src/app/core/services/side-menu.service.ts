@@ -14,8 +14,8 @@ export class SideMenuService {
       label: 'RTUSE Forms',
       items: [
         {
-          label: 'lists to be prioritized',
-          icon: 'pi pi-th-large',
+          label: 'Waiting List',
+          icon: 'pi pi-list',
           // shortcut: '⌘+N',
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
@@ -23,10 +23,41 @@ export class SideMenuService {
           routerLink:['/forms/prioritization']
         },
         {
-          label: 'Search',
-          icon: 'pi pi-search',
-          // shortcut: '⌘+S'
-        }
+          label: 'Active List',
+          icon: 'pi pi-list',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/active']
+        },
+        {
+          label: 'Licensing List',
+          icon: 'pi pi-list',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/licensing']
+        },
+        {
+          label: 'Cleared List',
+          icon: 'pi pi-list',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/cleared']
+        },
+        {
+          label: 'Taken-Off List',
+          icon: 'pi pi-list',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/forms/taken-off']
+        },
       ]
     },
     {
