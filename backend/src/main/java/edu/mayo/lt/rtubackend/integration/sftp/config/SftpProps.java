@@ -19,6 +19,6 @@ public record SftpProps(
 ) {
     public record Remote(String inboundDir, String processingDir, String archiveDir, String errorDir) {}
     public record Local(String workDir) {}
-    public record Poll(Duration fixedDelaySeconds, int maxFilesPerPoll) {}
+    public record Poll(Duration fixedDelaySeconds, int maxFilesPerPoll, boolean autoStartup) {}
     public record Concurrency(int corePoolSize, int maxPoolSize, int queueCapacity) {}
 }

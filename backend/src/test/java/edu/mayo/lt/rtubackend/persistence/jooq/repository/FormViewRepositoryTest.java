@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 
 
-@SpringBootTest
+@SpringBootTest(classes = FormViewRepositoryTestConfig.class)
 @ActiveProfiles("test") // or whatever profile points to your real DB
 @Disabled("Manual integration test against real database")
 class FormViewRepositoryTest {

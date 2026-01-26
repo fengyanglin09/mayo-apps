@@ -1,9 +1,9 @@
 package edu.mayo.lt.rtubackend.integration.sftp.config;
 
-import edu.mayo.lt.rtubackend.integration.sftp.SftpFileProcessor;
-import edu.mayo.lt.rtubackend.integration.sftp.persistence.InboundFileRepository;
+
 import edu.mayo.lt.rtubackend.integration.sftp.persistence.InboundFileService;
 import edu.mayo.lt.rtubackend.integration.sftp.service.HashingService;
+import edu.mayo.lt.rtubackend.integration.sftp.service.SftpFileProcessor;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpOps;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,7 +36,10 @@ public class SftpIntegrationFlowConfig {
         return IntegrationFlow
                 .fromSupplier(
                         () -> sftpOps.listFileNames(props.remote().inboundDir()),
-                        c -> c.poller(Pollers.fixedDelay(props.poll().fixedDelaySeconds() )
+                        c -> c
+                                .id("sftpInboundPoller")
+                                .autoStartup(props.poll().autoStartup())
+                                .poller(Pollers.fixedDelay(props.poll().fixedDelaySeconds() )
                                 .maxMessagesPerPoll(1)) // supplier returns a list; we will split it
                 )
                 .split() // List<String> -> individual String messages
