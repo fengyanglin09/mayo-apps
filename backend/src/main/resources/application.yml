@@ -113,8 +113,12 @@ app:
       archiveDir: /archive
       errorDir: /error
     local:
-      workDir: ./work/sftp
+      workDir: /app/work/sftp
     poll:
-      fixedDelay: 10s   # ms
-      maxMessagesPerPoll: 5
+      fixedDelaySeconds: 360s   # ms
+      maxFilesPerPoll: 5
+    concurrency:
+      corePoolSize: 5
+      maxPoolSize: 10
+      queueCapacity: 200
     pattern: "*.mxl"

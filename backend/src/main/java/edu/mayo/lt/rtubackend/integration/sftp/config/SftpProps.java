@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.integration.sftp;
+package edu.mayo.lt.rtubackend.integration.sftp.config;
 
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -14,9 +14,11 @@ public record SftpProps(
         String pattern,
         Remote remote,
         Local local,
-        Poll poll
+        Poll poll,
+        Concurrency concurrency
 ) {
-    public record Remote(String inboundDir, String archiveDir, String errorDir) {}
+    public record Remote(String inboundDir, String processingDir, String archiveDir, String errorDir) {}
     public record Local(String workDir) {}
-    public record Poll(Duration fixedDelay, int maxMessagesPerPoll) {}
+    public record Poll(Duration fixedDelaySeconds, int maxFilesPerPoll) {}
+    public record Concurrency(int corePoolSize, int maxPoolSize, int queueCapacity) {}
 }
