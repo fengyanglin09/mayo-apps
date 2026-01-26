@@ -20,15 +20,13 @@ public class InboundFileService {
      * created a PROCESSING row (idempotency gate).
      */
     @Transactional
-    public boolean tryStartProcessing(
-            String sha256,
+    public InboundFileEntity tryStartProcessing(
             String originalName,
             String processingName,
             String remoteProcessingPath,
             String claimedBy
     ) {
         InboundFileEntity e = new InboundFileEntity();
-        e.setSha256(sha256);
         e.setStatus(InboundStatus.PROCESSING);
         e.setAttempts(1);
         e.setOriginalName(originalName);
@@ -37,17 +35,19 @@ public class InboundFileService {
         e.setClaimedBy(claimedBy);
         e.setClaimedAt(Instant.now());
 
-        try {
-            repo.saveAndFlush(e); // flush now so unique constraint triggers immediately
-            return true;
-        } catch (DataIntegrityViolationException dup) {
-            return false;
-        }
+        return repo.save(e);
+
+//        try {
+//            repo.saveAndFlush(e); // flush now so unique constraint triggers immediately
+//            return true;
+//        } catch (DataIntegrityViolationException dup) {
+//            return false;
+//        }
     }
 
     @Transactional
-    public void markDone(String sha256) {
-        repo.findBySha256(sha256).ifPresent(e -> {
+    public void markDone(String processingFileName) {
+        repo.findByProcessingNameIgnoreCase(processingFileName).ifPresent(e -> {
             e.setStatus(InboundStatus.DONE);
             e.setProcessedAt(Instant.now());
             repo.save(e);
@@ -55,8 +55,8 @@ public class InboundFileService {
     }
 
     @Transactional
-    public void markFailed(String sha256, String errorMessage) {
-        repo.findBySha256(sha256).ifPresent(e -> {
+    public void markFailed(String processingFileName, String errorMessage) {
+        repo.findByProcessingNameIgnoreCase(processingFileName).ifPresent(e -> {
             e.setStatus(InboundStatus.FAILED);
             e.setProcessedAt(Instant.now());
             e.setLastError(errorMessage);

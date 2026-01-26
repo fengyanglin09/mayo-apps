@@ -13,7 +13,7 @@ import java.time.Instant;
 @Accessors(chain = true)
 @Entity
 @Table(
-        name = "inbound_file",
+        name = "sftp_inbound_file",
         uniqueConstraints = @UniqueConstraint(name = "ux_inbound_file_sha256", columnNames = "sha256")
 )
 public class InboundFileEntity {
@@ -21,9 +21,6 @@ public class InboundFileEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(name="sha256", nullable=false, length=64)
-    private String sha256;
 
     @Enumerated(EnumType.STRING)
     @Column(name="status", nullable=false, length=20)
