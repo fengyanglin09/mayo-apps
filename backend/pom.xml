@@ -11,8 +11,8 @@
     </parent>
 
 
-    <artifactId>backend</artifactId>
-    <name>backend</name>
+    <artifactId>rtuse</artifactId>
+    <name>rtuse</name>
     <description>backend</description>
 
     <packaging>war</packaging>
