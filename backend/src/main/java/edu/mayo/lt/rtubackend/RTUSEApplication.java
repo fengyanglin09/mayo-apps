@@ -9,10 +9,10 @@ import org.springframework.integration.config.EnableIntegration;
 @SpringBootApplication
 @EnableConfigurationProperties(SftpProps.class)
 @EnableIntegration
-public class BackendApplication {
+public class RTUSEApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(BackendApplication.class, args);
+        SpringApplication.run(RTUSEApplication.class, args);
     }
 
 }

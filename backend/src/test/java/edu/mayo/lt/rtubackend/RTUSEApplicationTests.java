@@ -6,7 +6,7 @@ package edu.mayo.lt.rtubackend;
 import org.junit.jupiter.api.Test;
 
 //@SpringBootTest
-class BackendApplicationTests {
+class RTUSEApplicationTests {
 
     @Test
     void contextLoads() {
