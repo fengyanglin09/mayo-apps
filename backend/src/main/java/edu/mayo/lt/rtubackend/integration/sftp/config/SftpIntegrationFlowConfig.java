@@ -2,7 +2,6 @@ package edu.mayo.lt.rtubackend.integration.sftp.config;
 
 
 import edu.mayo.lt.rtubackend.integration.sftp.persistence.InboundFileService;
-import edu.mayo.lt.rtubackend.integration.sftp.service.HashingService;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpFileProcessor;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpOps;
 import lombok.extern.slf4j.Slf4j;
@@ -40,7 +39,11 @@ public class SftpIntegrationFlowConfig {
                                 .maxMessagesPerPoll(props.poll().maxFilesPerPoll())) // supplier returns a list; we will split it
                 )
                 .split() // List<String> -> individual String messages
-                .filter(String.class, name -> name.matches(props.pattern()))
+                .filter(String.class, name -> {
+                    if (name == null) return false;
+                    String n = name.toLowerCase();
+                    return n.endsWith(".xml") || n.endsWith(".csv");
+                })
                 .channel(sftpProcessingChannel) // concurrency begins here
                 .handle(String.class, (fileName, headers) -> {
 
@@ -88,10 +91,7 @@ public class SftpIntegrationFlowConfig {
                         sftpOps.moveRemote(processingPath, archiveDir + "/" + processingName);
 
 
-                        // ---- 6) Move remote claimed file to archive ----
-                        sftpOps.moveRemote(processingPath, archiveDir + "/" + processingName);
-
-                        // ---- 7) Mark DB DONE ----
+                        // ---- 6) Mark DB DONE ----
                         inboundFileService.markDone(processingName);
 
                     } catch (Exception ex) {
@@ -111,7 +111,7 @@ public class SftpIntegrationFlowConfig {
                                 " processingName=" + processingName, ex);
 
                     } finally {
-                        // ---- 8) Delete local temp file (always) ----
+                        // ---- 7) Delete local temp file (always) ----
                         if (localFile.exists() && !localFile.delete()) {
                             // Prefer a logger; do not fail the flow because cleanup failed
                             log.info("WARN: failed to delete local file: " + localFile.getAbsolutePath());

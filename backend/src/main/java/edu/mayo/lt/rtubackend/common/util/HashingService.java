@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.integration.sftp.service;
+package edu.mayo.lt.rtubackend.common.util;
 
 import org.springframework.stereotype.Service;
 
