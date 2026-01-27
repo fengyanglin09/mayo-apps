@@ -104,17 +104,23 @@ app:
   sftp:
     host: dev.imftportal.mayo.edu
     port: 22
-    username: ${cleo_user}
-    password: ${cleo_pass}   # or use privateKey below
+    username: ${CLEO_USER}
+    password: ${CLEO_PASS}   # or use privateKey below
     # privateKey: classpath:/keys/id_rsa
     # privateKeyPassphrase: ""
     remote:
-      inboundDir: /inbound
-      archiveDir: /archive
-      errorDir: /error
+      inboundDir: /Development/inbound
+      archiveDir: /Development/archive
+      errorDir: /Development/error
+      processingDir: /Development/processing
     local:
-      workDir: ./work/sftp
+      workDir: ./sftpLocal/temp
     poll:
-      fixedDelay: 10s   # ms
-      maxMessagesPerPoll: 5
+      fixedDelaySeconds: 360s   # ms
+      maxFilesPerPoll: 5
+      autoStartup: true  # set to false for tests, true for production
+    concurrency:
+      corePoolSize: 5
+      maxPoolSize: 10
+      queueCapacity: 200
     pattern: "*.mxl"

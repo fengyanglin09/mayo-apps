@@ -112,7 +112,7 @@
 
     <build>
 
-        <finalName>spaa-rtuse</finalName>
+        <finalName>rtuse</finalName>
 
         <resources>
             <resource>

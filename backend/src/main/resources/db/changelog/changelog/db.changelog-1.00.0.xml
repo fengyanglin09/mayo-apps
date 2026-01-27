@@ -325,4 +325,38 @@
     </changeSet>
 
 
+    <changeSet id="20260126-0" author="m245951">
+        <createTable tableName="sftp_inbound_file" schemaName="dbo">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="status" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="attempts" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="original_name" type="varchar(512)"/>
+            <column name="processing_name" type="varchar(1024)"/>
+            <column name="remote_processing_path" type="varchar(2048)"/>
+            <column name="claimed_by" type="varchar(256)"/>
+            <column name="claimed_at" type="datetime2"/>
+            <column name="processed_at" type="datetime2"/>
+            <column name="last_error" type="varchar(256)"/>
+            <column name="created_at" type="datetime2">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint
+                tableName="sftp_inbound_file"
+                schemaName="dbo"
+                columnNames="processing_name"
+                constraintName="ux_inbound_file_processing_name"/>
+
+        <rollback>
+            <dropTable tableName="sftp_inbound_file"/>
+        </rollback>
+    </changeSet>
+
+
 </databaseChangeLog>

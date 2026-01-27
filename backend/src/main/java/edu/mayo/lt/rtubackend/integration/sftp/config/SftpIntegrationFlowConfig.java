@@ -1,0 +1,130 @@
+package edu.mayo.lt.rtubackend.integration.sftp.config;
+
+
+import edu.mayo.lt.rtubackend.integration.sftp.persistence.InboundFileService;
+import edu.mayo.lt.rtubackend.integration.sftp.service.HashingService;
+import edu.mayo.lt.rtubackend.integration.sftp.service.SftpFileProcessor;
+import edu.mayo.lt.rtubackend.integration.sftp.service.SftpOps;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.integration.dsl.IntegrationFlow;
+import org.springframework.integration.dsl.Pollers;
+import org.springframework.messaging.MessageChannel;
+
+import java.io.File;
+import java.util.UUID;
+@Slf4j
+@Configuration
+public class SftpIntegrationFlowConfig {
+
+    /**
+     * Poll inbound directory, emit each file name (String payload) as a message.
+     * Then hand off to executor channel for concurrent processing.
+     */
+    @Bean
+    public IntegrationFlow sftpInboundClaimProcessFlow(
+            SftpProps props,
+            SftpOps sftpOps,
+            MessageChannel sftpProcessingChannel,
+            InboundFileService inboundFileService,
+            SftpFileProcessor processor
+    ) {
+        return IntegrationFlow
+                .fromSupplier(
+                        () -> sftpOps.listFileNames(props.remote().inboundDir()),
+                        c -> c
+                                .id("sftpInboundPoller")
+                                .autoStartup(props.poll().autoStartup())
+                                .poller(Pollers.fixedDelay(props.poll().fixedDelaySeconds() )
+                                .maxMessagesPerPoll(props.poll().maxFilesPerPoll())) // supplier returns a list; we will split it
+                )
+                .split() // List<String> -> individual String messages
+                .filter(String.class, name -> name.matches(props.pattern()))
+                .channel(sftpProcessingChannel) // concurrency begins here
+                .handle(String.class, (fileName, headers) -> {
+
+                    // ---- Build remote paths ----
+                    String inboundDir = props.remote().inboundDir();
+                    String processingDir = props.remote().processingDir();
+                    String archiveDir = props.remote().archiveDir();
+                    String errorDir = props.remote().errorDir();
+
+                    String inboundPath = inboundDir + "/" + fileName;
+
+                    // Unique processing name prevents collisions when filenames repeat
+                    String processingName = UUID.randomUUID() + "__." + fileName;
+                    String processingPath = processingDir + "/" + processingName;
+
+                    // ---- 1) Claim via atomic rename (/inbound -> /processing/unique) ----
+                    boolean claimed = sftpOps.tryClaim(inboundPath, processingPath);
+                    if (!claimed) {
+                        // Someone else got it (or it disappeared). Skip quietly.
+                        return null;
+                    }
+
+                    // ---- 2) Download claimed remote to unique local path ----
+                    File localFile = new File(props.local().workDir(), processingName);
+
+
+                    String claimedBy = Thread.currentThread().getName(); // or hostname/app instance id
+
+                    try {
+                        sftpOps.download(processingPath, localFile);
+
+
+                        // ---- 3) DB idempotency: try to start processing ----
+                        inboundFileService.tryStartProcessing(
+                                fileName,
+                                processingName,
+                                processingPath,
+                                claimedBy
+                        );
+
+                        // ---- 4) Process local file ----
+                        processor.process(localFile);
+
+                        // ----- 5) Move remote claimed file to archive ----
+                        sftpOps.moveRemote(processingPath, archiveDir + "/" + processingName);
+
+
+                        // ---- 6) Move remote claimed file to archive ----
+                        sftpOps.moveRemote(processingPath, archiveDir + "/" + processingName);
+
+                        // ---- 7) Mark DB DONE ----
+                        inboundFileService.markDone(processingName);
+
+                    } catch (Exception ex) {
+
+                        // Best effort: move remote to error
+                        try {
+                            sftpOps.moveRemote(processingPath, errorDir + "/" + processingName);
+                        } catch (Exception moveEx) {
+                            ex.addSuppressed(moveEx);
+                        }
+
+                        // Mark DB FAILED if we have a sha already
+                        inboundFileService.markFailed(processingName, truncate(ex.toString(), 4000));
+
+
+                        throw new RuntimeException("Failed processing inbound file=" + fileName +
+                                " processingName=" + processingName, ex);
+
+                    } finally {
+                        // ---- 8) Delete local temp file (always) ----
+                        if (localFile.exists() && !localFile.delete()) {
+                            // Prefer a logger; do not fail the flow because cleanup failed
+                            log.info("WARN: failed to delete local file: " + localFile.getAbsolutePath());
+                        }
+                    }
+
+                    return null;
+                })
+                .get();
+    }
+
+    private static String truncate(String s, int max) {
+        if (s == null) return null;
+        return s.length() <= max ? s : s.substring(0, max);
+    }
+}

@@ -1,18 +1,18 @@
 package edu.mayo.lt.rtubackend;
 
-import edu.mayo.lt.rtubackend.integration.sftp.SftpProps;
+import edu.mayo.lt.rtubackend.integration.sftp.config.SftpProps;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.integration.config.EnableIntegration;
 
 @SpringBootApplication
 @EnableConfigurationProperties(SftpProps.class)
-@EnableScheduling
-public class BackendApplication {
+@EnableIntegration
+public class RTUSEApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(BackendApplication.class, args);
+        SpringApplication.run(RTUSEApplication.class, args);
     }
 
 }
