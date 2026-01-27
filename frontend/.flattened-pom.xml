@@ -11,8 +11,9 @@
 
   </parent>
 
-  <artifactId>frontend</artifactId>
-  <name>frontend</name>
+  <artifactId>rtuse-web</artifactId>
+  <name>rtuse-web</name>
+  <description>frontend</description>
   <packaging>pom</packaging>
 
   <build>
