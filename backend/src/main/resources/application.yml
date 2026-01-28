@@ -37,13 +37,13 @@ spring:
 
 
   profiles:
-    active: ${TOMCATENV:dev}
+    active: ${TOMCATENV:DEV}
 
 ---
 spring:
   config:
     activate:
-      on-profile: dev
+      on-profile: DEV
 
   security:
     oauth2:
@@ -125,7 +125,7 @@ app:
 spring:
   config:
     activate:
-      on-profile: int
+      on-profile: INT
 
   security:
     oauth2:
