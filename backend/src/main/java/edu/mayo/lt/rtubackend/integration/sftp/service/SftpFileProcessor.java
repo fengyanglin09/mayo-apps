@@ -1,19 +1,29 @@
 package edu.mayo.lt.rtubackend.integration.sftp.service;
 
+import edu.mayo.lt.rtubackend.integration.sftp.models.rtu.MCeform;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
 
 @Service
+@RequiredArgsConstructor
 public class SftpFileProcessor {
 
+    private final RTUXmlJaxbReader xmlJaxbReader;
+
     /**
-     * Implement your real processing here (parse CSV, validate, write to DB, etc).
+     * This is where the main business logic for processing a downloaded file goes.
      * Throw an exception to signal failure.
      */
     public void process(File localFile) throws Exception {
-        // TODO: your logic
+        // TODO: RTU logic
         // Example: validate file exists
+
+        MCeform form = xmlJaxbReader.readFromXfaData(localFile);
+
+        
+
         if (!localFile.exists() || localFile.length() == 0) {
             throw new IllegalStateException("File missing/empty: " + localFile.getAbsolutePath());
         }
