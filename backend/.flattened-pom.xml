@@ -316,7 +316,7 @@
         </profile>
 
         <profile>
-            <id>test</id>
+            <id>int</id>
 
             <build>
                 <plugins>
@@ -324,11 +324,14 @@
                         <groupId>org.liquibase</groupId>
                         <artifactId>liquibase-maven-plugin</artifactId>
                         <configuration>
-                            <url>jdbc:postgresql://localhost:5432/spaa-dashboard-t_db</url>
+                            <url>jdbc:jtds:sqlserver://ROEFDN927Q/dlmp_rtu_int;domain=MFAD;useNTLMv2=true</url>
                             <username>${db-user}</username>
                             <password>${db-pass}</password>
+                            <changelogSchemaName>dbo</changelogSchemaName>
+                            <outputSchemas>dbo</outputSchemas>
                             <changeLogFile>db/changelog/db.changelog-master.xml</changeLogFile>
-                            <migrationSqlOutputFile>target/liquibase/update-test.sql</migrationSqlOutputFile>
+                            <migrationSqlOutputFile>target/liquibase/update-int.sql</migrationSqlOutputFile>
+                            <outputChangeLogFile>target/liquibase/migration-int.xml</outputChangeLogFile>
                         </configuration>
                     </plugin>
 
@@ -352,7 +355,7 @@
                         <configuration>
                             <jdbc>
                                 <driver>org.postgresql.Driver</driver>
-                                <url>jdbc:postgresql://localhost:5432/spaa-dashboard-t_db</url>
+                                <url>jdbc:jtds:sqlserver://ROEFDN927Q/dlmp_rtu_int;domain=MFAD;useNTLMv2=true</url>
                                 <user>${db-user}</user>
                                 <password>${db-pass}</password>
                             </jdbc>
