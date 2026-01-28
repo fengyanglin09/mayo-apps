@@ -59,12 +59,19 @@ public class SftpIntegrationFlowConfig {
                     String processingName = UUID.randomUUID() + "__." + fileName;
                     String processingPath = processingDir + "/" + processingName;
 
+                    log.info("Processing {} {} {}", inboundDir, processingDir, processingName);
+
+
                     // ---- 1) Claim via atomic rename (/inbound -> /processing/unique) ----
                     boolean claimed = sftpOps.tryClaim(inboundPath, processingPath);
+
                     if (!claimed) {
                         // Someone else got it (or it disappeared). Skip quietly.
+                        log.info("Someone already claimed {} {} {}", inboundDir, processingDir, processingName);
                         return null;
                     }
+
+                    log.info("Claimed {} {} {}", inboundDir, processingDir, processingName);
 
                     // ---- 2) Download claimed remote to unique local path ----
                     File localFile = new File(props.local().workDir(), processingName);
@@ -74,7 +81,6 @@ public class SftpIntegrationFlowConfig {
 
                     try {
                         sftpOps.download(processingPath, localFile);
-
 
                         // ---- 3) DB idempotency: try to start processing ----
                         inboundFileService.tryStartProcessing(
@@ -93,6 +99,8 @@ public class SftpIntegrationFlowConfig {
 
                         // ---- 6) Mark DB DONE ----
                         inboundFileService.markDone(processingName);
+
+                        log.info("Done processing {} {} {}", processingDir, processingName, processingPath);
 
                     } catch (Exception ex) {
 
