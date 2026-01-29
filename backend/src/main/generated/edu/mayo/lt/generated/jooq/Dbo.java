@@ -48,6 +48,7 @@ import edu.mayo.lt.generated.jooq.tables.Roles;
 import edu.mayo.lt.generated.jooq.tables.Rolestasks;
 import edu.mayo.lt.generated.jooq.tables.Rtuquestion;
 import edu.mayo.lt.generated.jooq.tables.Searchtype;
+import edu.mayo.lt.generated.jooq.tables.SftpInboundFile;
 import edu.mayo.lt.generated.jooq.tables.Site;
 import edu.mayo.lt.generated.jooq.tables.Specialrequest;
 import edu.mayo.lt.generated.jooq.tables.Status;
@@ -298,6 +299,11 @@ public class Dbo extends SchemaImpl {
     public final Searchtype SEARCHTYPE = Searchtype.SEARCHTYPE;
 
     /**
+     * The table <code>dbo.sftp_inbound_file</code>.
+     */
+    public final SftpInboundFile SFTP_INBOUND_FILE = SftpInboundFile.SFTP_INBOUND_FILE;
+
+    /**
      * The table <code>dbo.Site</code>.
      */
     public final Site SITE = Site.SITE;
@@ -392,6 +398,7 @@ public class Dbo extends SchemaImpl {
             Rolestasks.ROLESTASKS,
             Rtuquestion.RTUQUESTION,
             Searchtype.SEARCHTYPE,
+            SftpInboundFile.SFTP_INBOUND_FILE,
             Site.SITE,
             Specialrequest.SPECIALREQUEST,
             Status.STATUS,
