@@ -59,7 +59,7 @@ public final class JooqSortUtils {
             Field<?> f = fieldFromTable(table, sortBy);
             if (f == null) continue;
 
-            boolean desc = s.sortOrder() != null && s.sortOrder().equalsIgnoreCase("desc");
+            boolean desc = s.sortOrder() == PageRequest.Sort.SortOrder.DESC;
 
             // Add SQL Server-friendly null ordering + actual value ordering
             orderBy.addAll(sqlServerNullsOrder(f, nullsPolicy));
@@ -143,4 +143,3 @@ public final class JooqSortUtils {
         return List.of(nullRank);
     }
 }
-

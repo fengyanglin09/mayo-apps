@@ -156,16 +156,16 @@ public class FormViewRepository {
 
         // ---- allow-lists (recommended; adjust to your API) ----
         final Set<String> allowedFilterFields = Set.of(
-                "phase", "type", "trackingNumber", "testName",
-                "priorityId", "requestId", "preliminaryId",
-                "consultantLanId", "submitterLanId",
-                "monitorApp", "fdaApproved",
-                "propSubDt", "submittedDt"
+//                "phase", "type", "trackingNumber", "testName",
+//                "priorityId", "requestId", "preliminaryId",
+//                "consultantLanId", "submitterLanId",
+//                "monitorApp", "fdaApproved",
+//                "propSubDt", "submittedDt"
         );
 
         final Set<String> allowedSortFields = Set.of(
-                "propSubDt", "submittedDt", "trackingNumber",
-                "priorityId", "phase", "type", "testName"
+//                "propSubDt", "submittedDt", "trackingNumber",
+//                "priorityId", "phase", "type", "testName"
         );
 
         // ---- build WHERE condition from filters ----

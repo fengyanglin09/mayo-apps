@@ -2,15 +2,17 @@ import {AfterViewInit, ChangeDetectorRef, Component, inject, OnInit} from '@angu
 import {FormViewService} from '../../services/form-view-service';
 import {FormViewRow} from '../../services/form-view-service.model';
 import {TableLazyLoadEvent, TableModule} from 'primeng/table';
-import {filter, finalize, Subject, switchMap, combineLatest} from 'rxjs';
+import {combineLatest, distinctUntilChanged, finalize, switchMap} from 'rxjs';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {NgForOf, NgStyle} from '@angular/common';
 import {Skeleton} from 'primeng/skeleton';
-import {createPageRequest, Filter, PageRequest, Sort} from '../../../../shared/models/pageRequest.model';
+import {createPageRequest, Filter, Sort} from '../../../../shared/models/pageRequest.model';
 import {FormsModule} from '@angular/forms';
-import {InputText} from 'primeng/inputtext';
 import {mergeFilters, toApiFilters, toApiSorts} from '../../../../shared';
 import {ActivatedRoute, Router} from '@angular/router';
+import { isEqual } from 'lodash-es';
+
+type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'taken-off' | 'topbar-search' | null;
 
 
 @UntilDestroy()
@@ -21,15 +23,14 @@ import {ActivatedRoute, Router} from '@angular/router';
     Skeleton,
     NgStyle,
     TableModule,
-    FormsModule,
-    InputText
+    FormsModule
   ],
   templateUrl: './form-view-page.html',
   styleUrl: './form-view-page.css',
 })
 export class FormViewPage implements OnInit, AfterViewInit {
 
-  formViewType: string = "";
+  formViewType: FormViewType = null;
 
   private formViewService = inject(FormViewService);
 
@@ -46,6 +47,11 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
   cols: ColumnHeader[] = [];
 
+  //this needs to be updated based on the page type
+  defaultFilters: Filter[] = [
+    // { field: 'phase', value: 'Waiting for prioritization' },
+    // { field: 'Type', value: 'RTU' }
+  ];
 
   protected totalRecords: number = 0;
 
@@ -53,23 +59,7 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
 
-    combineLatest([
-      this.route.params,
-      this.route.queryParams
-    ]).subscribe(([params, queryParams]) => {
-      this.formViewType = params['type'];
-      const value = queryParams['paramName'];
-    })
 
-
-
-    this.route.params.subscribe(params => {
-      this.formViewType = params['type'];
-    });
-
-    this.route.queryParams.subscribe(params => {
-      const value = params['paramName'];
-    });
 
     this.cols = [
       { field: 'trackingNumber', header: 'Tracking #', sortable: false, filterable: true },
@@ -81,6 +71,105 @@ export class FormViewPage implements OnInit, AfterViewInit {
     ];
 
 
+    combineLatest([
+      this.route.params.pipe(distinctUntilChanged(isEqual)),
+      this.route.queryParams.pipe(distinctUntilChanged(isEqual)),
+    ])
+      .pipe(
+        distinctUntilChanged(([prevParams, prevQuery], [currParams, currQuery]) =>
+          JSON.stringify(prevParams) === JSON.stringify(currParams) &&
+          JSON.stringify(prevQuery) === JSON.stringify(currQuery)
+        )
+      )
+      .pipe(
+      switchMap(([params, queryParams]) => {
+        this.formViewType = params['type'];
+
+        switch(this.formViewType){
+          case 'prioritization': {
+            this.defaultFilters = [
+              {field: 'phase', value: 'Waiting for prioritization', valueType: "TEXT", condition: "CONTAINS"},
+              {field: 'Type', value: 'RTU', valueType: "TEXT", condition: "EQUALS"}
+            ];
+            break;
+          }
+          case 'active': {
+            this.defaultFilters = [
+              {field: 'phase', value: 'Active', valueType: "TEXT", condition: "STARTS_WITH"},
+              {field: 'Type', value: 'RTU', valueType: "TEXT", condition: "EQUALS"}
+            ];
+            break;
+          }
+          case 'licensing': {
+            this.defaultFilters = [
+              {field: 'phase', value: 'License Review', valueType: "TEXT", condition: "CONTAINS"},
+              {field: 'Type', value: 'RTU', valueType: "TEXT", condition: "EQUALS"}
+            ];
+            break;
+          }
+          case 'cleared': {
+            this.defaultFilters = [
+              {field: 'phase', value: 'Cleared', valueType: "TEXT", condition: "CONTAINS"},
+              {field: 'Type', value: 'RTU', valueType: "TEXT", condition: "EQUALS"}
+            ];
+            break;
+          }
+          case 'taken-off': {
+            this.defaultFilters = [
+              {field: 'phase', value: 'Taken off List', valueType: "TEXT", condition: "CONTAINS"},
+              {field: 'Type', value: 'RTU', valueType: "TEXT", condition: "EQUALS"}
+            ];
+            break;
+          }
+          case 'topbar-search': {
+            // no default filters
+
+            const field = queryParams['searchType'];
+            const value = queryParams['searchTerm'];
+
+            this.defaultFilters = [
+              {field: field, value: value, valueType: "TEXT", condition: "CONTAINS"},
+              {field: 'Type', value: 'RTU', valueType: "TEXT", condition: "EQUALS"}
+            ];
+            break;
+          }
+          default: {
+
+
+
+            // // unknown type - navigate to a default page
+            // this.router.navigate(['/forms/view/prioritization']);
+            // return this.loadFormViewObservable(null);
+          }
+        }
+
+
+        return this.loadFormViewObservable(null);
+      })
+    )
+      .subscribe(response => {
+        // 1) Clear quickly (forces PrimeNG to rebuild rows)
+        // 2) Next microtask: apply real data
+        // queueMicrotask(() => {
+        this.formView = [...(response.items ?? [])];
+        this.totalRecords = response.meta.totalItems ?? 0;
+        this.cdr.detectChanges();
+        // });
+      });
+
+
+
+    // this.route.params.subscribe(params => {
+    //   this.formViewType = params['type'];
+    // });
+    //
+    // this.route.queryParams.subscribe(params => {
+    //   const value = params['paramName'];
+    // });
+
+
+
+
     this.loadFormViewLazy(null);
   }
 
@@ -89,7 +178,7 @@ export class FormViewPage implements OnInit, AfterViewInit {
   }
 
 
-  loadFormViewLazy(event?: TableLazyLoadEvent | null) {
+  loadFormViewObservable(event?: TableLazyLoadEvent | null) {
     const first = event?.first ?? 0;
     const rows  = event?.rows ?? 15;
     const page  = Math.floor(first / rows);
@@ -99,28 +188,25 @@ export class FormViewPage implements OnInit, AfterViewInit {
     // default sort
     const defaultSort: Sort = {
       sortBy: 'propSubDt',
-      sortOrder: 'desc'
+      sortOrder: 'DESC'
     };
 
     const sorts = toApiSorts(event, defaultSort);
 
-    const defaultFilters: Filter[] = [
-      { field: 'phase', value: 'Waiting for prioritization' },
-      { field: 'Type', value: 'RTU' }
-    ];
+
 
     const userFilters = toApiFilters(event);
 
 
     // console.log(userFilters);
 
-    const filters = mergeFilters(defaultFilters, userFilters);
+    const filters = mergeFilters(this.defaultFilters, userFilters);
 
     const pageRequest = createPageRequest({ page, size, filters, sorts });
 
     this.loading = true;
 
-    this.formViewService.getPaginatedFormViews(pageRequest)
+    return this.formViewService.getPaginatedFormViews(pageRequest)
       .pipe(
         untilDestroyed(this),
         finalize(() => setTimeout(() => {
@@ -128,18 +214,30 @@ export class FormViewPage implements OnInit, AfterViewInit {
           this.cdr.detectChanges();
         },1))
       )
-      .subscribe(response => {
-        // 1) Clear quickly (forces PrimeNG to rebuild rows)
-        // 2) Next microtask: apply real data
-        // queueMicrotask(() => {
-          this.formView = [...(response.items ?? [])];
-          this.totalRecords = response.meta.totalItems ?? 0;
-          this.cdr.detectChanges();
-        // });
-      });
+
+      // .subscribe(response => {
+      //   // 1) Clear quickly (forces PrimeNG to rebuild rows)
+      //   // 2) Next microtask: apply real data
+      //   // queueMicrotask(() => {
+      //     this.formView = [...(response.items ?? [])];
+      //     this.totalRecords = response.meta.totalItems ?? 0;
+      //     this.cdr.detectChanges();
+      //   // });
+      // });
   }
 
-
+  loadFormViewLazy(event?: TableLazyLoadEvent | null){
+    this.loadFormViewObservable(event)
+                  .subscribe(response => {
+                    // 1) Clear quickly (forces PrimeNG to rebuild rows)
+                    // 2) Next microtask: apply real data
+                    // queueMicrotask(() => {
+                      this.formView = [...(response.items ?? [])];
+                      this.totalRecords = response.meta.totalItems ?? 0;
+                      this.cdr.detectChanges();
+                    // });
+                  });
+  }
 
 
 
