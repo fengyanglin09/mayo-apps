@@ -32,6 +32,8 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
   formViewType: FormViewType = null;
 
+  topBarSearchField: string = '';
+
   private formViewService = inject(FormViewService);
 
   private cdr = inject(ChangeDetectorRef);
@@ -75,15 +77,17 @@ export class FormViewPage implements OnInit, AfterViewInit {
       this.route.params.pipe(distinctUntilChanged(isEqual)),
       this.route.queryParams.pipe(distinctUntilChanged(isEqual)),
     ])
-      .pipe(
-        distinctUntilChanged(([prevParams, prevQuery], [currParams, currQuery]) =>
-          JSON.stringify(prevParams) === JSON.stringify(currParams) &&
-          JSON.stringify(prevQuery) === JSON.stringify(currQuery)
-        )
-      )
+      // .pipe(
+      //   distinctUntilChanged(([prevParams, prevQuery], [currParams, currQuery]) =>
+      //     JSON.stringify(prevParams) === JSON.stringify(currParams) &&
+      //     JSON.stringify(prevQuery) === JSON.stringify(currQuery)
+      //   )
+      // )
       .pipe(
       switchMap(([params, queryParams]) => {
         this.formViewType = params['type'];
+
+        this.topBarSearchField = queryParams['searchType'];
 
         switch(this.formViewType){
           case 'prioritization': {
