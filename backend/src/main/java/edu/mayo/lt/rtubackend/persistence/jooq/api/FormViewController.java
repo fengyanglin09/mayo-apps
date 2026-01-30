@@ -31,9 +31,9 @@ public class FormViewController {
                 request.filters()
         );
 
-        if(paginatedForms.items().isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
+//        if(paginatedForms.items().isEmpty()) {
+//            return ResponseEntity.notFound().build();
+//        }
         return ResponseEntity.ok(paginatedForms);
     }
 

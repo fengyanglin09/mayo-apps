@@ -33,11 +33,56 @@ export function toApiFilters(event?: TableLazyLoadEvent | null): Filter[] {
       if (value === null || value === undefined) continue;
       if (typeof value === 'string' && value.trim() === '') continue;
 
-      out.push({ field, value: String(value) });
+      switch (getType(value)) {
+        case 'string':
+          out.push({
+            field,
+            value: String(value),
+            valueType: 'TEXT',
+            condition: 'CONTAINS'
+          });
+          break;
+        case 'number':
+          out.push({
+            field,
+            value: String(value),
+            valueType: 'NUMERIC',
+            condition: 'EQUALS'
+          });
+          break;
+        case 'boolean':
+          out.push({
+            field,
+            value: String(value),
+            valueType: 'BOOLEAN',
+            condition: 'EQUALS'
+          });
+          break;
+        case 'date':
+          out.push({
+            field,
+            value: String(value),
+            valueType: 'DATES',
+            condition: 'EQUALS'
+          });
+          break;
+        default:
+          // skip unknown types
+      }
+
+      // out.push({ field, value: String(value) });
     }
   }
 
   return out;
+}
+
+export function getType(value: unknown): 'string' | 'number' | 'boolean' | 'date' | 'unknown' {
+  if (typeof value === 'string') return 'string';
+  if (typeof value === 'number') return 'number';
+  if (typeof value === 'boolean') return 'boolean';
+  if (value instanceof Date) return 'date';
+  return 'unknown';
 }
 
 
@@ -52,7 +97,7 @@ export function toApiSorts(event?: TableLazyLoadEvent | null, defaultSort?: Sort
   if (event.multiSortMeta?.length) {
     return event.multiSortMeta.map(m => ({
       sortBy: m.field,
-      sortOrder: m.order === -1 ? 'desc' : 'asc'
+      sortOrder: m.order === -1 ? 'DESC' : 'ASC'
     }));
   }
 
@@ -60,7 +105,7 @@ export function toApiSorts(event?: TableLazyLoadEvent | null, defaultSort?: Sort
   if (event.sortField) {
     return [{
       sortBy: event.sortField as string,
-      sortOrder: event.sortOrder === -1 ? 'desc' : 'asc'
+      sortOrder: event.sortOrder === -1 ? 'DESC' : 'ASC'
     }];
   }
 

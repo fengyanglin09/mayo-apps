@@ -8,8 +8,17 @@ public record PageRequest(
         List<Sort> sorts,
         List<Filter> filters
 ) {
-    public record Sort(String sortBy, String sortOrder) {}   // asc|desc
-    public record Filter(String field, String value) {}
+    public record Sort(String sortBy, SortOrder sortOrder) {
+        public enum SortOrder { ASC, DESC }
+    }
+    public record Filter(String field, String value, ValueType valueType, Condition condition) {
+        public enum Condition {
+            STARTS_WITH, CONTAINS, NOT_CONTAINS, ENDS_WITH, EQUALS, NOT_EQUALS
+        }
+        public enum ValueType {
+            TEXT, NUMERIC, BOOLEAN, DATES
+        }
+    }
 
     public PageRequest {
         if (page < 0) page = 0;

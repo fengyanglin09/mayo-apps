@@ -7,12 +7,14 @@ export interface PageRequest {
 
 export interface Sort {
   sortBy: string;
-  sortOrder: 'asc' | 'desc';
+  sortOrder: 'ASC' | 'DESC';
 }
 
 export interface Filter {
   field: string;
   value: string;
+  valueType: 'TEXT' | 'NUMERIC' | 'BOOLEAN' | 'DATES';
+  condition: 'STARTS_WITH' | 'CONTAINS' | 'NOT_CONTAINS' | 'ENDS_WITH' | 'EQUALS' | 'NOT_EQUALS'
 }
 
 

@@ -48,6 +48,7 @@ import edu.mayo.lt.generated.jooq.tables.Roles;
 import edu.mayo.lt.generated.jooq.tables.Rolestasks;
 import edu.mayo.lt.generated.jooq.tables.Rtuquestion;
 import edu.mayo.lt.generated.jooq.tables.Searchtype;
+import edu.mayo.lt.generated.jooq.tables.SftpInboundFile;
 import edu.mayo.lt.generated.jooq.tables.Site;
 import edu.mayo.lt.generated.jooq.tables.Specialrequest;
 import edu.mayo.lt.generated.jooq.tables.Status;
@@ -282,6 +283,11 @@ public class Tables {
      * The table <code>dbo.searchType</code>.
      */
     public static final Searchtype SEARCHTYPE = Searchtype.SEARCHTYPE;
+
+    /**
+     * The table <code>dbo.sftp_inbound_file</code>.
+     */
+    public static final SftpInboundFile SFTP_INBOUND_FILE = SftpInboundFile.SFTP_INBOUND_FILE;
 
     /**
      * The table <code>dbo.Site</code>.

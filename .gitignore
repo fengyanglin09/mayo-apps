@@ -2,14 +2,5 @@
 /frontend/dist/*
 /frontend/node_modules/*
 
-/backend/src/main/resources/static/chunk-MHWY62NY.js
-/backend/src/main/resources/static/chunk-XKZSH2FN.js
-/backend/src/main/resources/static/main-KTYH5VAV.js
-/backend/src/main/resources/static/media/primeicons-4GST5W3O.woff2
-/backend/src/main/resources/static/media/primeicons-DHQU4SEP.svg
-/backend/src/main/resources/static/media/primeicons-GEFHGEHP.ttf
-/backend/src/main/resources/static/media/primeicons-P53SE5CV.woff
-/backend/src/main/resources/static/media/primeicons-RSSEDYLY.eot
-/backend/src/main/resources/static/styles-UFYL5OMV.css
-/sftpLocal/temp/5744e2dd-7f08-46fc-ad51-eb504cce48b6__.RTU2021-18700.xml
-/sftpLocal/temp/e2d9891f-84c5-4fc3-b005-63ad0454d940__.RTU2021-50000.xml
+/backend/src/main/resources/static/
+/sftpLocal/temp/

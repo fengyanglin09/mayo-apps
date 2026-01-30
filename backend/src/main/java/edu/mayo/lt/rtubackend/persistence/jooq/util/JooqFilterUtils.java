@@ -22,23 +22,38 @@ import static org.jooq.impl.DSL.noCondition;
 /**
  * Generic filter builder that is SQL Server friendly (no ILIKE).
  *
- * Default behavior (no operator in Filter):
- *  - String:
- *      - If field is "phase" or "type" (or "Type"): exact match (eq)
- *      - Otherwise: contains (LIKE %value%) with LIKE escaping
- *  - Number/Boolean/Date/Time/Enum: eq
+ * Filter supports:
+ *  - condition(): STARTS_WITH, CONTAINS, NOT_CONTAINS, ENDS_WITH, EQUALS, NOT_EQUALS (nullable)
+ *  - valueType(): TEXT, NUMERIC, BOOLEAN, DATES (nullable)
  *
- * Unknown field or unparsable value => returns null.
+ * Behavior:
+ *  - If condition() is null:
+ *      - Strings: exact match for "phase"/"type", otherwise CONTAINS
+ *      - Non-strings: EQUALS
  *
- * Note: This does NOT rely on likeIgnoreCase() to avoid SQL Server 'ILIKE' issues.
- * Case sensitivity is controlled by SQL Server collation. If you need forced CI search,
- * use the optional LOWER-based branch in stringContains(...).
+ *  - If valueType() is provided, it influences parsing / casting:
+ *      - TEXT: treat value as text (string operators for string columns; eq/ne for non-string)
+ *      - NUMERIC: parse as number; only EQUALS/NOT_EQUALS supported; if column is String, optionally cast column
+ *      - BOOLEAN: parse as boolean; only EQUALS/NOT_EQUALS supported; if column is String, compare normalized text
+ *      - DATES: parse as date/time; only EQUALS/NOT_EQUALS supported; supports LocalDate/LocalDateTime/OffsetDateTime/Instant,
+ *              and can optionally parse date-only to LocalDateTime ranges if you want (not enabled by default).
+ *
+ * Unknown field or unparsable value => returns null (ignored).
+ *
  */
 public final class JooqFilterUtils {
 
     private JooqFilterUtils() {}
 
-    /** AND all filters together. Returns noCondition() if filters is null/empty or all invalid. */
+
+    /***
+     *
+     *  @param table jOOQ generated table (e.g., FORM_VIEW)
+     *  @param filters list of filters
+     *  @param allowedFields optional allow-list (case-insensitive). null/empty => allow all
+     *
+     */
+
     public static Condition andAll(
             Table<?> table,
             List<PageRequest.Filter> filters,
@@ -54,7 +69,6 @@ public final class JooqFilterUtils {
         return c;
     }
 
-    /** Convert one Filter to a Condition (or null if invalid). */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static Condition toCondition(
             Table<?> table,
@@ -76,74 +90,216 @@ public final class JooqFilterUtils {
 
         Class<?> t = f.getType();
 
+        PageRequest.Filter.Condition cond = filter.condition();     // may be null
+        PageRequest.Filter.ValueType vt = filter.valueType();       // may be null
+
+        // Default condition when not provided
+        PageRequest.Filter.Condition effectiveCond =
+                (cond == null) ? PageRequest.Filter.Condition.EQUALS : cond;
+
+        // -------------------- ValueType overrides --------------------
+
+        if (vt == PageRequest.Filter.ValueType.NUMERIC) {
+            if (!isEqNe(effectiveCond)) return null;
+
+            BigDecimal num;
+            try {
+                num = new BigDecimal(v);
+            } catch (Exception e) {
+                return null;
+            }
+
+            if (Number.class.isAssignableFrom(t)) {
+                Number n = parseNumber(v, (Class<? extends Number>) t);
+                if (n == null) return null;
+                return applyEqNe((Field) f, effectiveCond, n);
+            }
+
+            if (t == String.class) {
+                Field<String> sf = (Field<String>) f;
+
+                // NOTE: cast may error if column has non-numeric values. Switch to TRY_CONVERT if needed.
+                Field<BigDecimal> casted = sf.cast(BigDecimal.class);
+                return applyEqNe(casted, effectiveCond, num);
+
+                // Safer alternative:
+                // Field<BigDecimal> tryCasted =
+                //     DSL.field("TRY_CONVERT(decimal(38,10), {0})", BigDecimal.class, sf);
+                // return applyEqNe(tryCasted, effectiveCond, num);
+            }
+
+            return null;
+        }
+
+        if (vt == PageRequest.Filter.ValueType.BOOLEAN) {
+            if (!isEqNe(effectiveCond)) return null;
+
+            Boolean b = parseBoolean(v);
+            if (b == null) return null;
+
+            if (t == Boolean.class || t == boolean.class) {
+                return applyEqNe((Field<Boolean>) f, effectiveCond, b);
+            }
+
+            if (t == String.class) {
+                Field<String> sf = (Field<String>) f;
+                String token = b ? "true" : "false";
+                return applyEqNe(DSL.lower(sf), effectiveCond, token);
+            }
+
+            return null;
+        }
+
+        if (vt == PageRequest.Filter.ValueType.DATES) {
+            if (!isEqNe(effectiveCond)) return null;
+
+            if (t == LocalDate.class) {
+                LocalDate d = parseLocalDate(v);
+                return d == null ? null : applyEqNe((Field<LocalDate>) f, effectiveCond, d);
+            }
+            if (t == LocalDateTime.class) {
+                LocalDateTime dt = parseLocalDateTime(v);
+                return dt == null ? null : applyEqNe((Field<LocalDateTime>) f, effectiveCond, dt);
+            }
+            if (t == OffsetDateTime.class) {
+                OffsetDateTime odt = parseOffsetDateTime(v);
+                return odt == null ? null : applyEqNe((Field<OffsetDateTime>) f, effectiveCond, odt);
+            }
+            if (t == Instant.class) {
+                Instant ins = parseInstant(v);
+                return ins == null ? null : applyEqNe((Field<Instant>) f, effectiveCond, ins);
+            }
+
+            if (t == String.class) {
+                Field<String> sf = (Field<String>) f;
+
+                OffsetDateTime odt = parseOffsetDateTime(v);
+                if (odt != null) {
+                    Field<OffsetDateTime> col =
+                            DSL.field("TRY_CONVERT(datetimeoffset, {0})", OffsetDateTime.class, sf);
+                    return applyEqNe(col, effectiveCond, odt);
+                }
+
+                LocalDateTime ldt = parseLocalDateTime(v);
+                if (ldt != null) {
+                    Field<LocalDateTime> col =
+                            DSL.field("TRY_CONVERT(datetime2, {0})", LocalDateTime.class, sf);
+                    return applyEqNe(col, effectiveCond, ldt);
+                }
+
+                LocalDate ld = parseLocalDate(v);
+                if (ld != null) {
+                    Field<LocalDate> col =
+                            DSL.field("TRY_CONVERT(date, {0})", LocalDate.class, sf);
+                    return applyEqNe(col, effectiveCond, ld);
+                }
+
+                return null;
+            }
+
+            return null;
+        }
+
+        // ✅ Explicit TEXT handling (and null behaves like old “default”)
+        if (vt == PageRequest.Filter.ValueType.TEXT) {
+            // TEXT means: string operators only make sense on string columns.
+            if (t == String.class) {
+                Field<String> sf = (Field<String>) f;
+
+                // If condition is missing, keep your original default behavior
+                if (cond == null) {
+                    if (isExactMatchStringField(sf)) return sf.eq(v);
+                    return stringLike(sf, PageRequest.Filter.Condition.CONTAINS, v);
+                }
+
+                return switch (cond) {
+                    case STARTS_WITH, CONTAINS, NOT_CONTAINS, ENDS_WITH -> stringLike(sf, cond, v);
+                    case EQUALS -> sf.eq(v);
+                    case NOT_EQUALS -> sf.ne(v);
+                };
+            }
+
+            // Non-string column + TEXT: only allow eq/ne (compare stringified DB value is DB-specific).
+            // Safer to just reject non-eq/ne here.
+            if (!isEqNe(effectiveCond)) return null;
+
+            // For eq/ne against non-string columns, we try the typed path first (if it matches), else ignore.
+            // (Example: valueType=TEXT but field is enum -> allow EQUALS by parsing enum names)
+            if (t.isEnum()) {
+                Object ev = parseEnumIgnoreCase((Class<? extends Enum>) t, v);
+                return ev == null ? null : applyEqNe((Field) f, effectiveCond, ev);
+            }
+
+            // Otherwise: reject to avoid implicit CASTs or surprising semantics
+            return null;
+        }
+
+        // -------------------- Normal behavior when valueType is null --------------------
+
         // ---------- Strings ----------
         if (t == String.class) {
             Field<String> sf = (Field<String>) f;
 
-            // Common "dimension" fields usually want exact match, not contains.
-            // Adjust this list to what your API expects.
-            if (isExactMatchStringField(sf)) {
-                return sf.eq(v);
+            if (cond == null) {
+                if (isExactMatchStringField(sf)) return sf.eq(v);
+                return stringLike(sf, PageRequest.Filter.Condition.CONTAINS, v);
             }
 
-            // Contains using SQL Server friendly LIKE (no ILIKE)
-            return stringContains(sf, v);
+            return switch (cond) {
+                case STARTS_WITH, CONTAINS, NOT_CONTAINS, ENDS_WITH -> stringLike(sf, cond, v);
+                case EQUALS -> sf.eq(v);
+                case NOT_EQUALS -> sf.ne(v);
+            };
         }
 
         // ---------- Booleans ----------
         if (t == Boolean.class || t == boolean.class) {
             Boolean b = parseBoolean(v);
             if (b == null) return null;
-            return ((Field<Boolean>) f).eq(b);
+            return applyEqNe((Field<Boolean>) f, cond, b);
         }
 
         // ---------- Numbers ----------
         if (Number.class.isAssignableFrom(t)) {
             Number n = parseNumber(v, (Class<? extends Number>) t);
             if (n == null) return null;
-            return ((Field) f).eq(n);
+            return applyEqNe((Field) f, cond, n);
         }
 
         // ---------- Dates / Times ----------
         if (t == LocalDate.class) {
             LocalDate d = parseLocalDate(v);
-            return d == null ? null : ((Field<LocalDate>) f).eq(d);
+            return d == null ? null : applyEqNe((Field<LocalDate>) f, cond, d);
         }
-
         if (t == LocalDateTime.class) {
             LocalDateTime dt = parseLocalDateTime(v);
-            return dt == null ? null : ((Field<LocalDateTime>) f).eq(dt);
+            return dt == null ? null : applyEqNe((Field<LocalDateTime>) f, cond, dt);
         }
-
         if (t == OffsetDateTime.class) {
             OffsetDateTime odt = parseOffsetDateTime(v);
-            return odt == null ? null : ((Field<OffsetDateTime>) f).eq(odt);
+            return odt == null ? null : applyEqNe((Field<OffsetDateTime>) f, cond, odt);
         }
-
         if (t == Instant.class) {
             Instant ins = parseInstant(v);
-            return ins == null ? null : ((Field<Instant>) f).eq(ins);
+            return ins == null ? null : applyEqNe((Field<Instant>) f, cond, ins);
         }
 
         // ---------- Enums ----------
         if (t.isEnum()) {
             Object ev = parseEnumIgnoreCase((Class<? extends Enum>) t, v);
             if (ev == null) return null;
-            return ((Field) f).eq(ev);
+            return applyEqNe((Field) f, cond, ev);
         }
 
-        // Fallback: unknown types -> ignore filter
         return null;
     }
 
     // -------------------- field lookup --------------------
 
     private static Field<?> fieldFromTable(Table<?> table, String fieldName) {
-        // Prefer identifier lookup first
         Field<?> f = table.field(DSL.name(fieldName));
         if (f != null) return f;
 
-        // Fallback: case-insensitive scan
         for (Field<?> candidate : table.fields()) {
             if (candidate.getName().equalsIgnoreCase(fieldName)) return candidate;
             if (candidate.getQualifiedName().last().equalsIgnoreCase(fieldName)) return candidate;
@@ -159,36 +315,39 @@ public final class JooqFilterUtils {
         return false;
     }
 
-    // -------------------- string helpers (SQL Server friendly) --------------------
+    // -------------------- string helpers --------------------
 
-    /**
-     * SQL Server-friendly contains.
-     * Uses LIKE with escaping. Case sensitivity depends on DB collation.
-     *
-     * If you MUST force case-insensitive regardless of collation, uncomment the LOWER branch.
-     */
-    private static Condition stringContains(Field<String> f, String value) {
-        String pattern = "%" + escapeLike(value) + "%";
-
-        // Works on SQL Server. Uses DB collation rules for case-sensitivity.
-        return f.like(pattern, '!');
-
-        // If you need forced case-insensitive search regardless of collation:
-        // String v = value.toLowerCase(Locale.ROOT);
-        // return lower(f).like("%" + escapeLike(v) + "%", '!');
+    private static Condition stringLike(Field<String> f, PageRequest.Filter.Condition cond, String value) {
+        return switch (cond) {
+            case STARTS_WITH -> f.like(escapeLike(value) + "%", '!');
+            case ENDS_WITH -> f.like("%" + escapeLike(value), '!');
+            case CONTAINS -> f.like("%" + escapeLike(value) + "%", '!');
+            case NOT_CONTAINS -> f.notLike("%" + escapeLike(value) + "%", '!');
+            default -> null;
+        };
     }
 
-    /** Escape LIKE special chars %, _, and the escape char itself (!). */
     private static String escapeLike(String s) {
         return s.replace("!", "!!").replace("%", "!%").replace("_", "!_");
     }
 
-    /** Fields that should be eq() instead of contains(). Customize to your API. */
     private static boolean isExactMatchStringField(Field<String> f) {
         String n = f.getName();
         return n.equalsIgnoreCase("phase")
                 || n.equalsIgnoreCase("type")
                 || n.equalsIgnoreCase("Type");
+    }
+
+    // -------------------- eq/ne helpers --------------------
+
+    private static boolean isEqNe(PageRequest.Filter.Condition c) {
+        return c == PageRequest.Filter.Condition.EQUALS || c == PageRequest.Filter.Condition.NOT_EQUALS;
+    }
+
+    private static <T> Condition applyEqNe(Field<T> f, PageRequest.Filter.Condition cond, T value) {
+        if (cond == null || cond == PageRequest.Filter.Condition.EQUALS) return f.eq(value);
+        if (cond == PageRequest.Filter.Condition.NOT_EQUALS) return f.ne(value);
+        return null;
     }
 
     // -------------------- parsers --------------------
@@ -212,8 +371,6 @@ public final class JooqFilterUtils {
             if (target == Float.class) return Float.valueOf(s);
             if (target == BigDecimal.class) return new BigDecimal(s);
             if (target == BigInteger.class) return new BigInteger(s);
-
-            // safe fallback
             return new BigDecimal(s);
         } catch (Exception e) {
             return null;
@@ -222,7 +379,7 @@ public final class JooqFilterUtils {
 
     private static LocalDate parseLocalDate(String s) {
         try {
-            return LocalDate.parse(s); // ISO yyyy-MM-dd
+            return LocalDate.parse(s);
         } catch (DateTimeParseException e) {
             return null;
         }
@@ -230,7 +387,6 @@ public final class JooqFilterUtils {
 
     private static LocalDateTime parseLocalDateTime(String s) {
         try {
-            // accept "yyyy-MM-dd HH:mm:ss" and ISO "yyyy-MM-ddTHH:mm:ss"
             if (s.contains(" ")) return LocalDateTime.parse(s.replace(" ", "T"));
             return LocalDateTime.parse(s);
         } catch (DateTimeParseException e) {
