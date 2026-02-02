@@ -70,7 +70,7 @@ export class SideMenuService {
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
           },
-          routerLink:['/forms/taken-off']
+          routerLink:['/404']
         },
         {
           label: 'Advanced Search',
@@ -79,7 +79,7 @@ export class SideMenuService {
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
           },
-          routerLink:['/forms/taken-off']
+          routerLink:['/404']
         },
         {
           label: 'Letter Template',
@@ -88,7 +88,7 @@ export class SideMenuService {
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
           },
-          routerLink:['/forms/taken-off']
+          routerLink:['/404']
         },
       ]
     },
@@ -99,11 +99,13 @@ export class SideMenuService {
           label: 'About',
           icon: 'fa fa-info-circle',
           // shortcut: '⌘+O'
+          routerLink:['/generals/about-info']
         },
         {
           label: 'Division & Lab',
           icon: 'fa fa-flask',
           // badge: '2'
+          routerLink:['/generals/divisions-labs']
         },
         // {
         //   label: 'Logout',

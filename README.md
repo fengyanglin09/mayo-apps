@@ -18,3 +18,11 @@ If you want to learn more about creating good readme files then refer the follow
 - [ASP.NET Core](https://github.com/aspnet/Home)
 - [Visual Studio Code](https://github.com/Microsoft/vscode)
 - [Chakra Core](https://github.com/Microsoft/ChakraCore)
+
+
+
+## git .ignore
+1. remove caching
+```shell
+git rm --cached -r src/main/resources/static/
+```
