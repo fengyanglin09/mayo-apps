@@ -12,6 +12,7 @@ export const routes: Routes = [
     canActivateChild: [authGuard],
     children:[
       {path:'', loadChildren: () => import('./feature/rtuse-forms/rtuse-forms.routes').then(m => m.FORM_VIEWS_ROUTES)},
+      {path: 'generals', loadChildren: () => import('./feature/generals/rtuse-generals.routes').then(m => m.RTUSE_GENERALS_ROUTES)},
     ]
   },
   {path: 'error', component: AppError},
