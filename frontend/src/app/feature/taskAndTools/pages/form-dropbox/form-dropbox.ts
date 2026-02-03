@@ -1,28 +1,19 @@
 import {Component, inject, ViewChild} from '@angular/core';
-import {Message} from 'primeng/message';
-import {finalize} from 'rxjs';
 import {SftpUploadService} from '../../services/sftp-upload-service';
 import {FileUpload} from 'primeng/fileupload';
-import {ProgressSpinner} from 'primeng/progressspinner';
-import {NgForOf, NgIf} from '@angular/common';
-import {Button, ButtonDirective} from 'primeng/button';
 import {MessageService, PrimeTemplate} from 'primeng/api';
 import {Toast} from 'primeng/toast';
-import {Badge} from 'primeng/badge';
 import {HttpEventType, HttpResponse} from '@angular/common/http';
+import {formatBytes, isAcceptedFileType} from '../../../../shared';
+import {ButtonDirective} from 'primeng/button';
 
 @Component({
   selector: 'app-form-dropbox',
   imports: [
     FileUpload,
-    ProgressSpinner,
-    NgIf,
-    ButtonDirective,
-    PrimeTemplate,
     Toast,
-    Button,
-    Badge,
-    NgForOf
+    ButtonDirective,
+    PrimeTemplate
   ],
   templateUrl: './form-dropbox.html',
   styleUrl: './form-dropbox.css',
@@ -30,31 +21,98 @@ import {HttpEventType, HttpResponse} from '@angular/common/http';
 })
 export class FormDropbox {
 
-  private sftpUploadService = inject(SftpUploadService);
-  private msgService = inject(MessageService);
+  protected readonly formatBytes = formatBytes;
+
+  protected fileLimit: number = 5; // maximum number of files allowed
+
+  private uploadSvc = inject(SftpUploadService);
+  private msg = inject(MessageService);
 
   @ViewChild('fu') fu!: FileUpload;
 
+  files: File[] = [];
+
+  dragging = false;
   uploading = false;
   progress = 0;
 
   // tune these
   maxFileSize = 50 * 1024 * 1024; // 50 MB
-  accept = '*/*'; // e.g. "application/pdf,image/*"
+  accept = '.xml'; // e.g. "application/pdf,image/*"
 
 
-  /**
-   * Called when user clicks Upload (or when we call fu.upload()) in customUpload mode.
-   * PrimeNG passes { files: File[], ... } to uploadHandler. :contentReference[oaicite:1]{index=1}
-   */
-  onUploadHandler(event: any) {
-    const files: File[] = event?.files ?? [];
-    if (!files.length) return;
+// Called by PrimeNG (Choose Files) AND our drop zone
+  addFiles(newFiles: File[]) {
+    const existing = new Set(this.files.map(f => this.keyOf(f)));
+
+    for (const f of newFiles) {
+      if (f.size > this.maxFileSize) {
+        this.msg.add({ severity: 'warn', summary: 'File too large', detail: f.name });
+        continue;
+      }
+      if (this.accept !== '*/*' && !isAcceptedFileType(f, this.accept)) {
+        this.msg.add({ severity: 'warn', summary: 'File type not allowed', detail: f.name });
+        continue;
+      }
+
+      const k = this.keyOf(f);
+      if (!existing.has(k)) {
+        this.files.push(f);
+        existing.add(k);
+      }
+    }
+
+    if(this.files.length > this.fileLimit) {
+      this.msg.add({ severity: 'warn', summary: 'Too many files', detail: `Maximum ${this.fileLimit} files allowed.` });
+    }
+
+  }
+
+  // PrimeNG "Choose" callback
+  onPrimeSelect(event: any) {
+    this.addFiles(event?.files ?? []);
+  }
+
+  // Drop zone handlers
+  onDragOver(ev: DragEvent) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.dragging = true;
+  }
+
+  onDragLeave(ev: DragEvent) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.dragging = false;
+  }
+
+  onDrop(ev: DragEvent) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.dragging = false;
+
+    const dt = ev.dataTransfer;
+    if (!dt?.files?.length) return;
+
+    this.addFiles(Array.from(dt.files));
+  }
+
+  remove(i: number) {
+    this.files.splice(i, 1);
+  }
+
+  clear() {
+    this.files = [];
+    this.progress = 0;
+  }
+
+  uploadAll() {
+    if (!this.files.length || this.uploading) return;
 
     this.uploading = true;
     this.progress = 0;
 
-    this.sftpUploadService.uploadFiles(files).subscribe({
+    this.uploadSvc.uploadFiles(this.files).subscribe({
       next: (evt) => {
         if (evt.type === HttpEventType.UploadProgress) {
           const total = evt.total ?? 0;
@@ -62,14 +120,18 @@ export class FormDropbox {
         }
 
         if (evt instanceof HttpResponse) {
-          this.msgService.add({ severity: 'success', summary: 'Uploaded', detail: `${files.length} file(s) uploaded.` });
-          this.fu.clear();        // clears UI + internal queue
+          this.msg.add({
+            severity: 'success',
+            summary: 'Uploaded',
+            detail: `${this.files.length} file(s) uploaded.`
+          });
+          this.clear();
           this.progress = 100;
           this.uploading = false;
         }
       },
       error: (err) => {
-        this.msgService.add({
+        this.msg.add({
           severity: 'error',
           summary: 'Upload failed',
           detail: err?.error?.message ?? 'Please try again.'
@@ -79,43 +141,9 @@ export class FormDropbox {
     });
   }
 
-
-  // onUpload(event: any){
-  //   this.uploading = true;
-  //   const files:File[] = event.files;
-  //   const formData = new FormData();
-  //
-  //
-  //   this.sftpUploadService.uploadFile(files)
-  //     .pipe(
-  //       finalize(() => {this.uploading = false})
-  //     )
-  //     .subscribe(res => {
-  //       // Add upload files to the list
-  //       files.forEach((file: File) => {this.uploadedFiles.push(file)});
-  //       this.msgs = [];
-  //
-  //       const message = new Message();
-  //       message.severity = 'success';
-  //       message.text = `${files.length} file(s) uploaded successfully`
-  //       this.msgs.push(
-  //         message
-  //       )
-  //
-  //     },
-  //       error => {
-  //         this.msgs = [];
-  //         const message = new Message();
-  //         message.severity = 'error';
-  //         message.text = `File upload failed: ${error.message}`
-  //         this.msgs.push(
-  //           message
-  //         )
-  //       }
-  //     )
-  //
-  // };
-
+  private keyOf(f: File): string {
+    return `${f.name}|${f.size}|${f.lastModified}`;
+  }
 
 
 }

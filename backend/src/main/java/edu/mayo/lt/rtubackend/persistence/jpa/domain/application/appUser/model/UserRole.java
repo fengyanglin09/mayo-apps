@@ -15,7 +15,13 @@ public enum UserRole {
     EDITOR(UserRole.ROLE_PREFIX + "EDITOR", "EDITOR", "editor", ""),
     USER(UserRole.ROLE_PREFIX + "USER", "USER", "user", ""),
     ADMIN(UserRole.ROLE_PREFIX + "ADMIN", "ADMIN", "admin", ""),
-    TECH(UserRole.ROLE_PREFIX + "TECH", "TECH", "Technician", "");
+    TECH(UserRole.ROLE_PREFIX + "TECH", "TECH", "Technician", ""),
+    SYSADMIN(UserRole.ROLE_PREFIX + "SYSADMIN", "SYSADMIN", "system admin", "rtu user"),
+    IT_SUPPORT(UserRole.ROLE_PREFIX + "IT_SUPPORT", "IT_SUPPORT", "it support", "rtu user"),
+    LIAISON(UserRole.ROLE_PREFIX + "LIAISON", "LIAISON", "liaison", "rtu user"),
+    READ_ONLY(UserRole.ROLE_PREFIX + "READ_ONLY", "READ_ONLY", "read only", "rtu user"),
+    REGULATORY_USER(UserRole.ROLE_PREFIX + "REGULATORY_USER", "regulatory user", "Technician", "rtu user");
+
 
     public static final String ROLE_PREFIX = "ROLE_";
     public static final String AUTHORIZED_SECURITY_ROLE = ROLE_PREFIX + "AUTHORIZED";

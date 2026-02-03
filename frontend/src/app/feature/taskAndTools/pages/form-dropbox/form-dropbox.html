@@ -1,26 +1,68 @@
 <p-toast></p-toast>
 
-<p-fileUpload
-  #fu
-  name="files"
-  mode="advanced"
-  [multiple]="true"
-  [customUpload]="true"
-  [auto]="false"
-  [accept]="accept"
-  [maxFileSize]="maxFileSize"
-  (uploadHandler)="onUploadHandler($event)"
+<div
+  class="dropzone"
+  [class.dragging]="dragging"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
 >
-  <!-- Optional custom content area (keeps default buttons) -->
-  <ng-template pTemplate="content">
-    <div class="p-2">
-      <div *ngIf="uploading">Uploading… {{progress}}%</div>
-    </div>
-  </ng-template>
-</p-fileUpload>
+  <div class="dropzone-inner">
+    <i class="pi pi-cloud-upload drop-icon"></i>
+    <div class="title">Drop files here</div>
+    <div class="subtitle">or choose files to upload</div>
 
-<!--&lt;!&ndash; Optional external button (instead of the built-in Upload button) &ndash;&gt;-->
-<!--<div class="mt-2">-->
-<!--  <button pButton type="button" label="Upload" icon="pi pi-upload"-->
-<!--          (click)="uploadAll()" [disabled]="uploading"></button>-->
-<!--</div>-->
+
+    <!-- PrimeNG choose button (we hide its default advanced UI) -->
+    <p-fileUpload
+      mode="basic"
+      name="files"
+      [customUpload]="true"
+      [auto]="false"
+      [multiple]="true"
+      [accept]="accept"
+      [maxFileSize]="maxFileSize"
+      chooseLabel="Choose Files"
+      (onSelect)="onPrimeSelect($event)"
+    >
+
+    </p-fileUpload>
+  </div>
+</div>
+
+<div class="actions">
+  <button pButton type="button" label="Upload" icon="pi pi-upload"
+          (click)="uploadAll()" [disabled]="files.length === 0 || files.length > fileLimit || uploading"></button>
+
+  <button pButton type="button" label="Clear" icon="pi pi-times"
+          class="p-button-secondary"
+          (click)="clear()" [disabled]="files.length === 0 || uploading"></button>
+</div>
+
+@if (uploading){
+  <div class="progress">
+    <div>Uploading… {{progress}}%</div>
+    <div class="bar">
+      <div class="fill" [style.width.%]="progress"></div>
+    </div>
+  </div>
+}
+
+
+@if(files.length > 0){
+  <div class="queue">
+    <h4>Queue</h4>
+
+    @for(f of files; track $index){
+      <div class="row">
+        <div class="name">{{ f.name }}</div>
+        <div class="meta">{{ formatBytes(f.size) }}</div>
+        <button pButton type="button" icon="pi pi-trash"
+                class="p-button-text p-button-danger"
+                (click)="remove($index)" [disabled]="uploading"></button>
+      </div>
+    }
+
+  </div>
+}
+
