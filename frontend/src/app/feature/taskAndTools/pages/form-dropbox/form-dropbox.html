@@ -1,0 +1,26 @@
+<p-toast></p-toast>
+
+<p-fileUpload
+  #fu
+  name="files"
+  mode="advanced"
+  [multiple]="true"
+  [customUpload]="true"
+  [auto]="false"
+  [accept]="accept"
+  [maxFileSize]="maxFileSize"
+  (uploadHandler)="onUploadHandler($event)"
+>
+  <!-- Optional custom content area (keeps default buttons) -->
+  <ng-template pTemplate="content">
+    <div class="p-2">
+      <div *ngIf="uploading">Uploading… {{progress}}%</div>
+    </div>
+  </ng-template>
+</p-fileUpload>
+
+<!--&lt;!&ndash; Optional external button (instead of the built-in Upload button) &ndash;&gt;-->
+<!--<div class="mt-2">-->
+<!--  <button pButton type="button" label="Upload" icon="pi pi-upload"-->
+<!--          (click)="uploadAll()" [disabled]="uploading"></button>-->
+<!--</div>-->
