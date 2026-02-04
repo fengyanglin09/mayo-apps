@@ -6,6 +6,7 @@ import {Toast} from 'primeng/toast';
 import {HttpEventType, HttpResponse} from '@angular/common/http';
 import {formatBytes, isAcceptedFileType} from '../../../../shared';
 import {ButtonDirective} from 'primeng/button';
+import {ProgressBar} from 'primeng/progressbar';
 
 @Component({
   selector: 'app-form-dropbox',
@@ -13,7 +14,8 @@ import {ButtonDirective} from 'primeng/button';
     FileUpload,
     Toast,
     ButtonDirective,
-    PrimeTemplate
+    PrimeTemplate,
+    ProgressBar
   ],
   templateUrl: './form-dropbox.html',
   styleUrl: './form-dropbox.css',
@@ -35,6 +37,9 @@ export class FormDropbox {
   dragging = false;
   uploading = false;
   progress = 0;
+  indeterminate = true;
+  uploadedBytes = 0;
+
 
   // tune these
   maxFileSize = 50 * 1024 * 1024; // 50 MB
@@ -102,8 +107,12 @@ export class FormDropbox {
   }
 
   clear() {
+    this.progress = 100;
+    this.uploading = false;
+// keep the queue visible for a moment OR clear immediately:
     this.files = [];
-    this.progress = 0;
+// don't set progress back to 0 here unless you want it reset
+
   }
 
   uploadAll() {
@@ -114,20 +123,37 @@ export class FormDropbox {
 
     this.uploadSvc.uploadFiles(this.files).subscribe({
       next: (evt) => {
+
+        if (evt.type === HttpEventType.Sent) {
+          this.progress = 0;
+          this.uploadedBytes = 0;
+        }
+
         if (evt.type === HttpEventType.UploadProgress) {
-          const total = evt.total ?? 0;
-          if (total > 0) this.progress = Math.round((evt.loaded / total) * 100);
+          const loaded = evt.loaded ?? 0;
+          const total = evt.total;
+
+          this.uploadedBytes = loaded;
+
+          // ✅ switch to determinate only if total is known and > 0
+          if (typeof total === 'number' && total > 0) {
+            this.indeterminate = false;
+            this.progress = Math.round((loaded / total) * 100);
+          }
         }
 
         if (evt instanceof HttpResponse) {
+          this.indeterminate = false;
+          this.progress = 100;
+          this.uploading = false;
+
           this.msg.add({
             severity: 'success',
             summary: 'Uploaded',
             detail: `${this.files.length} file(s) uploaded.`
           });
+
           this.clear();
-          this.progress = 100;
-          this.uploading = false;
         }
       },
       error: (err) => {
@@ -137,6 +163,7 @@ export class FormDropbox {
           detail: err?.error?.message ?? 'Please try again.'
         });
         this.uploading = false;
+        this.indeterminate = false;
       }
     });
   }

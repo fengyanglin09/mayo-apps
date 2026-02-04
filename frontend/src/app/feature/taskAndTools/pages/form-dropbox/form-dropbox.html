@@ -40,12 +40,24 @@
 </div>
 
 @if (uploading){
-  <div class="progress">
-    <div>Uploading… {{progress}}%</div>
-    <div class="bar">
-      <div class="fill" [style.width.%]="progress"></div>
+  <p-progressBar
+    [value]="progress"
+    [mode]="indeterminate ? 'indeterminate' : 'determinate'">
+  </p-progressBar>
+
+  @if (indeterminate){
+    <div class="mt-2">
+      Uploaded {{ formatBytes(uploadedBytes) }}…
     </div>
-  </div>
+  }
+
+
+  <!--  <div class="progress">-->
+<!--    <div>Uploading… {{progress}}%</div>-->
+<!--    <div class="bar">-->
+<!--      <div class="fill" [style.width.%]="progress"></div>-->
+<!--    </div>-->
+<!--  </div>-->
 }
 
 
