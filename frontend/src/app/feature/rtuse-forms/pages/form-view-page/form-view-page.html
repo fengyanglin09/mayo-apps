@@ -5,8 +5,9 @@
 <!--    <p-button type="button" icon="pi pi-refresh" (click)="reset()" text />-->
 <!--    <p-button type="button" icon="pi pi-chevron-right" (click)="next()" [disabled]="isLastPage()" text />-->
 <!--  </div>-->
-
+  @if (tableVisible) {
   <p-table
+      #dt
       [tableStyle]="{ 'min-width': '75rem' }"
       [scrollable]="true"
       scrollHeight="650px"
@@ -115,4 +116,5 @@
     </ng-template>
 
   </p-table>
+  }
 </div>

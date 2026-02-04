@@ -14,6 +14,7 @@ import {AppAuthenticationService} from './core/services/app-authentication';
 import Aura from '@primeuix/themes/aura';
 import {CORE_PROVIDERS} from './core/config/core.providers';
 import {httpErrorInterceptor} from './core/http/http-error.interceptor';
+import {MessageService} from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [

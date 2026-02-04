@@ -90,8 +90,40 @@ export class SideMenuService {
           },
           routerLink:['/404']
         },
+        {
+          label: 'RTU Form Dropbox',
+          icon: 'fa fa-file-upload',
+          // shortcut: '⌘+N',
+          command(event: MenuItemCommandEvent) {
+            // console.log('Menu item clicked');
+          },
+          routerLink:['/tasks-and-tools/form-dropbox']
+        },
       ]
     },
+    // {
+    //   label: 'Managements',
+    //   items: [
+    //     {
+    //       label: 'Sftp Integration',
+    //       icon: 'fa fa-exchange-alt',
+    //       // shortcut: '⌘+N',
+    //       command(event: MenuItemCommandEvent) {
+    //         // console.log('Menu item clicked');
+    //       },
+    //       routerLink:['/404']
+    //     },
+    //     {
+    //       label: 'Users',
+    //       icon: 'fa fa-users',
+    //       // shortcut: '⌘+N',
+    //       command(event: MenuItemCommandEvent) {
+    //         // console.log('Menu item clicked');
+    //       },
+    //       routerLink:['/404']
+    //     }
+    //   ]
+    // },
     {
       label: 'General',
       items: [

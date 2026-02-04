@@ -35,7 +35,7 @@ public class SftpIntegrationFlowConfig {
                         c -> c
                                 .id("sftpInboundPoller")
                                 .autoStartup(props.poll().autoStartup())
-                                .poller(Pollers.fixedDelay(props.poll().fixedDelaySeconds() )
+                                .poller(Pollers.fixedDelay(props.poll().fixedDelay() )
                                 .maxMessagesPerPoll(props.poll().maxFilesPerPoll())) // supplier returns a list; we will split it
                 )
                 .split() // List<String> -> individual String messages
