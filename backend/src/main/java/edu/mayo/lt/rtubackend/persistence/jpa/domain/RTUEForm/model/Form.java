@@ -1,0 +1,147 @@
+package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
+
+import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "Form", schema = "dbo")
+public class Form {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "preliminaryId")
+    private Preliminary preliminary;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "productUseid")
+    private ProductUseDef productUseid;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "statusId")
+    private Status status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dispositionId")
+    private Disposition disposition;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "requestId")
+    private Request request;
+
+    @Size(max = 30)
+    @NotNull
+    @Column(name = "updt_user", nullable = false, length = 30)
+    private String updtUser;
+
+    @NotNull
+    @Column(name = "updt_time", nullable = false)
+    private Instant updtTime;
+
+    @Size(max = 30)
+    @Column(name = "trackingNumber", length = 30)
+    private String trackingNumber;
+
+    @Column(name = "submittedDt")
+    private Instant submittedDt;
+
+    @Column(name = "propSubDt")
+    private Instant propSubDt;
+
+    @Lob
+    @Column(name = "testName")
+    private String testName;
+
+    @Lob
+    @Column(name = "productUseDesc")
+    private String productUseDesc;
+
+    @NotNull
+    @Column(name = "kitLinked", nullable = false)
+    private Boolean kitLinked = false;
+
+    @NotNull
+    @Column(name = "kitAttached", nullable = false)
+    private Boolean kitAttached = false;
+
+    @NotNull
+    @Column(name = "kitMailed", nullable = false)
+    private Boolean kitMailed = false;
+
+    @NotNull
+    @Column(name = "haveSop", nullable = false)
+    private Boolean haveSop = false;
+
+    @NotNull
+    @Column(name = "sopLinked", nullable = false)
+    private Boolean sopLinked = false;
+
+    @NotNull
+    @Column(name = "sopAttached", nullable = false)
+    private Boolean sopAttached = false;
+
+    @NotNull
+    @Column(name = "sopMailed", nullable = false)
+    private Boolean sopMailed = false;
+
+    @Lob
+    @Column(name = "analytes")
+    private String analytes;
+
+    @NotNull
+    @Column(name = "thirdPartyRights", nullable = false)
+    private Boolean thirdPartyRights = false;
+
+    @Column(name = "regulatoryAssigned")
+    private Boolean regulatoryAssigned;
+
+    @Size(max = 500)
+    @Column(name = "methodAssay", length = 500)
+    private String methodAssay;
+
+    @Size(max = 250)
+    @Column(name = "diseaseCondition", length = 250)
+    private String diseaseCondition;
+
+    @NotNull
+    @ColumnDefault("0")
+    @Column(name = "haveKit", nullable = false)
+    private Boolean haveKit = false;
+
+    @Size(max = 30)
+    @Column(name = "type", length = 30)
+    private String type;
+
+    @Lob
+    @Column(name = "attachments")
+    private String attachments;
+
+    @Size(max = 10)
+    @Column(name = "version", length = 10)
+    private String version;
+
+    @OneToMany(mappedBy = "relatedFormid")
+    private Set<FormMerge> formMerges = new LinkedHashSet<>();
+
+    @OneToMany(mappedBy = "formid")
+    private Set<Link> links = new LinkedHashSet<>();
+
+    @OneToMany(mappedBy = "formid")
+    private Set<Person> people = new LinkedHashSet<>();
+
+    @OneToMany
+    private Set<GeneratedResponseLetter> generatedResponseLetters = new LinkedHashSet<>();
+
+}

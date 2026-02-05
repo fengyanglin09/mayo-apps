@@ -359,4 +359,8 @@
     </changeSet>
 
 
+    <changeSet id="20260205-0" author="m245951">
+        <modifyDataType tableName="sftp_inbound_file" schemaName="dbo" columnName="last_error" newDataType="varchar(5000)"/>
+    </changeSet>
+
 </databaseChangeLog>
