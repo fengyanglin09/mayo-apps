@@ -27,7 +27,7 @@ public class Form {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "productUseid")
-    private ProductUseDef productUseid;
+    private ProductUseDef productUseDef;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "statusId")

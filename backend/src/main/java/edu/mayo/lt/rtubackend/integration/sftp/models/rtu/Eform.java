@@ -1,7 +1,7 @@
 package edu.mayo.lt.rtubackend.integration.sftp.models.rtu;
 
 
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.Form;
+
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -269,10 +269,14 @@ public class Eform {
 	public static final String INCUBATION = "INCUBATION";
 
 	private Map<String, String> rocheRoyaltyMap = new HashMap<String, String>();
-	
+
+    public static final String LIFE_CYCLE = "LiveCycle";
+    public static final String WEB = "Web";
+    public static final String LIFE_CYCLE_VERSION = "v1";
 
 
-	public void setBorreliaYes(String borreliaYes) {
+
+    public void setBorreliaYes(String borreliaYes) {
 		rocheRoyaltyMap.put(Eform.BORRELIA, borreliaYes);
 	}
 
@@ -498,8 +502,8 @@ public class Eform {
         eform.setReagentsList(form.getSfMain().getSfTestInfo().getSfReagents().getListReagents());
         eform.setReagentInAlreadyImplementedTest(form.getSfMain().getSfTestInfo().getSfReagentsSubQA().getYesNoReagents());
         eform.setReagentsDesc(form.getSfMain().getSfTestInfo().getSfReagentsSubQA().getReagentsKits());
-        eform.setType(Form.LIFE_CYCLE);
-        eform.setVersion(Form.LIFE_CYCLE_VERSION);
+        eform.setType(LIFE_CYCLE);
+        eform.setVersion(LIFE_CYCLE_VERSION);
 
         if (form.getSfMain().getSfTestInfo().getSfInventionDisclosure() != null) {
             eform.setInventionDisclosure(form.getSfMain().getSfTestInfo().getSfInventionDisclosure().getYesNoInventionDisclosure());

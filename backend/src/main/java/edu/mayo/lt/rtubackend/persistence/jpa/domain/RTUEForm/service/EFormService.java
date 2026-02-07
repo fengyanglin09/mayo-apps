@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service;
 
 import edu.mayo.lt.rtubackend.exception.DuplicateException;
+import edu.mayo.lt.rtubackend.exception.ValidationException;
 import edu.mayo.lt.rtubackend.integration.sftp.models.rtu.Eform;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.FormOrigRepository;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
@@ -35,7 +36,7 @@ public class EFormService {
             //verify that this is not a duplicate submission
             if(!formOrigRepository.existsByTrackingNumberIgnoreCase(eform.getTrackingNumber())) {
                 if (eform.getTrackingNumber().startsWith("RTU")) {
-
+                    saveEFormToDatabase(eform);
                     //save eform
                     log.info("EForm with tracking number: {} successfully validated and saved by submitter: {}", eform.getTrackingNumber(), submitter.getLanId());
 
@@ -48,7 +49,44 @@ public class EFormService {
 
 
 
+        }else{
+            throw new ValidationException("EForm signature not varified for tracking number: {}" + eform.getTrackingNumber());
         }
+
+    }
+
+    private void saveEFormToDatabase(Eform eform) {
+        //todo save to assayOrig
+        //todo save to assay
+
+        //todo save to platformsOrig
+        //todo save to platforms
+
+        //todo save to requestOrig
+        //todo save to request
+
+        //todo save to formOrig
+        //todo save to form
+
+        //todo save to personOrig
+        //todo save to person
+
+        //todo save to rocheRoyaltyChklistOrig
+        //todo save to rocheRoyaltyChklist
+
+        //todo save to status
+
+        //todo save to phase
+
+
+
+
+
+
+
+
+
+
 
     }
 

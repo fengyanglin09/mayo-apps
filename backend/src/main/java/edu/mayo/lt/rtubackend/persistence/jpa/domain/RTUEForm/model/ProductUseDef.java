@@ -39,10 +39,10 @@ public class ProductUseDef {
     @Column(name = "productUse", length = 100)
     private String productUse;
 
-    @OneToMany(mappedBy = "productUseid")
-    private Set<Form> forms = new LinkedHashSet<>();
-
-    @OneToMany
-    private Set<Regulatory> regulatories = new LinkedHashSet<>();
+//    @OneToMany(mappedBy = "productUseid")
+//    private Set<Form> forms = new LinkedHashSet<>();
+//
+//    @OneToMany
+//    private Set<Regulatory> regulatories = new LinkedHashSet<>();
 
 }

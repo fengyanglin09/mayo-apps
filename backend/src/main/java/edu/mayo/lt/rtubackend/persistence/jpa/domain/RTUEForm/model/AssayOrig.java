@@ -124,7 +124,7 @@ public class AssayOrig {
     @Column(name = "nextGen", nullable = false)
     private Boolean nextGen = false;
 
-    @OneToMany(mappedBy = "assayOrig")
-    private Set<RequestOrig> requestOrigs = new LinkedHashSet<>();
+//    @OneToMany(mappedBy = "assayOrig")
+//    private Set<RequestOrig> requestOrigs = new LinkedHashSet<>();
 
 }
