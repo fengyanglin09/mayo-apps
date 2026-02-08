@@ -3,27 +3,46 @@ package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service;
 import edu.mayo.lt.rtubackend.exception.DuplicateException;
 import edu.mayo.lt.rtubackend.exception.ValidationException;
 import edu.mayo.lt.rtubackend.integration.sftp.models.rtu.Eform;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.AssayOrig;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.FormOrig;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.PlatformsOrig;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.RequestOrig;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.AssayOrigRepository;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.FormOrigRepository;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.PlatformsOrigRepository;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.RequestOrigRepository;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserRole;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
+import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.AssayOrigDto.eFormToAssayOrig;
+import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.FormOrigDto.eFormToFormOrig;
+import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.PlatformsOrigDto.eFormToPlatformsOrig;
+import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.RequestOrigDto.eformToRequestOrig;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class EFormService {
 
     private final UserService userService;
 
     private final FormOrigRepository formOrigRepository;
+
+    private final AssayOrigRepository assayOrigRepository;
+
+    private final PlatformsOrigRepository platformsOrigRepository;
+    private final RequestOrigRepository requestOrigRepository;
 
 
     public void validateAndSaveEForm(Eform eform) {
@@ -55,35 +74,32 @@ public class EFormService {
 
     }
 
+    //this method needs to be called within a transaction (a public method) to ensure that the entire save process is atomic and can be rolled back in case of any failure during the save operation. This is important to maintain data integrity and consistency in the database, especially when multiple related entities are being saved as part of the EForm submission process.
     private void saveEFormToDatabase(Eform eform) {
-        //todo save to assayOrig
-        //todo save to assay
-
-        //todo save to platformsOrig
-        //todo save to platforms
-
-        //todo save to requestOrig
-        //todo save to request
-
-        //todo save to formOrig
-        //todo save to form
-
-        //todo save to personOrig
-        //todo save to person
-
-        //todo save to rocheRoyaltyChklistOrig
-        //todo save to rocheRoyaltyChklist
-
-        //todo save to status
-
-        //todo save to phase
 
 
+        RequestOrig requestOrig = eformToRequestOrig(eform);
+
+        AssayOrig assayOrig = eFormToAssayOrig(eform);
+
+        AssayOrig savedAssayOrig = assayOrigRepository.save(assayOrig);
+
+        requestOrig.setAssayOrig(savedAssayOrig);
+
+        PlatformsOrig platformsOrig = eFormToPlatformsOrig(eform);
+
+        PlatformsOrig savedPlatformsOrig = platformsOrigRepository.save(platformsOrig);
+
+        requestOrig.setPlatformsOrig(savedPlatformsOrig);
+
+        RequestOrig savedRequestOrig = requestOrigRepository.save(requestOrig);
 
 
+        FormOrig formOrig = eFormToFormOrig(eform);
 
+        formOrig.setRequestOrig(savedRequestOrig);
 
-
+        FormOrig saveFormOrig = formOrigRepository.save(formOrig);
 
 
 

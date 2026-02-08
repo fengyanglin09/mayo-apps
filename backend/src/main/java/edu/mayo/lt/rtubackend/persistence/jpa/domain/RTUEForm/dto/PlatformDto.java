@@ -39,4 +39,22 @@ public class PlatformDto implements Serializable {
     @NotNull
     Boolean none;
     Set<RequestDto> requests;
+
+    public static Platform platformOrigToPlatform(PlatformsOrigDto platformsOrigDto){
+        Platform platform = new Platform();
+
+        platform.setUpdtUser(platformsOrigDto.getUpdtUser());
+        platform.setLuminex(platformsOrigDto.getLuminex());
+        platform.setNucleicAcids(platformsOrigDto.getNucleicAcids());
+        platform.setClickIt(platformsOrigDto.getClickIt());
+        platform.setEnzymatic(platformsOrigDto.getEnzymatic());
+        platform.setBridged(platformsOrigDto.getBridged());
+        platform.setTrackerSys(platformsOrigDto.getTrackerSys());
+        platform.setProlongGold(platformsOrigDto.getProlongGold());
+        platform.setBioprdictive(platformsOrigDto.getBioprdictive());
+        platform.setNone(platformsOrigDto.getNone());
+
+        return platform;
+    }
+
 }

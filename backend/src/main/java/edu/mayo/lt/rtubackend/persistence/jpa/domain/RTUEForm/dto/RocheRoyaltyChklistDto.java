@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto;
 
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.RocheRoyaltyChklist;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.RocheRoyaltyChklistOrig;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Value;
@@ -21,4 +22,14 @@ public class RocheRoyaltyChklistDto implements Serializable {
     Instant updtTime;
     RequestDto requestid;
     String textValue;
+
+    public static RocheRoyaltyChklist rocheRoyaltyChklistOrigToRocheRoyaltyChklist(RocheRoyaltyChklistOrig rocheRoyaltyChklistOrig){
+        RocheRoyaltyChklist rocheRoyaltyChklist = new RocheRoyaltyChklist();
+
+        rocheRoyaltyChklist.setUpdtUser(rocheRoyaltyChklistOrig.getUpdtUser());
+        rocheRoyaltyChklist.setTextValue(rocheRoyaltyChklistOrig.getValue());
+        rocheRoyaltyChklist.setRocheRoyaltyDefid(rocheRoyaltyChklistOrig.getRocheRoyaltyDef());
+
+        return rocheRoyaltyChklist;
+    }
 }

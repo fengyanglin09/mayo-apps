@@ -2,6 +2,7 @@ package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto;
 
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.Form;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.FormOrig;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.AppPropertyRepository;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.ProductUseDefRepository;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -60,7 +61,7 @@ public class FormDto implements Serializable {
     String version;
 
 
-    public static Form formOrigToForm(FormOrig formOrig, ProductUseDefRepository productUseDefRepository) {
+    public static Form formOrigToForm(FormOrig formOrig, ProductUseDefRepository productUseDefRepository, AppPropertyRepository appPropertyRepository) {
         Form form = new Form();
 
         form.setUpdtUser(formOrig.getUpdtUser());
@@ -86,7 +87,11 @@ public class FormDto implements Serializable {
         form.setMethodAssay(formOrig.getMethodAssay());
         form.setDiseaseCondition(formOrig.getDiseaseCondition());
         form.setThirdPartyRights(formOrig.getThirdPartyRights());
-        form.setRegulatoryAssigned(Boolean.valueOf(propertyService.getProperty("RegulatoryAssigned").toLowerCase()));
+        appPropertyRepository.findByNameIgnoreCase("RegulatoryAssigned")
+                .ifPresentOrElse(
+                        property -> form.setRegulatoryAssigned(Boolean.valueOf(property.getValue().toLowerCase())),
+                        () -> form.setRegulatoryAssigned(false)
+                );
         form.setHaveKit(formOrig.getHaveKit());
         form.setType(formOrig.getType());
         form.setVersion(formOrig.getVersion());

@@ -129,7 +129,7 @@ public class RequestOrigDto implements Serializable {
     String existingRtuNbr;
 
 
-    public static RequestOrig EformToRequestOrig(Eform eform){
+    public static RequestOrig eformToRequestOrig(Eform eform){
         RequestOrig requestOrig = new RequestOrig();
 
         requestOrig.setUpdtUser(eform.getLANID4());

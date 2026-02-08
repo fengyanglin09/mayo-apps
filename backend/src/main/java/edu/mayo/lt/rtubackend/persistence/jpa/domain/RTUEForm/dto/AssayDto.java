@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto;
 
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.Assay;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.AssayOrig;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Value;
@@ -59,4 +60,31 @@ public class AssayDto implements Serializable {
     @NotNull
     Boolean nextGen;
     Set<RequestDto> requests;
+    
+    
+        public static Assay assayOrigToAssay(AssayOrig assayOrig){
+            Assay assay = new Assay();
+            assay.setUpdtUser(assayOrig.getUpdtUser());
+            assay.setCghArray(assayOrig.getCghArray());
+            assay.setCulture(assayOrig.getCulture());
+            assay.setCish(assayOrig.getCish());
+            assay.setDnaSeq(assayOrig.getDnaSeq());
+            assay.setElisa(assayOrig.getElisa());
+            assay.setEnzymaticAssay(assayOrig.getEnzymaticAssay());
+            assay.setFish(assayOrig.getFish());
+            assay.setFlowCytometry(assayOrig.getFlowCytometry());
+            assay.setGenotyping(assayOrig.getGenotyping());
+            assay.setHplc(assayOrig.getHplc());
+            assay.setImmunoassay(assayOrig.getImmunoassay());
+            assay.setImmunoFl(assayOrig.getImmunoFl());
+            assay.setMassSpec(assayOrig.getMassSpec());
+            assay.setMlpa(assayOrig.getMlpa());
+            assay.setMultiplexSpec(assayOrig.getMultiplexSpec());
+            assay.setPcr(assayOrig.getPcr());
+            assay.setNextGen(assayOrig.getNextGen());
+            assay.setOther(assayOrig.getOther());
+            assay.setDescription(assayOrig.getDescription());
+            return assay;
+        }
+    
 }
