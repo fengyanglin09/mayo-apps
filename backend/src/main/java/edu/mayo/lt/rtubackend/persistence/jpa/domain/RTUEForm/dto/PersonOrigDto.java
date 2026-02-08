@@ -50,7 +50,7 @@ public class PersonOrigDto implements Serializable {
     public static final String SUBMITTER = "Submitter";
     public static final String LIAISON_SUBMITTER = "LiaisonSub";
     
-    public static PersonOrig eFormToConsultant(Eform eform) {
+    public static PersonOrig eFormToConsultantOrig(Eform eform) {
         PersonOrig personOrig = new PersonOrig();
         
         personOrig.setType(CONSULTANT);
@@ -68,7 +68,7 @@ public class PersonOrigDto implements Serializable {
         return personOrig;
     }
 
-    public static PersonOrig eFormToConsultant2(Eform eform) {
+    public static PersonOrig eFormToConsultant2Orig(Eform eform) {
         String name = eform.getNameConsultant2();
         if(!Objects.isNull(name) && !name.isBlank()) {
             PersonOrig personOrig = new PersonOrig();
@@ -90,8 +90,8 @@ public class PersonOrigDto implements Serializable {
         return null;
     }
 
-
-    public static PersonOrig eFormToAdditionalContact(Eform eform) {
+    //this is the devTechOrig
+    public static PersonOrig eFormToAdditionalContactOrig(Eform eform) {
 
         String additionalContactType = eform.getAdditionalContactType();
         
@@ -119,7 +119,7 @@ public class PersonOrigDto implements Serializable {
     }
 
 
-    public static PersonOrig eFormToSubmitter(Eform eform) {
+    public static PersonOrig eFormToSubmitterOrig(Eform eform) {
         PersonOrig personOrig = new PersonOrig();
 
         personOrig.setType(SUBMITTER);
@@ -135,7 +135,7 @@ public class PersonOrigDto implements Serializable {
         return personOrig;
     }
     
-    public static PersonOrig eFormToLiaison(Eform eform) {
+    public static PersonOrig eFormToLiaisonOrig(Eform eform) {
         PersonOrig personOrig = new PersonOrig();
 
         personOrig.setUpdtUser(eform.getLANID4());

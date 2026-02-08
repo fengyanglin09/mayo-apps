@@ -3,14 +3,8 @@ package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service;
 import edu.mayo.lt.rtubackend.exception.DuplicateException;
 import edu.mayo.lt.rtubackend.exception.ValidationException;
 import edu.mayo.lt.rtubackend.integration.sftp.models.rtu.Eform;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.AssayOrig;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.FormOrig;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.PlatformsOrig;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.RequestOrig;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.AssayOrigRepository;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.FormOrigRepository;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.PlatformsOrigRepository;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.RequestOrigRepository;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.*;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.*;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserRole;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.service.UserService;
@@ -26,6 +20,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.AssayOrigDto.eFormToAssayOrig;
 import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.FormOrigDto.eFormToFormOrig;
+import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.PersonOrigDto.*;
 import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.PlatformsOrigDto.eFormToPlatformsOrig;
 import static edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.RequestOrigDto.eformToRequestOrig;
 
@@ -43,6 +38,7 @@ public class EFormService {
 
     private final PlatformsOrigRepository platformsOrigRepository;
     private final RequestOrigRepository requestOrigRepository;
+    private final PersonOrigRepository personOrigRepository;
 
 
     public void validateAndSaveEForm(Eform eform) {
@@ -74,6 +70,8 @@ public class EFormService {
 
     }
 
+
+    //todo - finish this method
     //this method needs to be called within a transaction (a public method) to ensure that the entire save process is atomic and can be rolled back in case of any failure during the save operation. This is important to maintain data integrity and consistency in the database, especially when multiple related entities are being saved as part of the EForm submission process.
     private void saveEFormToDatabase(Eform eform) {
 
@@ -101,7 +99,28 @@ public class EFormService {
 
         FormOrig saveFormOrig = formOrigRepository.save(formOrig);
 
+        PersonOrig consultantOrig = eFormToConsultantOrig(eform);
+        PersonOrig consultant2Orig = eFormToConsultant2Orig(eform);
+        PersonOrig submitterOrigOrig = eFormToSubmitterOrig(eform);
+        PersonOrig devTechOrig = eFormToAdditionalContactOrig(eform);
+        PersonOrig liaisonOrig = eFormToLiaisonOrig(eform);
 
+        consultantOrig.setFormOrig(saveFormOrig);
+        personOrigRepository.save(consultantOrig);
+        if(consultant2Orig != null){
+            consultant2Orig.setFormOrig(saveFormOrig);
+            personOrigRepository.save(consultant2Orig);
+        }
+
+        submitterOrigOrig.setFormOrig(saveFormOrig);
+        personOrigRepository.save(submitterOrigOrig);
+        if(devTechOrig != null){
+            devTechOrig.setFormOrig(saveFormOrig);
+            personOrigRepository.save(devTechOrig);
+        }
+
+        liaisonOrig.setFormOrig(saveFormOrig);
+        personOrigRepository.save(liaisonOrig);
 
 
     }
