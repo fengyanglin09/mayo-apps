@@ -43,7 +43,7 @@ public class PhaseDef {
     @Column(name = "phasekey", length = 100)
     private String phasekey;
 
-    @OneToMany(mappedBy = "phaseDefid")
+    @OneToMany(mappedBy = "phaseDef")
     private Set<Phase> phases = new LinkedHashSet<>();
 
 }

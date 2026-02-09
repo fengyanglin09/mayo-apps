@@ -21,7 +21,7 @@ public class Person {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "formid")
-    private Form formid;
+    private Form form;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "laboratoryId")

@@ -20,11 +20,11 @@ public class Phase {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "statusid")
-    private Status statusid;
+    private Status status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "phaseDefid")
-    private PhaseDef phaseDefid;
+    private PhaseDef phaseDef;
 
     @Size(max = 30)
     @NotNull

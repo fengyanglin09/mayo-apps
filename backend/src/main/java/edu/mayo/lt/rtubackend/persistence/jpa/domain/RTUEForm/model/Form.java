@@ -135,10 +135,10 @@ public class Form {
     @OneToMany(mappedBy = "relatedFormid")
     private Set<FormMerge> formMerges = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "formid")
+    @OneToMany(mappedBy = "form")
     private Set<Link> links = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "formid")
+    @OneToMany(mappedBy = "form")
     private Set<Person> people = new LinkedHashSet<>();
 
     @OneToMany

@@ -20,7 +20,7 @@ public class Link {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "formid")
-    private Form formid;
+    private Form form;
 
     @Size(max = 30)
     @NotNull

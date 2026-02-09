@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto;
 
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.Platform;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.PlatformsOrig;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Value;
@@ -40,19 +41,19 @@ public class PlatformDto implements Serializable {
     Boolean none;
     Set<RequestDto> requests;
 
-    public static Platform platformOrigToPlatform(PlatformsOrigDto platformsOrigDto){
+    public static Platform platformOrigToPlatform(PlatformsOrig platformsOrig){
         Platform platform = new Platform();
 
-        platform.setUpdtUser(platformsOrigDto.getUpdtUser());
-        platform.setLuminex(platformsOrigDto.getLuminex());
-        platform.setNucleicAcids(platformsOrigDto.getNucleicAcids());
-        platform.setClickIt(platformsOrigDto.getClickIt());
-        platform.setEnzymatic(platformsOrigDto.getEnzymatic());
-        platform.setBridged(platformsOrigDto.getBridged());
-        platform.setTrackerSys(platformsOrigDto.getTrackerSys());
-        platform.setProlongGold(platformsOrigDto.getProlongGold());
-        platform.setBioprdictive(platformsOrigDto.getBioprdictive());
-        platform.setNone(platformsOrigDto.getNone());
+        platform.setUpdtUser(platformsOrig.getUpdtUser());
+        platform.setLuminex(platformsOrig.getLuminex());
+        platform.setNucleicAcids(platformsOrig.getNucleicAcids());
+        platform.setClickIt(platformsOrig.getClickIt());
+        platform.setEnzymatic(platformsOrig.getEnzymatic());
+        platform.setBridged(platformsOrig.getBridged());
+        platform.setTrackerSys(platformsOrig.getTrackerSys());
+        platform.setProlongGold(platformsOrig.getProlongGold());
+        platform.setBioprdictive(platformsOrig.getBioprdictive());
+        platform.setNone(platformsOrig.getNone());
 
         return platform;
     }
