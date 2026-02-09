@@ -46,7 +46,7 @@ public class Division {
     @JoinColumn(name = "siteId")
     private Site site;
 
-    @OneToMany(mappedBy = "divisionid")
-    private Set<Laboratory> laboratories = new LinkedHashSet<>();
+//    @OneToMany(mappedBy = "divisionid")
+//    private Set<Laboratory> laboratories = new LinkedHashSet<>();
 
 }

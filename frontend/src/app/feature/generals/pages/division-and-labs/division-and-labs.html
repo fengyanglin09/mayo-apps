@@ -1,1 +1,9 @@
 <p>division-and-labs works!</p>
+
+
+<div>
+  @for ( lab of labDto; track  lab.id) {
+    <p>Lab name: {{ lab.name }}</p>
+    <p>Lab Division: {{ lab.division.name }}</p>
+  }
+</div>

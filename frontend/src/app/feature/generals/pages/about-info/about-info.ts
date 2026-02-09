@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 
 @Component({
   selector: 'app-about-info',
@@ -7,6 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './about-info.css',
   standalone: true
 })
-export class AboutInfo {
+export class AboutInfo implements OnInit {
+    ngOnInit(): void {
+
+    }
 
 }

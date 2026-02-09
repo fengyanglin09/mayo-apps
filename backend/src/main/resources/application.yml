@@ -47,6 +47,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
       client:
         registration:
           entra:        # you can name it "azure" or "entra"
@@ -133,6 +136,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
       client:
         registration:
           entra:        # you can name it "azure" or "entra"
@@ -150,6 +156,9 @@ spring:
         provider:
           entra:
             issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+
+
+
 
 
 
