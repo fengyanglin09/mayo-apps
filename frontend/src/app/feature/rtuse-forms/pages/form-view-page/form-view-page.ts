@@ -9,8 +9,11 @@ import {Skeleton} from 'primeng/skeleton';
 import {createPageRequest, Filter, Sort} from '../../../../shared/models/pageRequest.model';
 import {FormsModule} from '@angular/forms';
 import {mergeFilters, toApiFilters, toApiSorts} from '../../../../shared';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {isEqual} from 'lodash-es';
+import {Button} from 'primeng/button';
+import {MessageService} from 'primeng/api';
+import {Toast} from 'primeng/toast';
 
 type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'taken-off' | 'topbar-search' | null;
 
@@ -23,12 +26,17 @@ type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'tak
     Skeleton,
     NgStyle,
     TableModule,
-    FormsModule
+    FormsModule,
+    RouterLink,
+    Button,
+    Toast
   ],
   templateUrl: './form-view-page.html',
   styleUrl: './form-view-page.css',
 })
 export class FormViewPage implements OnInit, AfterViewInit {
+
+  private msgService =  inject(MessageService);
 
   @ViewChild('dt') table!: Table;
 
@@ -68,12 +76,12 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
 
     this.cols = [
-      { field: 'trackingNumber', header: 'Tracking #', sortable: false, filterable: true },
-      { field: 'testName', header: 'Test Name' , sortable: false, filterable: false },
-      { field: 'liaisonAssigName', header: 'Liaison' , sortable: false, filterable: false },
-      { field: 'testType', header: 'Test Type' , sortable: false, filterable: false },
-      { field: 'propSubDt', header: 'Test Pkt Dt' , sortable: true, filterable: false },
-      { field: 'consultantSiteName', header: 'Site' , sortable: false, filterable: false }
+      {id: 1, field: 'trackingNumber', header: 'Tracking #', sortable: false, filterable: true },
+      {id: 2, field: 'testName', header: 'Test Name' , sortable: false, filterable: false },
+      {id: 3, field: 'liaisonAssigName', header: 'Liaison' , sortable: false, filterable: false },
+      {id: 4, field: 'testType', header: 'Test Type' , sortable: false, filterable: false },
+      {id: 5, field: 'propSubDt', header: 'Test Pkt Dt' , sortable: true, filterable: false },
+      {id: 6, field: 'consultantSiteName', header: 'Site' , sortable: false, filterable: false }
     ];
 
 
@@ -241,8 +249,7 @@ export class FormViewPage implements OnInit, AfterViewInit {
   }
 
 
-
-
-
-
+  protected exportToCSV() {
+    this.msgService.add({severity: 'info', summary: 'Info', detail: 'export to CSV clicked'});
+  }
 }

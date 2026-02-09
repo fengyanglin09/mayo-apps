@@ -10,7 +10,7 @@
       #dt
       [tableStyle]="{ 'min-width': '75rem' }"
       [scrollable]="true"
-      scrollHeight="650px"
+      scrollHeight="680px"
       [columns]="cols"
       [value]="formView"
       [lazy]="true"
@@ -73,16 +73,40 @@
     </ng-template>
     <ng-template #body let-rowData let-columns="columns">
       <tr style="height:46px">
-        <td *ngFor="let col of columns">
-          {{rowData[col.field]}}
-        </td>
+
+        @for(col of columns; track col) {
+
+          @if(col.field === 'trackingNumber'){
+            <td>
+              <a class="styled-link" [routerLink]="['/forms-detail', rowData[col.field]]">{{rowData[col.field]}}</a>
+
+            </td>
+          }
+          @else{
+            <td>
+              {{rowData[col.field]}}
+            </td>
+          }
+
+
+        }
+
       </tr>
     </ng-template>
     <ng-template #loadingbody let-columns="columns">
       <tr style="height:46px">
-        <td *ngFor="let col of columns; let even = even">
-          <p-skeleton [ngStyle]="{'width': even ? (col.field === 'year' ? '30%' : '40%') : '60%'}" />
-        </td>
+        @for (col of columns; let even = $even; track col) {
+          <td>
+            <p-skeleton
+              [ngStyle]="{
+                            width: even
+                              ? (col.field === 'year' ? '30%' : '40%')
+                              : '60%'
+                          }"
+            />
+          </td>
+        }
+
       </tr>
     </ng-template>
 
@@ -115,6 +139,26 @@
 
     </ng-template>
 
+
+    <ng-template #footer>
+        <td colspan="23" style="text-align: right">
+          <p-button label="Export"
+                    severity="info"
+            (click)="exportToCSV()"
+          ></p-button>
+        </td>
+    </ng-template>
+
+
+
+
   </p-table>
   }
+
+
+
 </div>
+
+
+
+<p-toast></p-toast>

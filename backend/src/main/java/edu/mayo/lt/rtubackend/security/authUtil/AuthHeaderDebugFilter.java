@@ -4,6 +4,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -12,6 +13,7 @@ import java.io.IOException;
 
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
+@Profile("DEV")
 public class AuthHeaderDebugFilter implements Filter {
     private static final Logger log = LoggerFactory.getLogger(AuthHeaderDebugFilter.class);
 
@@ -22,7 +24,7 @@ public class AuthHeaderDebugFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         String auth = req.getHeader("Authorization");
 
-        log.debug("Authorization header present? {} valuePrefix={}",
+        log.info("Authorization header present? {} valuePrefix={}",
                 auth != null,
                 auth == null ? "null" : auth.substring(0, Math.min(auth.length(), 15)));
 
