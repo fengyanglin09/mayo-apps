@@ -1,0 +1,14 @@
+
+.panel-body {
+    padding: 0px 15px;
+}
+
+.ul-circle {
+    padding: 5px;
+    list-style-type: circle;
+}
+
+.ul-square {
+    padding: 5px;
+    list-style-type: square;
+}

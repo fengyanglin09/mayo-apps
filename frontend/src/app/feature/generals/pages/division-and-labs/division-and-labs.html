@@ -1,1 +1,126 @@
-<p>division-and-labs works!</p>
+<div class="max-w-8xl mx-auto p-2 space-y-2 pb-20">
+
+    <div *ngIf="divisionLabsModel">
+        <div class="border rounded-lg">
+            <button (click)="toggle('impInformation')"
+                class="w-full flex justify-between items-center px-5 py-4 bg-yellow-200 hover:bg-yellow-300 semibold cursor-pointer">
+                <span id="impInformationTitleExpand" class="hidden"> ➤ Important Information </span>
+                <span id="impInformationTitleCollapse" class=""> ⮟ Important Information </span>
+            </button>
+            <div id="impInformation" class="divide-y p-4">
+                <div class="panel-body in" id="infoMsg">
+
+                    <li><strong>Division and Laboratory Fields in a Form</strong>
+                        <ul class="ul-square">
+                            <li><strong> New Forms (Forms after the Update)</strong></li>
+                            <ul class="ul-circle">
+                                <li>For Both Sections (Primary Consultant (Header) and Other Consultant / Secondary
+                                    Consultant (RTU
+                                    Tab)) which have a Division and Laboratory values each,
+                                    please select a Division followed by a Laboratory so that only the List of Active
+                                    Laboratories
+                                    show up based on an Active Division in a Laboratory Dropdown
+                                </li>
+                            </ul>
+                            <li><strong> Legacy Forms (Old Forms before the Update)</strong></li>
+                            <ul class="ul-circle">
+                                <li>Caution advised while editing Legacy RTU Forms that involve Data like Inactive
+                                    Laboratories as
+                                    both Division and Laboratory Dropdowns contain every item in the RTU Database
+                                    irrespective of
+                                    whether it is Active or Not
+                                </li>
+                                <li>If your intention wasn't to change any Data for Division and Laboratory in a Legacy
+                                    Form
+                                    but
+                                    somehow made a change that's not needed then please click on Cancel button instead
+                                    of
+                                    Save
+                                    button
+                                </li>
+                            </ul>
+                        </ul>
+                    </li>
+                    <li><strong> Navigation - Divisions and Laboratories Listed below (Read Only) </strong></li>
+                    <ul class="ul-circle">
+                        <li>Click on each Panel below to see its respective List alphabetically and an another click on
+                            it
+                            to close
+                            it.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded-lg mt-2">
+            <button (click)="toggle('activeDivision')"
+                class="w-full flex justify-between items-center px-5 py-4 bg-gray-200 hover:bg-gray-300 semibold cursor-pointer">
+                <span id="activeDivisionTitleExpand" class=""> ➤ Active Division List</span>
+                <span id="activeDivisionTitleCollapse" class="hidden"> ⮟ Active Division List</span>
+            </button>
+            <div id="activeDivision" class="hidden divide-y">
+                <div class="grid grid-cols-1 px-20 py-2 bg-gray-100 font-semibold">
+                    <div> Division </div>
+                </div>
+                <div *ngFor="let ad of divisionLabsModel.activeDivisions" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{ad}} </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded mt-2">
+            <button (click)="toggle('inActiveDivision')"
+                class="w-full flex justify-between items-center px-5 py-4 bg-gray-200 hover:bg-gray-300 semibold cursor-pointer">
+                <span id="inActiveDivisionTitleExpand" class=""> ➤ Inactive Division List</span>
+                <span id="inActiveDivisionTitleCollapse" class="hidden"> ⮟ Inactive Division List</span>
+            </button>
+            <div id="inActiveDivision" class="hidden divide-y">
+                <div class="grid grid-cols-1 px-20 py-2 bg-gray-100 font-semibold">
+                    <div> Division </div>
+                </div>
+                <div *ngFor="let iad of divisionLabsModel.inActiveDivisions" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{iad}} </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded-lg mt-2">
+            <button (click)="toggle('activeLabs')"
+                class="w-full flex justify-between items-center px-5 py-4 bg-gray-200 hover:bg-gray-300 semibold cursor-pointer">
+                <span id="activeLabsTitleExpand" class=""> ➤ Active Laboratories List</span>
+                <span id="activeLabsTitleCollapse" class="hidden"> ⮟ Active Laboratories List</span>
+            </button>
+            <div id="activeLabs" class="hidden divide-y">
+                <div class="grid grid-cols-2 px-20 py-2 bg-gray-100 font-semibold">
+                    <div> Laboratory </div>
+                    <div> Division </div>
+                </div>
+                <div *ngFor="let al of divisionLabsModel.activeLabs" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{al.lab}} </div>
+                    <div> {{al.division}} </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border rounded-lg mt-2">
+            <button (click)="toggle('inActiveLabs')"
+                class="w-full flex justify-between items-center px-5 py-4 bg-gray-200 hover:bg-gray-300 semibold cursor-pointer">
+                <span id="inActiveLabsTitleExpand" class=""> ➤ Inactive Laboratories List</span>
+                <span id="inActiveLabsTitleCollapse" class="hidden"> ⮟ Inactive Laboratories List</span>
+            </button>
+            <div id="inActiveLabs" class="hidden divide-y">
+                <div class="grid grid-cols-2 px-20 py-2 bg-gray-100 font-semibold">
+                    <div> Laboratory </div>
+                    <div> Division </div>
+                </div>
+                <div *ngFor="let ial of divisionLabsModel.inActiveLabs" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{ial.lab}} </div>
+                    <div> {{ial.division}} </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

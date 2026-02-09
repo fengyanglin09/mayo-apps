@@ -7,6 +7,7 @@ import {AppSession} from '../../../../shared/models/appSession.model';
 import {AppConfigurationService} from '../../../../core/services/app-configuration';
 import {AppAuthenticationService} from '../../../../core/services/app-authentication';
 import {AppUser} from '../../../../shared/models/appUser.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: '[app-topbar-user]',
@@ -60,6 +61,7 @@ export class AppTopbarUser implements OnInit, AfterViewInit {
 
 
   constructor(
+    private router: Router,
     public appConfiguration: AppConfigurationService,
     public appAuthenticationService: AppAuthenticationService,
     private cdr: ChangeDetectorRef
@@ -83,6 +85,14 @@ export class AppTopbarUser implements OnInit, AfterViewInit {
 
   logout() {
     this.appAuthenticationService.logout();
+  }
+
+  about() {
+    this.router.navigate(['/generals/about-info']);
+  }
+
+  divisionsAndLabs() {
+    this.router.navigate(['/generals/divisions-labs']);
   }
 
 

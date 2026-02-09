@@ -1,1 +1,38 @@
-<p>about-info works!</p>
+
+
+<div class="max-w-3xl mx-auto p-6">
+    <div class="bg-white round-lg shadow-sm border-gray-200">
+        <div class="px-6 py-4 border-b border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">About Info</h2>
+        </div>
+        <div class="p-6 space-y-4" *ngIf="aboutInfo">
+            <div class="grid grid-col-1 sm-grid-col-2 gap-4">
+                <div>
+                    <p class="text-sm font-medium text-gray-500"> App Build Number</p>
+                    <p class="text-base text-gray-900"> {{aboutInfo.appBuildNumber}}</p>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500"> App Server</p>
+                    <p class="text-base text-gray-900"> {{aboutInfo.appServer}}</p>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500"> DB Server</p>
+                    <p class="text-base text-gray-900"> {{aboutInfo.dbServer}}</p>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500"> DB Name</p>
+                    <p class="text-base text-gray-900"> {{aboutInfo.dbName}}</p>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500"> DB Version</p>
+                    <p class="text-base text-gray-900"> {{aboutInfo.dbVersion}}</p>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500"> DB User Name</p>
+                    <p class="text-base text-gray-900"> {{aboutInfo.dbUser}}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
