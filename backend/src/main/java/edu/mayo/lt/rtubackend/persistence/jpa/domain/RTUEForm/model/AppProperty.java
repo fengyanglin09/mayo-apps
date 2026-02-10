@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.Instant;
+
 @Getter
 @Setter
 @Entity
@@ -17,12 +19,13 @@ public class AppProperty {
     private Long id;
 
     @Size(max = 25)
-    @NotNull
+    
     @Column(name = "name", nullable = false, length = 25)
     private String name;
 
     @Lob
     @Column(name = "\"value\"")
     private String value;
+
 
 }

@@ -26,11 +26,11 @@ public class SpecialRequest {
     private SearchType searchType;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -68,7 +68,7 @@ public class SpecialRequest {
     @Column(name = "validationComplDt")
     private Instant validationComplDt;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "sentOutsideMayo", nullable = false)
     private Boolean sentOutsideMayo = false;
@@ -83,5 +83,13 @@ public class SpecialRequest {
 
     @OneToMany(mappedBy = "specialRequest")
     private Set<Request> requests = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

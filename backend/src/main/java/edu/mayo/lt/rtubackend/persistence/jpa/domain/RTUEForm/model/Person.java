@@ -28,11 +28,9 @@ public class Person {
     private Laboratory laboratory;
 
     @Size(max = 30)
-    @NotNull
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -56,7 +54,6 @@ public class Person {
     @Column(name = "email", length = 100)
     private String email;
 
-    @NotNull
     @ColumnDefault("1")
     @Column(name = "active", nullable = false)
     private Boolean active = false;
@@ -72,5 +69,13 @@ public class Person {
     @Size(max = 100)
     @Column(name = "otherSite", length = 100)
     private String otherSite;
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

@@ -22,15 +22,15 @@ public class Division {
     private Long id;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "active", nullable = false)
     private Boolean active = false;
@@ -48,5 +48,13 @@ public class Division {
 
 //    @OneToMany(mappedBy = "divisionid")
 //    private Set<Laboratory> laboratories = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

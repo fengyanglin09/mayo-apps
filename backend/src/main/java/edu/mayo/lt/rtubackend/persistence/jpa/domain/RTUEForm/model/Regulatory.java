@@ -26,11 +26,11 @@ public class Regulatory {
     private ProductUseDef productUse;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -50,12 +50,12 @@ public class Regulatory {
     @Column(name = "notes")
     private String notes;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "informedConsentNeeded", nullable = false)
     private Boolean informedConsentNeeded = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "informedConsentCompleted", nullable = false)
     private Boolean informedConsentCompleted = false;
@@ -82,5 +82,13 @@ public class Regulatory {
 
     @OneToMany(mappedBy = "regulatory")
     private Set<Request> requests = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

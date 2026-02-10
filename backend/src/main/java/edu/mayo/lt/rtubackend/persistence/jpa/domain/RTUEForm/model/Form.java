@@ -42,11 +42,11 @@ public class Form {
     private Request request;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -68,31 +68,31 @@ public class Form {
     @Column(name = "productUseDesc")
     private String productUseDesc;
 
-    @NotNull
+    
     @Column(name = "kitLinked", nullable = false)
     private Boolean kitLinked = false;
 
-    @NotNull
+    
     @Column(name = "kitAttached", nullable = false)
     private Boolean kitAttached = false;
 
-    @NotNull
+    
     @Column(name = "kitMailed", nullable = false)
     private Boolean kitMailed = false;
 
-    @NotNull
+    
     @Column(name = "haveSop", nullable = false)
     private Boolean haveSop = false;
 
-    @NotNull
+    
     @Column(name = "sopLinked", nullable = false)
     private Boolean sopLinked = false;
 
-    @NotNull
+    
     @Column(name = "sopAttached", nullable = false)
     private Boolean sopAttached = false;
 
-    @NotNull
+    
     @Column(name = "sopMailed", nullable = false)
     private Boolean sopMailed = false;
 
@@ -100,7 +100,7 @@ public class Form {
     @Column(name = "analytes")
     private String analytes;
 
-    @NotNull
+    
     @Column(name = "thirdPartyRights", nullable = false)
     private Boolean thirdPartyRights = false;
 
@@ -115,7 +115,7 @@ public class Form {
     @Column(name = "diseaseCondition", length = 250)
     private String diseaseCondition;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "haveKit", nullable = false)
     private Boolean haveKit = false;
@@ -143,5 +143,13 @@ public class Form {
 
     @OneToMany
     private Set<GeneratedResponseLetter> generatedResponseLetters = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }
