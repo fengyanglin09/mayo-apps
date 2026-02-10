@@ -9,7 +9,7 @@ import {Skeleton} from 'primeng/skeleton';
 import {createPageRequest, Filter, Sort} from '../../../../shared/models/pageRequest.model';
 import {FormsModule} from '@angular/forms';
 import {mergeFilters, toApiFilters, toApiSorts} from '../../../../shared';
-import {ActivatedRoute, Router, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {isEqual} from 'lodash-es';
 import {Button} from 'primeng/button';
 import {MessageService} from 'primeng/api';
@@ -29,7 +29,8 @@ type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'tak
     FormsModule,
     RouterLink,
     Button,
-    Toast
+    Toast,
+    RouterOutlet
   ],
   templateUrl: './form-view-page.html',
   styleUrl: './form-view-page.css',
@@ -72,7 +73,10 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
   protected loading: boolean = false;
 
+  type: string | null = null;
+
   ngOnInit(): void {
+    this.type = this.route.snapshot.paramMap.get('type');
 
 
     this.cols = [

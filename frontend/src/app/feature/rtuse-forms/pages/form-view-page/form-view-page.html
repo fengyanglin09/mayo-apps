@@ -78,8 +78,7 @@
 
           @if(col.field === 'trackingNumber'){
             <td>
-              <a class="styled-link" [routerLink]="['/forms-detail', rowData[col.field]]">{{rowData[col.field]}}</a>
-
+              <a class="styled-link" [routerLink]="['forms-detail', rowData[col.field]]">{{rowData[col.field]}}</a>
             </td>
           }
           @else{
@@ -150,15 +149,13 @@
     </ng-template>
 
 
-
-
   </p-table>
   }
 
 
+  <router-outlet></router-outlet>
 
 </div>
-
 
 
 <p-toast></p-toast>
