@@ -116,7 +116,7 @@ app:
     poll:
       fixedDelay: 1m   # ms
       maxFilesPerPoll: 5
-      autoStartup: true  # set to false for tests, true for production
+      autoStartup: false  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10
