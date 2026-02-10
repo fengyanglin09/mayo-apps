@@ -85,4 +85,5 @@ export class AppTopbarUser implements OnInit, AfterViewInit {
     this.appAuthenticationService.logout();
   }
 
+
 }
