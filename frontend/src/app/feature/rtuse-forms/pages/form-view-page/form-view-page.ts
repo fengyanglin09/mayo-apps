@@ -34,6 +34,7 @@ type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'tak
   ],
   templateUrl: './form-view-page.html',
   styleUrl: './form-view-page.css',
+  standalone: true
 })
 export class FormViewPage implements OnInit, AfterViewInit {
 
