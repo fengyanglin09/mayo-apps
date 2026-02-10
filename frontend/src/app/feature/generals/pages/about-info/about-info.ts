@@ -10,16 +10,11 @@ import { CommonModule } from '@angular/common';
   styleUrl: './about-info.css',
   standalone: true
 })
-export class AboutInfo implements OnInit, AfterViewInit {
+export class AboutInfo implements OnInit {
   
-
   private aboutService = inject(AboutInfoService);
   private cdr = inject(ChangeDetectorRef);
-  loading = true;
   aboutInfo!: AboutInfoModel;
-
-  ngAfterViewInit(): void {
-  }
 
   ngOnInit(): void {
     this.aboutService.getAboutInfo().subscribe(
@@ -32,7 +27,6 @@ export class AboutInfo implements OnInit, AfterViewInit {
           // handle error
         },
         complete: () => {
-          this.loading = false
         }
       }
     );

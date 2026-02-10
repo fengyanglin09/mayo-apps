@@ -1,0 +1,84 @@
+package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
+
+import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "Disposition", schema = "dbo")
+public class Disposition {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dlmpCategoryDefId")
+    private CategoryDef dlmpCategoryDef;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "mmvCategoryDefId")
+    private CategoryDef mmvCategoryDef;
+
+    @Size(max = 30)
+    @NotNull
+    @Column(name = "updt_user", nullable = false, length = 30)
+    private String updtUser;
+
+    @NotNull
+    @Column(name = "updt_time", nullable = false)
+    private Instant updtTime;
+
+    @NotNull
+    @ColumnDefault("0")
+    @Column(name = "monitorApp", nullable = false)
+    private Boolean monitorApp = false;
+
+    @Lob
+    @Column(name = "monitorAppDesc")
+    private String monitorAppDesc;
+
+    @Lob
+    @Column(name = "relatedSearches")
+    private String relatedSearches;
+
+    @NotNull
+    @ColumnDefault("0")
+    @Column(name = "mmvDisclosure", nullable = false)
+    private Boolean mmvDisclosure = false;
+
+    @Size(max = 25)
+    @Column(name = "fileNumber", length = 25)
+    private String fileNumber;
+
+    @NotNull
+    @ColumnDefault("0")
+    @Column(name = "patentSearchCompl", nullable = false)
+    private Boolean patentSearchCompl = false;
+
+    @NotNull
+    @ColumnDefault("0")
+    @Column(name = "patentFiling", nullable = false)
+    private Boolean patentFiling = false;
+
+    @Size(max = 255)
+    @Column(name = "mmvCategoryDesc")
+    private String mmvCategoryDesc;
+
+    @Size(max = 255)
+    @Column(name = "dlmpCategoryDesc")
+    private String dlmpCategoryDesc;
+
+    @OneToMany(mappedBy = "disposition")
+    private Set<Form> forms = new LinkedHashSet<>();
+
+}

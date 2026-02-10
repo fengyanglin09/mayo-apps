@@ -18,7 +18,7 @@ import java.util.Set;
  * A user of the application.  Define what their roles are and who they are.
  */
 @Entity
-@Table( name = "AppUser",
+@Table( name = "app_user",
         uniqueConstraints = @UniqueConstraint(name = "unique_user_lanid", columnNames = "lanId")
 )
 @Accessors(chain = true)
@@ -33,17 +33,22 @@ public class UserEntity implements User {
     private Integer version = 0;
 
     @NotNull
+    @Column(name = "lan_id", nullable = false, unique = true)
     private String lanId;
 
-    @Column(name = "lastName")
+    @Column(name = "last_name")
     private String lastname;
-    @Column(name = "firstName")
+    @Column(name = "first_name")
     private String firstname;
-    @Column(name = "fullName")
+    @Column(name = "full_name")
     private String fullname;
+
     @Email
+    @Column(name = "email_address")
     private String emailAddress;
     private String department;
+
+    @Column(name = "job_title")
     private String jobTitle;
 
 //    @Lob
@@ -54,13 +59,15 @@ public class UserEntity implements User {
     @ElementCollection(targetClass = UserRole.class, fetch = FetchType.LAZY)
     @CollectionTable(
 //            schema = "dbo",
-            name = "AppUserRole",
-            joinColumns = @JoinColumn(name = "appUserId"),
-            uniqueConstraints = {@UniqueConstraint(name = "unique_userrole", columnNames = {"appUserId", "role"})})
+            name = "app_user_role",
+            joinColumns = @JoinColumn(name = "app_user_id", referencedColumnName = "id"),
+            uniqueConstraints = {@UniqueConstraint(name = "unique_userrole", columnNames = {"app_user_id", "role"})})
     @Column(name = "role")
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles = new HashSet<>();
 
+
+    @Column(name = "access_date_time", nullable = false)
     private Instant accessDateTime = Instant.now();
 
     public UserEntity() {

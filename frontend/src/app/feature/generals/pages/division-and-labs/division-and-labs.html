@@ -1,6 +1,6 @@
 <div class="max-w-8xl mx-auto p-2 space-y-2 pb-20">
 
-    <div *ngIf="divisionLabsModel">
+    <div>
         <div class="border rounded-lg">
             <button (click)="toggle('impInformation')"
                 class="w-full flex justify-between items-center px-5 py-4 bg-yellow-200 hover:bg-yellow-300 semibold cursor-pointer">
@@ -63,8 +63,8 @@
                 <div class="grid grid-cols-1 px-20 py-2 bg-gray-100 font-semibold">
                     <div> Division </div>
                 </div>
-                <div *ngFor="let ad of divisionLabsModel.activeDivisions" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
-                    <div> {{ad}} </div>
+                <div *ngFor="let ad of activeDivisions" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{ad.name}} </div>
                 </div>
             </div>
         </div>
@@ -79,8 +79,8 @@
                 <div class="grid grid-cols-1 px-20 py-2 bg-gray-100 font-semibold">
                     <div> Division </div>
                 </div>
-                <div *ngFor="let iad of divisionLabsModel.inActiveDivisions" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
-                    <div> {{iad}} </div>
+                <div *ngFor="let iad of inActiveDivisions" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{iad.name}} </div>
                 </div>
             </div>
         </div>
@@ -96,9 +96,9 @@
                     <div> Laboratory </div>
                     <div> Division </div>
                 </div>
-                <div *ngFor="let al of divisionLabsModel.activeLabs" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
-                    <div> {{al.lab}} </div>
-                    <div> {{al.division}} </div>
+                <div *ngFor="let al of activeLabs" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{al.name}} </div>
+                    <div> {{al.division.name}} </div>
                 </div>
             </div>
         </div>
@@ -114,9 +114,9 @@
                     <div> Laboratory </div>
                     <div> Division </div>
                 </div>
-                <div *ngFor="let ial of divisionLabsModel.inActiveLabs" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
-                    <div> {{ial.lab}} </div>
-                    <div> {{ial.division}} </div>
+                <div *ngFor="let ial of inActiveLabs" class="grid grid-cols-2 px-20 py-2 bg-gray-100 hover:bg-gray-50">
+                    <div> {{ial.name}} </div>
+                    <div> {{ial.division.name}} </div>
                 </div>
             </div>
         </div>
@@ -124,3 +124,15 @@
 
 
 </div>
+
+<!--
+<p>division-and-labs works!</p>
+
+
+<div>
+  @for ( lab of labDto; track  lab.id) {
+    <p>Lab name: {{ lab.name }}</p>
+    <p>Lab Division: {{ lab.division.name }}</p>
+  }
+</div>
+-->

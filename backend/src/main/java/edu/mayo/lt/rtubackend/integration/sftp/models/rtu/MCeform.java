@@ -7593,4 +7593,39 @@ public class MCeform {
 
     }
 
+    public String getAttachments() {
+        StringBuilder sb = new StringBuilder();
+
+        for (MCeform.SfMain.MAYOATTACHMENTS.AttachmentTable.Attachments attachment : getSfMain().getMAYOATTACHMENTS().getAttachmentTable().getAttachments()) {
+            sb.append(attachment.getFilename());
+            sb.append(",");
+        }
+
+        return sb.toString();
+    }
+
+    public String getTrackingNumber() {
+        return getSfMain().getSfInstructions().getTrackingNo();
+    }
+
+    public String getSubmitterEmailAddress() {
+        return getSfMain().getSfSubmitter().getSubmitterEmail();
+    }
+
+    public String getPatientLiaisonLanId() {
+        return getSfMain().getSfPatientLiaison().getSfSignature().getLANID();
+    }
+
+//    public String getPatientLiaisonEmailAddress(LdapService ldapService) {
+//        String liaisonLanId = getSfMain().getSfPatientLiaison().getSfSignature().getLANID();
+//
+//        if (liaisonLanId != null) {
+//            LdapProvider ldapProvider = ldapService.findProviderByLanId(liaisonLanId);
+//
+//            return ldapProvider != null ? ldapProvider.getEmail() : null;
+//        }
+//
+//        return null;
+//    }
+
 }

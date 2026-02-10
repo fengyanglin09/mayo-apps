@@ -1,7 +1,7 @@
-import { AfterViewInit, ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { DivisionLabsService } from '../../services/division-labs-service';
-import { DivisionLabsModel } from '../../services/division-labs-service.model';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {LabDivisionSiteService} from '../../services/lab-division-site.service';
+import {DivisionDto, LaboratoryDto} from '../../../../shared/models/laboratory.model';
 
 @Component({
   selector: 'app-division-and-labs',
@@ -10,33 +10,44 @@ import { CommonModule } from '@angular/common';
   styleUrl: './division-and-labs.css',
   standalone: true
 })
-export class DivisionAndLabs implements OnInit, AfterViewInit {
+export class DivisionAndLabs implements OnInit {
 
-  private aboutService = inject(DivisionLabsService);
   private cdr = inject(ChangeDetectorRef);
-  loading = true;
-  divisionLabsModel!: DivisionLabsModel;
+  private labService =  inject(LabDivisionSiteService);
 
-  ngAfterViewInit(): void {
-  }
+  activeLabs: LaboratoryDto[] = [];
+  inActiveLabs: LaboratoryDto[] = [];
+  activeDivisions: DivisionDto[] = [];
+  inActiveDivisions: DivisionDto[] = [];
 
   ngOnInit(): void {
-    this.aboutService.getAboutInfo().subscribe(
-      {
-        next: (data: DivisionLabsModel) => {
-          this.divisionLabsModel = data; 
-          this.cdr.detectChanges()
-        },
-        error: (error: any) => {
-          // handle error
-        },
-        complete: () => {
-          this.loading = false
-        }
-      }
-    );
-  }
 
+    this.labService.getLaboratories(true)
+      .subscribe(
+        next => {
+            this.activeLabs = next;
+        }
+      )
+    this.labService.getLaboratories(false)
+      .subscribe(
+        next => {
+            this.inActiveLabs = next;
+        }
+      )
+      this.labService.getDivisions(true)
+      .subscribe(
+        next => {
+            this.activeDivisions = next;
+        }
+      )
+      this.labService.getDivisions(false)
+      .subscribe(
+        next => {
+            this.inActiveDivisions = next;
+        }
+      )
+  }
+  
   toggle(id: string){
     const el =  document.getElementById(id);
     if(el){

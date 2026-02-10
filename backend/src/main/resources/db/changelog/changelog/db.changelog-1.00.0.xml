@@ -359,4 +359,19 @@
     </changeSet>
 
 
+    <changeSet id="20260205-0" author="m245951">
+        <modifyDataType tableName="sftp_inbound_file" schemaName="dbo" columnName="last_error" newDataType="varchar(5000)"/>
+    </changeSet>
+
+    <changeSet id="20260207-0" author="m245951">
+        <addColumn tableName="App_Property" schemaName="dbo">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_app_property"/>
+            </column>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="App_Property" schemaName="dbo" columnName="id"/>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

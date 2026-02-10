@@ -1,0 +1,46 @@
+package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "Roles", schema = "dbo")
+public class Role {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @Size(max = 30)
+    @NotNull
+    @Column(name = "updt_user", nullable = false, length = 30)
+    private String updtUser;
+
+    @NotNull
+    @Column(name = "updt_time", nullable = false)
+    private Instant updtTime;
+
+    @Size(max = 30)
+    @Column(name = "RoleName", length = 30)
+    private String roleName;
+
+    @Size(max = 255)
+    @Column(name = "RoleDesc")
+    private String roleDesc;
+
+    @OneToMany(mappedBy = "roleid")
+    private Set<RolesTask> rolesTasks = new LinkedHashSet<>();
+
+    @OneToMany(mappedBy = "roleid")
+    private Set<User> users = new LinkedHashSet<>();
+
+}

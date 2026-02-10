@@ -1,0 +1,42 @@
+package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.Instant;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "Phase", schema = "dbo")
+public class Phase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "statusid")
+    private Status status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "phaseDefid")
+    private PhaseDef phaseDef;
+
+    @Size(max = 30)
+    @NotNull
+    @Column(name = "updt_user", nullable = false, length = 30)
+    private String updtUser;
+
+    @NotNull
+    @Column(name = "updt_time", nullable = false)
+    private Instant updtTime;
+
+    @Size(max = 100)
+    @Column(name = "phaseDesc", length = 100)
+    private String phaseDesc;
+
+}

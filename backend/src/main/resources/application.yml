@@ -47,6 +47,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
       client:
         registration:
           entra:        # you can name it "azure" or "entra"
@@ -85,7 +88,7 @@ spring:
     hibernate:
       ddl-auto: none
       naming:
-        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     show-sql: false  #flip to true only for debugging purpose
     properties:
       hibernate:
@@ -111,7 +114,7 @@ app:
     local:
       workDir: ./sftpLocal/temp
     poll:
-      fixedDelay: 2m   # ms
+      fixedDelay: 1m   # ms
       maxFilesPerPoll: 5
       autoStartup: false  # set to false for tests, true for production
     concurrency:
@@ -120,6 +123,10 @@ app:
       queueCapacity: 200
     pattern: "*.mxl"
 
+logging:
+  level:
+    ROOT: INFO
+    edu.mayo.lt: INFO
 
 ---
 spring:
@@ -129,6 +136,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
       client:
         registration:
           entra:        # you can name it "azure" or "entra"
@@ -146,6 +156,9 @@ spring:
         provider:
           entra:
             issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+
+
+
 
 
 

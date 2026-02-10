@@ -70,7 +70,7 @@ export class SideMenuService {
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
           },
-          routerLink:['/404']
+          routerLink:['/tasks-and-tools/my-workload']
         },
         {
           label: 'Advanced Search',
@@ -127,6 +127,15 @@ export class SideMenuService {
     {
       label: 'General',
       items: [
+        {
+          label: 'Users',
+          icon: 'fa fa-users',
+          // // shortcut: '⌘+N',
+          // command(event: MenuItemCommandEvent) {
+          //   // console.log('Menu item clicked');
+          // },
+          routerLink:['/generals/user-info']
+        },
         {
           label: 'About',
           icon: 'fa fa-info-circle',
