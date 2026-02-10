@@ -47,10 +47,10 @@ public class Site {
     @Column(name = "siteOrder")
     private Integer siteOrder;
 
-    @OneToMany(mappedBy = "site")
-    private Set<Division> divisions = new LinkedHashSet<>();
-
-    @OneToMany(mappedBy = "site")
-    private Set<Person> people = new LinkedHashSet<>();
+//    @OneToMany(mappedBy = "site")
+//    private Set<Division> divisions = new LinkedHashSet<>();
+//
+//    @OneToMany(mappedBy = "site")
+//    private Set<Person> people = new LinkedHashSet<>();
 
 }

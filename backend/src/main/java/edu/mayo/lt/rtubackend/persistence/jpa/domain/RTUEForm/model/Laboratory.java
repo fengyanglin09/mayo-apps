@@ -23,7 +23,7 @@ public class Laboratory {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "divisionid")
-    private Division divisionid;
+    private Division division;
 
     @Size(max = 30)
     @NotNull

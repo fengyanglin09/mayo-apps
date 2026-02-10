@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
+import {LabDivisionSiteService} from '../../services/lab-division-site.service';
+import {LaboratoryDto} from '../../../../shared/models/laboratory.model';
 
 @Component({
   selector: 'app-division-and-labs',
@@ -7,6 +9,23 @@ import { Component } from '@angular/core';
   styleUrl: './division-and-labs.css',
   standalone: true
 })
-export class DivisionAndLabs {
+export class DivisionAndLabs implements OnInit {
+
+    private labService =  inject(LabDivisionSiteService);
+
+    labDto: LaboratoryDto[] = [];
+
+    ngOnInit(): void {
+
+      this.labService.getLaboratories(true)
+        .subscribe(
+          next => {
+              this.labDto = next;
+              console.log('Active Laboratories:', next);
+          }
+        )
+
+
+    }
 
 }

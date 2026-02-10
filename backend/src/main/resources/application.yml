@@ -47,6 +47,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
       client:
         registration:
           entra:        # you can name it "azure" or "entra"
@@ -113,7 +116,7 @@ app:
     poll:
       fixedDelay: 1m   # ms
       maxFilesPerPoll: 5
-      autoStartup: true  # set to false for tests, true for production
+      autoStartup: false  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10
@@ -133,6 +136,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
       client:
         registration:
           entra:        # you can name it "azure" or "entra"
@@ -150,6 +156,9 @@ spring:
         provider:
           entra:
             issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+
+
+
 
 
 
