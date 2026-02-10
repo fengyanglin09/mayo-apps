@@ -4,6 +4,7 @@
 package edu.mayo.lt.generated.jooq;
 
 
+import edu.mayo.lt.generated.jooq.tables.AppProperty;
 import edu.mayo.lt.generated.jooq.tables.AppUser;
 import edu.mayo.lt.generated.jooq.tables.AppUserRole;
 import edu.mayo.lt.generated.jooq.tables.Assay;
@@ -50,6 +51,7 @@ import edu.mayo.lt.generated.jooq.tables.Sysdiagrams;
 import edu.mayo.lt.generated.jooq.tables.Tasks;
 import edu.mayo.lt.generated.jooq.tables.UserAccess;
 import edu.mayo.lt.generated.jooq.tables.Users;
+import edu.mayo.lt.generated.jooq.tables.records.AppPropertyRecord;
 import edu.mayo.lt.generated.jooq.tables.records.AppUserRecord;
 import edu.mayo.lt.generated.jooq.tables.records.AppUserRoleRecord;
 import edu.mayo.lt.generated.jooq.tables.records.AssayRecord;
@@ -113,6 +115,7 @@ public class Keys {
     // UNIQUE and PRIMARY KEY definitions
     // -------------------------------------------------------------------------
 
+    public static final UniqueKey<AppPropertyRecord> PK_APP_PROPERTY = Internal.createUniqueKey(AppProperty.APP_PROPERTY, DSL.name("PK_App_Property"), new TableField[] { AppProperty.APP_PROPERTY.ID }, true);
     public static final UniqueKey<AppUserRecord> PK_APP_USER = Internal.createUniqueKey(AppUser.APP_USER, DSL.name("PK_app_user"), new TableField[] { AppUser.APP_USER.ID }, true);
     public static final UniqueKey<AppUserRoleRecord> PK_APP_USER_ROLE = Internal.createUniqueKey(AppUserRole.APP_USER_ROLE, DSL.name("PK_app_user_role"), new TableField[] { AppUserRole.APP_USER_ROLE.ID }, true);
     public static final UniqueKey<AssayRecord> PK_ASSAY = Internal.createUniqueKey(Assay.ASSAY, DSL.name("PK_Assay"), new TableField[] { Assay.ASSAY.ID }, true);

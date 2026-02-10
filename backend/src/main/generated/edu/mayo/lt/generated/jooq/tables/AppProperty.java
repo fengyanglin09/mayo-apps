@@ -5,6 +5,7 @@ package edu.mayo.lt.generated.jooq.tables;
 
 
 import edu.mayo.lt.generated.jooq.Dbo;
+import edu.mayo.lt.generated.jooq.Keys;
 import edu.mayo.lt.generated.jooq.tables.records.AppPropertyRecord;
 
 import java.util.Collection;
@@ -21,6 +22,7 @@ import org.jooq.Stringly;
 import org.jooq.Table;
 import org.jooq.TableField;
 import org.jooq.TableOptions;
+import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
@@ -57,6 +59,17 @@ public class AppProperty extends TableImpl<AppPropertyRecord> {
      */
     public final TableField<AppPropertyRecord, String> VALUE = createField(DSL.name("value"), SQLDataType.VARCHAR(2147483647), this, "");
 
+    /**
+     * @deprecated Unknown data type. If this is a qualified, user-defined type,
+     * it may have been excluded from code generation. If this is a built-in
+     * type, you can define an explicit {@link org.jooq.Binding} to specify how
+     * this type should be handled. Deprecation can be turned off using
+     * {@literal <deprecationOnUnknownTypes/>} in your code generator
+     * configuration.
+     */
+    @Deprecated
+    public final TableField<AppPropertyRecord, Object> ID = createField(DSL.name("id"), org.jooq.impl.SQLDataType.OTHER.nullable(false), this, "");
+
     private AppProperty(Name alias, Table<AppPropertyRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
     }
@@ -89,6 +102,11 @@ public class AppProperty extends TableImpl<AppPropertyRecord> {
     @Override
     public Schema getSchema() {
         return aliased() ? null : Dbo.DBO;
+    }
+
+    @Override
+    public UniqueKey<AppPropertyRecord> getPrimaryKey() {
+        return Keys.PK_APP_PROPERTY;
     }
 
     @Override
