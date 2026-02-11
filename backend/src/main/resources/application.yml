@@ -1,5 +1,9 @@
 
-
+app:
+  app-info:
+    appName: RTU
+    appVersion: 3.0.0
+    appEnvironment: ${TOMCATENV:DEV}
 
 logging:
   level:

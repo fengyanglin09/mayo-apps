@@ -6,6 +6,8 @@ export interface AppConfiguration {
   applicationDescription?: string;
   environmentName: string
   environmentRibbonVisible: boolean
+  appVersion?: string;
+  appRunningSince?: Date
   sessionMonitor?: AppSessionMonitorConfiguration
   applicationFooter: AppApplicationFooterConfiguration;
 }

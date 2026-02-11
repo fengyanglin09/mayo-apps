@@ -1,4 +1,5 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
+import {AppConfigurationService} from '../../../../core/services/app-configuration';
 
 @Component({
   selector: 'app-about-info',
@@ -8,6 +9,9 @@ import {Component, OnInit} from '@angular/core';
   standalone: true
 })
 export class AboutInfo implements OnInit {
+
+    protected appPropService = inject(AppConfigurationService);
+
     ngOnInit(): void {
 
     }

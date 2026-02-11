@@ -24,7 +24,7 @@ public class SftpUploadController {
 
 
     @Operation(
-            summary = "Upload one or more files",
+            summary = "Upload one or more files, combined file size limit of 50MB",
             description = "Accepts multipart/form-data with one or more files under the `files` field."
     )
     @ApiResponse(
