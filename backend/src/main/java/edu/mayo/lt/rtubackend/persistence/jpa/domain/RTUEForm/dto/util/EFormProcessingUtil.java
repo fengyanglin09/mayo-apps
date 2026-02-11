@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.util.Date;
 
 @Slf4j
@@ -33,7 +34,11 @@ public final class EFormProcessingUtil {
         }
     }
 
-    public static java.time.Instant parseDateToInstant(String dateStr) {
+    public static Instant parseDateToInstant(String dateStr) {
+        if (dateStr == null) {
+            log.debug("Date parsing failed (input is null)");
+            return null;
+        }
         DateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
         try {
             Date date = sdf.parse(dateStr);

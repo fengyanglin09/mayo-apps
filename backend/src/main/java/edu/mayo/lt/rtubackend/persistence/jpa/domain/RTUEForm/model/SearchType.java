@@ -22,11 +22,11 @@ public class SearchType {
     private Long id;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -34,12 +34,20 @@ public class SearchType {
     @Column(name = "searchType", length = 100)
     private String searchType;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "active", nullable = false)
     private Boolean active = false;
 
     @OneToMany(mappedBy = "searchType")
     private Set<SpecialRequest> specialRequests = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

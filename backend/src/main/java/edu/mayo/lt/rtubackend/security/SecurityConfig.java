@@ -54,6 +54,11 @@ public class SecurityConfig {
                                 "/assets/**", "/static/**"
                         ).permitAll()
                         .requestMatchers(
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
+                        .requestMatchers(
                                 "/appAuthenticate",
                                 "/appLogin"
                         ).permitAll()

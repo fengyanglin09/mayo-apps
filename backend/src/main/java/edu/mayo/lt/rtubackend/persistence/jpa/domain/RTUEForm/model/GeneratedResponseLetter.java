@@ -36,4 +36,12 @@ public class GeneratedResponseLetter {
     @Column(name = "updt_time")
     private Instant updtTime;
 
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
+
 }

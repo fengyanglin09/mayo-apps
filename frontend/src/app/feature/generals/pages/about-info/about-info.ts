@@ -2,6 +2,8 @@ import { AfterViewInit, ChangeDetectorRef, Component, inject, OnInit } from '@an
 import { AboutInfoService } from '../../services/about-info-service';
 import { AboutInfoModel } from '../../services/about-info-service.model';
 import { PanelModule  } from 'primeng/panel';
+import {Component, inject, OnInit} from '@angular/core';
+import {AppConfigurationService} from '../../../../core/services/app-configuration';
 
 @Component({
   selector: 'app-about-info',
@@ -11,7 +13,14 @@ import { PanelModule  } from 'primeng/panel';
   standalone: true
 })
 export class AboutInfo implements OnInit {
-  
+
+    protected appPropService = inject(AppConfigurationService);
+
+    ngOnInit(): void {
+
+    }
+
+
   private aboutService = inject(AboutInfoService);
   private cdr = inject(ChangeDetectorRef);
   aboutInfo!: AboutInfoModel;
@@ -20,7 +29,7 @@ export class AboutInfo implements OnInit {
     this.aboutService.getAboutInfo().subscribe(
       {
         next: (data: AboutInfoModel) => {
-         this.aboutInfo = data; 
+         this.aboutInfo = data;
          this.cdr.detectChanges()
         },
         error: (error: any) => {

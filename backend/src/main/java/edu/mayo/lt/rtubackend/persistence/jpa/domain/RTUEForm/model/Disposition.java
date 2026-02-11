@@ -30,15 +30,15 @@ public class Disposition {
     private CategoryDef mmvCategoryDef;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "monitorApp", nullable = false)
     private Boolean monitorApp = false;
@@ -51,7 +51,7 @@ public class Disposition {
     @Column(name = "relatedSearches")
     private String relatedSearches;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "mmvDisclosure", nullable = false)
     private Boolean mmvDisclosure = false;
@@ -60,12 +60,12 @@ public class Disposition {
     @Column(name = "fileNumber", length = 25)
     private String fileNumber;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "patentSearchCompl", nullable = false)
     private Boolean patentSearchCompl = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "patentFiling", nullable = false)
     private Boolean patentFiling = false;
@@ -80,5 +80,13 @@ public class Disposition {
 
     @OneToMany(mappedBy = "disposition")
     private Set<Form> forms = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

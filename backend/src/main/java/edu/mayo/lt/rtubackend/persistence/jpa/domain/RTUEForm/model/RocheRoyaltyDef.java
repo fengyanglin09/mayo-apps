@@ -20,18 +20,18 @@ public class RocheRoyaltyDef {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @NotNull
+    
     @Lob
     @Column(name = "label", nullable = false)
     private String label;
 
     @Size(max = 15)
-    @NotNull
+    
     @Column(name = "type", nullable = false, length = 15)
     private String type;
 
     @Size(max = 100)
-    @NotNull
+    
     @Column(name = "category", nullable = false, length = 100)
     private String category;
 
@@ -41,7 +41,7 @@ public class RocheRoyaltyDef {
     @Column(name = "labelOrder")
     private Integer labelOrder;
 
-    @NotNull
+    
     @Column(name = "active", nullable = false)
     private Boolean active = false;
 
@@ -50,11 +50,11 @@ public class RocheRoyaltyDef {
     private String eformField;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -64,4 +64,12 @@ public class RocheRoyaltyDef {
     @OneToMany
     private Set<RocheRoyaltyChklistOrig> rocheRoyaltyChklistOrigs = new LinkedHashSet<>();
 
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 }

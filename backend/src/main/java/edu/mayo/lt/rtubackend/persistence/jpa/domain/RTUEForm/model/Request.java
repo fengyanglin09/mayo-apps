@@ -38,11 +38,11 @@ public class Request {
     private Assay assay;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -50,7 +50,7 @@ public class Request {
     @Column(name = "testCode", length = 10)
     private String testCode;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "modstoExistingTest", nullable = false)
     private Boolean modstoExistingTest = false;
@@ -62,12 +62,12 @@ public class Request {
     @Column(name = "propGoliveDt")
     private Instant propGoliveDt;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "sentOutsideMayo", nullable = false)
     private Boolean sentOutsideMayo = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "offeredToExClients", nullable = false)
     private Boolean offeredToExClients = false;
@@ -88,12 +88,12 @@ public class Request {
     @Column(name = "samplePrep")
     private String samplePrep;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "luminexPlatform", nullable = false)
     private Boolean luminexPlatform = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "pcrBasedTest", nullable = false)
     private Boolean pcrBasedTest = false;
@@ -102,42 +102,42 @@ public class Request {
     @Column(name = "interpretations")
     private String interpretations;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "screeningTest", nullable = false)
     private Boolean screeningTest = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "reflexTest", nullable = false)
     private Boolean reflexTest = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "partOfPanel", nullable = false)
     private Boolean partOfPanel = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "notApplicable", nullable = false)
     private Boolean notApplicable = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "validationIP", nullable = false)
     private Boolean validationIP = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "prelimFormSubmitted", nullable = false)
     private Boolean prelimFormSubmitted = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "specialRTURequest", nullable = false)
     private Boolean specialRTURequest = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "mlpaBasedTest", nullable = false)
     private Boolean mlpaBasedTest = false;
@@ -145,17 +145,17 @@ public class Request {
     @Column(name = "regulatoryDueDt")
     private Instant regulatoryDueDt;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "rtuUpdate", nullable = false)
     private Boolean rtuUpdate = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "regulatoryClassification", nullable = false)
     private Boolean regulatoryClassification = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "prioritization", nullable = false)
     private Boolean prioritization = false;
@@ -164,7 +164,7 @@ public class Request {
     @Column(name = "prioritizationDesc")
     private String prioritizationDesc;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "applyRocheRoyalty", nullable = false)
     private Boolean applyRocheRoyalty = false;
@@ -176,11 +176,11 @@ public class Request {
     @Column(name = "prcBasedTest2")
     private Character prcBasedTest2;
 
-    @NotNull
+    
     @Column(name = "listITReq", nullable = false)
     private Boolean listITReq = false;
 
-    @NotNull
+    
     @Column(name = "sharedIDTest", nullable = false)
     private Boolean sharedIDTest = false;
 
@@ -208,7 +208,7 @@ public class Request {
     @Column(name = "otherLocation", length = 50)
     private String otherLocation;
 
-    @NotNull
+    
     @Column(name = "testModifications", nullable = false)
     private Boolean testModifications = false;
 
@@ -216,7 +216,7 @@ public class Request {
     @Column(name = "modifications", length = 1000)
     private String modifications;
 
-    @NotNull
+    
     @Column(name = "referenceLab", nullable = false)
     private Boolean referenceLab = false;
 
@@ -224,7 +224,7 @@ public class Request {
     @Column(name = "referenceLabDes", length = 500)
     private String referenceLabDes;
 
-    @NotNull
+    
     @Column(name = "dlmp", nullable = false)
     private Boolean dlmp = false;
 
@@ -232,15 +232,15 @@ public class Request {
     @Column(name = "annualVolume", length = 1000)
     private String annualVolume;
 
-    @NotNull
+    
     @Column(name = "nppaaml", nullable = false)
     private Boolean nppaaml = false;
 
-    @NotNull
+    
     @Column(name = "fdaApproved", nullable = false)
     private Character fdaApproved;
 
-    @NotNull
+    
     @Column(name = "fdaInstruction", nullable = false)
     private Boolean fdaInstruction = false;
 
@@ -248,7 +248,7 @@ public class Request {
     @Column(name = "instructionModification", length = 1000)
     private String instructionModification;
 
-    @NotNull
+    
     @Column(name = "panelTest", nullable = false)
     private Boolean panelTest = false;
 
@@ -276,7 +276,7 @@ public class Request {
     @Column(name = "additionalChanges", length = 1000)
     private String additionalChanges;
 
-    @NotNull
+    
     @Column(name = "labDevTest", nullable = false)
     private Boolean labDevTest = false;
 
@@ -284,7 +284,7 @@ public class Request {
     @Column(name = "preTrackingNumber", length = 100)
     private String preTrackingNumber;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "inventionDisclosure", nullable = false)
     private Boolean inventionDisclosure = false;
@@ -344,5 +344,13 @@ public class Request {
 
     @OneToMany
     private Set<RocheRoyaltyChklist> rocheRoyaltyChklists = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }
