@@ -1,11 +1,11 @@
 import { AfterViewInit, ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { AboutInfoService } from '../../services/about-info-service';
 import { AboutInfoModel } from '../../services/about-info-service.model';
-import { CommonModule } from '@angular/common';
+import { PanelModule  } from 'primeng/panel';
 
 @Component({
   selector: 'app-about-info',
-  imports: [CommonModule],
+  imports: [PanelModule],
   templateUrl: './about-info.html',
   styleUrl: './about-info.css',
   standalone: true
