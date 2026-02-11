@@ -1,9 +1,182 @@
-<p>division-and-labs works!</p>
+<div class="card">
 
+    <div>
+        <div>
+            <p-accordion [value]="['0']">
+                <p-accordion-panel value="0" class="border rounded-xl overflow-hidden mb-4 block shadow-sm">
+                    <p-accordion-header class="bg-gray-50 hover:bg-gray-100 font-semibold p-4">Important
+                        Information</p-accordion-header>
+                    <p-accordion-content>
+                        <div class="panel-body in" id="infoMsg">
 
-<div>
-  @for ( lab of labDto; track  lab.id) {
-    <p>Lab name: {{ lab.name }}</p>
-    <p>Lab Division: {{ lab.division.name }}</p>
-  }
+                            <li><strong>Division and Laboratory Fields in a Form</strong>
+                                <ul class="ul-square">
+                                    <li><strong> New Forms (Forms after the Update)</strong></li>
+                                    <ul class="ul-circle">
+                                        <li>For Both Sections (Primary Consultant (Header) and Other Consultant /
+                                            Secondary
+                                            Consultant (RTU
+                                            Tab)) which have a Division and Laboratory values each,
+                                            please select a Division followed by a Laboratory so that only the List of
+                                            Active
+                                            Laboratories
+                                            show up based on an Active Division in a Laboratory Dropdown
+                                        </li>
+                                    </ul>
+                                    <li><strong> Legacy Forms (Old Forms before the Update)</strong></li>
+                                    <ul class="ul-circle">
+                                        <li>Caution advised while editing Legacy RTU Forms that involve Data like
+                                            Inactive
+                                            Laboratories as
+                                            both Division and Laboratory Dropdowns contain every item in the RTU
+                                            Database
+                                            irrespective of
+                                            whether it is Active or Not
+                                        </li>
+                                        <li>If your intention wasn't to change any Data for Division and Laboratory in a
+                                            Legacy
+                                            Form
+                                            but
+                                            somehow made a change that's not needed then please click on Cancel button
+                                            instead
+                                            of
+                                            Save
+                                            button
+                                        </li>
+                                    </ul>
+                                </ul>
+                            </li>
+                            <li><strong> Navigation - Divisions and Laboratories Listed below (Read Only) </strong></li>
+                            <ul class="ul-circle">
+                                <li>Click on each Panel below to see its respective List alphabetically and an another
+                                    click on
+                                    it
+                                    to close
+                                    it.
+                                </li>
+                            </ul>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        </div>
+        <div>
+            <p-accordion [value]="['1']">
+
+                <p-accordion-panel value="1" class="border rounded-xl overflow-hidden mb-4 block shadow-sm">
+                    <p-accordion-header class="bg-gray-50 hover:bg-gray-100 font-semibold p-4">Active Division
+                        List</p-accordion-header>
+                    <p-accordion-content>
+                        <div class="card">
+                            <p-table #activeDivisionsTable [value]="activeDivisions" responsiveLayout="scroll"
+                                [scrollable]="true" scrollHeight="400px" [lazy]="true"
+                                (onLazyLoad)="loadActiveDivisionsLazy($event)">
+                                <ng-template #header>
+                                    <tr>
+                                        <th>Division</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body>
+                                    @for (div of activeDivisions; track div.name){
+                                    <tr>
+                                        <td> {{div.name }}</td>
+                                    </tr>
+                                    }
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        </div>
+
+        <div>
+            <p-accordion [value]="['2']">
+                <p-accordion-panel value="2" class="border rounded-xl overflow-hidden mb-4 block shadow-sm">
+                    <p-accordion-header class="bg-gray-50 hover:bg-gray-100 font-semibold p-4">Inactive Division
+                        List</p-accordion-header>
+                    <p-accordion-content>
+                        <div class="card">
+                            <p-table #inActiveDivisionsTable [value]="inActiveDivisions" responsiveLayout="scroll"
+                                [scrollable]="true" scrollHeight="400px" [lazy]="true"
+                                (onLazyLoad)="loadInActiveDivisionsLazy($event)">
+                                <ng-template #header>
+                                    <tr>
+                                        <th>Division</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body>
+                                    @for (div of inActiveDivisions; track div.name){
+                                    <tr>
+                                        <td> {{div.name }}</td>
+                                    </tr>
+                                    }
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        </div>
+        <div>
+            <p-accordion [value]="['3']">
+                <p-accordion-panel value="3" class="border rounded-xl overflow-hidden mb-4 block shadow-sm">
+                    <p-accordion-header class="bg-gray-50 hover:bg-gray-100 font-semibold p-4">Active Laboratories
+                        List</p-accordion-header>
+                    <p-accordion-content>
+                        <div class="card">
+                            <p-table #activeLabsTable [value]="activeLabs" responsiveLayout="scroll" [scrollable]="true"
+                                scrollHeight="400px" [lazy]="true" (onLazyLoad)="loadActiveLabsLazy($event)">
+                                <ng-template #header>
+                                    <tr>
+                                        <th>Laboratory</th>
+                                        <th>Division</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body>
+                                    @for (lab of activeLabs; track lab.id){
+                                    <tr>
+                                        <td> {{lab.name }}</td>
+                                        <td> {{lab.division.name }}</td>
+                                    </tr>
+                                    }
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        </div>
+
+        <div>
+            <p-accordion [value]="['4']">
+                <p-accordion-panel value="3" class="border rounded-xl overflow-hidden mb-4 block shadow-sm">
+                    <p-accordion-header class="bg-gray-50 hover:bg-gray-100 font-semibold p-4">Inactive Laboratories
+                        List</p-accordion-header>
+                    <p-accordion-content>
+                        <div class="card">
+                            <p-table #inActiveLabsTable [value]="inActiveLabs" responsiveLayout="scroll"
+                                [scrollable]="true" scrollHeight="400px" [lazy]="true"
+                                (onLazyLoad)="loadInActiveLabsLazy($event)">
+                                <ng-template #header>
+                                    <tr>
+                                        <th>Laboratory</th>
+                                        <th>Division</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body>
+                                    @for (lab of inActiveLabs; track lab.id){
+                                    <tr>
+                                        <td> {{lab.name }}</td>
+                                        <td> {{lab.division.name }}</td>
+                                    </tr>
+                                    }
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        </div>
+    </div>
 </div>

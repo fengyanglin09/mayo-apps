@@ -1,8 +1,41 @@
-<p>about-info works!</p>
+<div class="card">
+    <div class="max-w-3xl mx-auto p-4">
+        @if (aboutInfo) {
+        <p-panel header="About Info">
+            <div class="grid">
+                <div class="col-12 md:col-6 py-3">
+                    <span class="block font-medium text-500 mb-1">App Build Number</span>
+                    <span class="text-900 font-semibold">{{aboutInfo.appBuildNumber}}</span>
+                </div>
+                <div class="col-12 md:col-6 py-3">
+                    <span class="block font-medium text-500 mb-1">App Server</span>
+                    <span class="text-900 font-semibold">{{aboutInfo.appServer}}</span>
+                </div>
+                <div class="col-12 md:col-6 py-3">
+                    <span class="block font-medium text-500 mb-1">DB Server</span>
+                    <span class="text-900 font-semibold">{{aboutInfo.dbServer}}</span>
+                </div>
+                <div class="col-12 md:col-6 py-3">
+                    <span class="block font-medium text-500 mb-1">DB Name</span>
+                    <span class="text-900 font-semibold">{{aboutInfo.dbName}}</span>
+                </div>
+                <div class="col-12 md:col-6 py-3">
+                    <span class="block font-medium text-500 mb-1">DB Version</span>
+                    <span class="text-900 font-semibold">{{aboutInfo.dbVersion}}</span>
+                </div>
+                <div class="col-12 md:col-6 py-3">
+                    <span class="block font-medium text-500 mb-1">DB User Name</span>
+                    <span class="text-900 font-semibold">{{aboutInfo.dbUser}}</span>
+                </div>
+            </div>
+        </p-panel>
+        }
+    </div>
 
-
+</div>
 <p>app: environment: {{this.appPropService.configuration.environmentName}}</p>
 
 <p>app: version: {{this.appPropService.configuration.appVersion}}</p>
 
 <p>app: running since: {{this.appPropService.configuration.appRunningSince}}</p>
+
