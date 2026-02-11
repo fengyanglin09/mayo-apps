@@ -15,7 +15,7 @@ public class Sysdiagram {
     @Column(name = "diagram_id", nullable = false)
     private Integer id;
 
-    @NotNull
+    
     @Column(name = "principal_id", nullable = false)
     private Integer principalId;
 
@@ -30,4 +30,5 @@ public class Sysdiagram {
     @Column(name = "name", columnDefinition = "sysname not null")
     private Object name;
 */
+
 }

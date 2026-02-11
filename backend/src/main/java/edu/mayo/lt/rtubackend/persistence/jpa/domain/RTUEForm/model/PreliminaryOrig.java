@@ -22,11 +22,11 @@ public class PreliminaryOrig {
     private Long id;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
@@ -34,12 +34,20 @@ public class PreliminaryOrig {
     @Column(name = "propEffort")
     private String propEffort;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "othersOfferingTest", nullable = false)
     private Boolean othersOfferingTest = false;
 
     @OneToMany(mappedBy = "preliminaryOrig")
     private Set<FormOrig> formOrigs = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

@@ -7,20 +7,20 @@ import {DivisionDto, LaboratoryDto} from '../../../shared/models/laboratory.mode
 
 @Injectable({ providedIn: 'root' })
 export class LabDivisionSiteService {
-  private readonly baseUrl = '/api/lab-division-site';
+  private readonly baseUrl = 'api/lab-division-site';
 
   private apiClient = inject(ApiClientService);
 
-  constructor(private http: HttpClient) {}
+  // constructor(private http: HttpClient) {}
 
   getLaboratories(active: boolean = true): Observable<LaboratoryDto[]> {
-    return this.http.get<LaboratoryDto[]>(`${this.baseUrl}/laboratories`, {
+    return this.apiClient.get<LaboratoryDto[]>(`${this.baseUrl}/laboratories`, {
       params: { active: String(active) }
     });
   }
 
   getDivisions(active: boolean = true): Observable<DivisionDto[]> {
-    return this.http.get<DivisionDto[]>(`${this.baseUrl}/divisions`, {
+    return this.apiClient.get<DivisionDto[]>(`${this.baseUrl}/divisions`, {
       params: { active: String(active) }
     });
   }

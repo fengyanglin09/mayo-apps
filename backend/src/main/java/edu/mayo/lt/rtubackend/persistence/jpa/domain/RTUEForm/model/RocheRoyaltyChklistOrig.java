@@ -19,20 +19,20 @@ public class RocheRoyaltyChklistOrig {
     private Long id;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
-    @NotNull
+    
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "requestOrigId", nullable = false)
     private RequestOrig requestOrig;
 
-    @NotNull
+    
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "rocheRoyaltyDefId", nullable = false)
     private RocheRoyaltyDef rocheRoyaltyDef;
@@ -40,5 +40,13 @@ public class RocheRoyaltyChklistOrig {
     @Lob
     @Column(name = "\"value\"")
     private String value;
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

@@ -2,6 +2,7 @@ package edu.mayo.lt.rtubackend.integration.sftp.service;
 
 
 import edu.mayo.lt.rtubackend.integration.sftp.config.SftpProps;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.integration.sftp.session.SftpRemoteFileTemplate;
@@ -66,6 +67,15 @@ public class SftpUploadService {
     }
 
 
-    public record UploadResponse(boolean success, List<FileResult> files) {}
-    public record FileResult(String originalName, String remotePath, boolean success, String error) {}
+    @Schema(name = "UploadResponse")
+    public record UploadResponse(
+            @Schema(example = "true") boolean success,
+            List<FileResult> files) {}
+
+    @Schema(name = "FileResult")
+    public record FileResult(
+            @Schema(description = "Original filename") String originalName,
+            @Schema(description = "Remote path written to") String remotePath,
+            @Schema(example = "true") boolean success,
+            @Schema(description = "Error message if failed") String error) {}
 }

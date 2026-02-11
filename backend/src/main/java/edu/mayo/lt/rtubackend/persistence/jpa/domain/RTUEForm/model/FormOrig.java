@@ -30,16 +30,13 @@ public class FormOrig {
     private PreliminaryOrig preliminaryOrig;
 
     @Size(max = 30)
-    @NotNull
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
     @Size(max = 30)
-    @NotNull
     @Column(name = "trackingNumber", nullable = false, length = 30)
     private String trackingNumber;
 
@@ -65,22 +62,18 @@ public class FormOrig {
     @Column(name = "kitURL")
     private String kitURL;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "kitLinked", nullable = false)
     private Boolean kitLinked = false;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "kitAttached", nullable = false)
     private Boolean kitAttached = false;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "kitMailed", nullable = false)
     private Boolean kitMailed = false;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "haveSOP", nullable = false)
     private Boolean haveSOP = false;
@@ -89,17 +82,14 @@ public class FormOrig {
     @Column(name = "sopURL")
     private String sopURL;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "sopLinked", nullable = false)
     private Boolean sopLinked = false;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "sopAttached", nullable = false)
     private Boolean sopAttached = false;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "sopMailed", nullable = false)
     private Boolean sopMailed = false;
@@ -108,7 +98,6 @@ public class FormOrig {
     @Column(name = "analytes")
     private String analytes;
 
-    @NotNull
     @ColumnDefault("0")
     @Column(name = "thirdPartyRights", nullable = false)
     private Boolean thirdPartyRights = false;
@@ -121,7 +110,6 @@ public class FormOrig {
     @Column(name = "diseaseCondition", length = 250)
     private String diseaseCondition;
 
-    @NotNull
     @Column(name = "haveKit", nullable = false)
     private Boolean haveKit = false;
 
@@ -139,5 +127,13 @@ public class FormOrig {
 
     @OneToMany(mappedBy = "formOrig")
     private Set<PersonOrig> personOrigs = new LinkedHashSet<>();
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

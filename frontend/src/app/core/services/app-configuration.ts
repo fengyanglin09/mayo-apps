@@ -1,29 +1,52 @@
-import { Injectable } from '@angular/core';
-import {Observable, of} from 'rxjs';
+import {inject, Injectable, OnInit} from '@angular/core';
+import {Observable, of, shareReplay, take} from 'rxjs';
 import {environment} from '../../../environments/environment';
 import {AppConfiguration} from '../layout/models/app.configuration.model';
+import {ApiClientService} from '../http/api-client.service';
 
+
+interface AppProp {
+  appName: string;
+  version: string;
+  environment: string;
+  environmentRibbonVisible: boolean;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class AppConfigurationService {
 
+  private readonly baseUrl = 'api/app-configuration';
+
+  private apiClient = inject(ApiClientService)
+
   configuration: AppConfiguration = {
     applicationName: 'RTU',
     baseUrl: '',
     environmentName: 'development',
     environmentRibbonVisible: false,
-
+    appVersion: '',
+    appRunningSince: new Date(),
     applicationFooter: {
       leftContent: ''
     }
   }
 
   constructor() {
+    this.getConfiguration()
+    .subscribe(configuration => {
+      this.configuration.applicationName = configuration.appName;
+      this.configuration.environmentName = configuration.environment;
+      this.configuration.environmentRibbonVisible = configuration.environmentRibbonVisible;
+      this.configuration.appVersion = configuration.version;
+    })
   }
 
-  getConfiguration(): Observable<AppConfiguration> {
+
+  getConfiguration(): Observable<AppProp> {
+
+    return this.apiClient.get<AppProp>(`${this.baseUrl}/configurations`).pipe(shareReplay(1))
 
     // return this.applicationService.fetchEnvironmentInfo()
     //   .pipe(
@@ -45,20 +68,20 @@ export class AppConfigurationService {
     //     })
     //   );
 
-    return of({
-      baseUrl: "",
-      applicationName: "RTUSE",
-      environmentName: "Dev",
-      environmentRibbonVisible: true,
-      sessionMonitor: {
-        enabled: true,
-        idleDuration: 120 * 60 // 2 hours
-      },
-      applicationFooter: {
-        leftContent: ``,
-        rightContent: ``
-      }
-    })
+    // return of({
+    //   baseUrl: "",
+    //   applicationName: "RTUSE",
+    //   environmentName: "Dev",
+    //   environmentRibbonVisible: true,
+    //   sessionMonitor: {
+    //     enabled: true,
+    //     idleDuration: 120 * 60 // 2 hours
+    //   },
+    //   applicationFooter: {
+    //     leftContent: ``,
+    //     rightContent: ``
+    //   }
+    // })
   }
 
   clearCache(): void {

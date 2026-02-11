@@ -20,7 +20,7 @@ public class RTUQuestion {
     private Long id;
 
     @Size(max = 100)
-    @NotNull
+    
     @Column(name = "code", nullable = false, length = 100)
     private String code;
 
@@ -32,12 +32,12 @@ public class RTUQuestion {
     private Integer questionOrder;
 
     @Size(max = 1000)
-    @NotNull
+    
     @Column(name = "question", nullable = false, length = 1000)
     private String question;
 
     @Size(max = 1000)
-    @NotNull
+    
     @Column(name = "quesType", nullable = false, length = 1000)
     private String quesType;
 
@@ -46,17 +46,25 @@ public class RTUQuestion {
     private String typeContent;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
-    @NotNull
+    
     @ColumnDefault("1")
     @Column(name = "active", nullable = false)
     private Boolean active = false;
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

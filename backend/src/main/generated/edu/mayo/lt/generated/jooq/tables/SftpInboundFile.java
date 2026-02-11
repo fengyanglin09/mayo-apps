@@ -115,7 +115,7 @@ public class SftpInboundFile extends TableImpl<SftpInboundFileRecord> {
     /**
      * The column <code>dbo.sftp_inbound_file.last_error</code>.
      */
-    public final TableField<SftpInboundFileRecord, String> LAST_ERROR = createField(DSL.name("last_error"), SQLDataType.VARCHAR(256), this, "");
+    public final TableField<SftpInboundFileRecord, String> LAST_ERROR = createField(DSL.name("last_error"), SQLDataType.VARCHAR(5000), this, "");
 
     /**
      * @deprecated Unknown data type. If this is a qualified, user-defined type,

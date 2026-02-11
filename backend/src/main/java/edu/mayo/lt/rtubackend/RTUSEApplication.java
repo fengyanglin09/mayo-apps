@@ -1,11 +1,9 @@
 package edu.mayo.lt.rtubackend;
 
-import edu.mayo.lt.rtubackend.integration.sftp.config.SftpProps;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.integration.config.EnableIntegration;
 

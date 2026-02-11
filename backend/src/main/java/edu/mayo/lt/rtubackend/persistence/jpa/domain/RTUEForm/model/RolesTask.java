@@ -28,32 +28,40 @@ public class RolesTask {
     private Role roleid;
 
     @Size(max = 30)
-    @NotNull
+    
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
+    
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "CanCreate", nullable = false)
     private Boolean canCreate = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "CanRead", nullable = false)
     private Boolean canRead = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "CanUpdate", nullable = false)
     private Boolean canUpdate = false;
 
-    @NotNull
+    
     @ColumnDefault("0")
     @Column(name = "CanDelete", nullable = false)
     private Boolean canDelete = false;
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

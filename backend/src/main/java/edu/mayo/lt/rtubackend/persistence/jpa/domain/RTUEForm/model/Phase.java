@@ -27,16 +27,22 @@ public class Phase {
     private PhaseDef phaseDef;
 
     @Size(max = 30)
-    @NotNull
     @Column(name = "updt_user", nullable = false, length = 30)
     private String updtUser;
 
-    @NotNull
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
     @Size(max = 100)
     @Column(name = "phaseDesc", length = 100)
     private String phaseDesc;
+
+    @PrePersist
+    public void prePersist() {
+        Instant now = Instant.now();
+        if (updtTime == null) {
+            updtTime = now;
+        }
+    }
 
 }

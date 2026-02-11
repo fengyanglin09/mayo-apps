@@ -1,5 +1,9 @@
 
-
+app:
+  app-info:
+    appName: RTU
+    appVersion: 3.0.0
+    appEnvironment: ${TOMCATENV:DEV}
 
 logging:
   level:
@@ -35,6 +39,12 @@ spring:
       include-message: always
       include-stacktrace: never
 
+### this is enabled to allow file upload up to 50MB, adjust as needed. Note that you also need to configure the client (e.g. Postman) to allow large file upload, and if you are using a reverse proxy (e.g. nginx), you also need to configure it to allow large file upload.
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
 
   profiles:
     active: ${TOMCATENV:DEV}
@@ -116,7 +126,7 @@ app:
     poll:
       fixedDelay: 1m   # ms
       maxFilesPerPoll: 5
-      autoStartup: false  # set to false for tests, true for production
+      autoStartup: true  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10
