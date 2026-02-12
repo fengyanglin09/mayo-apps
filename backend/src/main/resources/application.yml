@@ -46,6 +46,29 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
 
+
+### this is database setup
+
+  datasource:
+    hikari:
+      connection-test-query: SELECT 1
+      minimum-idle: 20
+      maximum-pool-size: 60
+      pool-name: gfr-pool
+      idle-timeout: 10000
+    driver-class-name: net.sourceforge.jtds.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: false
+
   profiles:
     active: ${TOMCATENV:DEV}
 
@@ -81,15 +104,6 @@ spring:
 
 
   datasource:
-    hikari:
-      connection-test-query: SELECT 1
-      minimum-idle: 20
-      maximum-pool-size: 60
-      pool-name: gfr-pool
-      idle-timeout: 10000
-    driver-class-name: net.sourceforge.jtds.jdbc.Driver
-    type: com.zaxxer.hikari.HikariDataSource
-
     username: ${LANID}
     password: ${LANPW}
     url: jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true
@@ -97,16 +111,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-      naming:
-        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     show-sql: false  #flip to true only for debugging purpose
     properties:
       hibernate:
         format_sql: true
 
-  liquibase:
-    change-log: classpath:db/changelog/db.changelog-master.xml
-    enabled: false
 
 app:
   sftp:
@@ -126,7 +135,7 @@ app:
     poll:
       fixedDelay: 1m   # ms
       maxFilesPerPoll: 5
-      autoStartup: true  # set to false for tests, true for production
+      autoStartup: false  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10
@@ -169,19 +178,7 @@ spring:
 
 
 
-
-
-
   datasource:
-    hikari:
-      connection-test-query: SELECT 1
-      minimum-idle: 20
-      maximum-pool-size: 60
-      pool-name: gfr-pool
-      idle-timeout: 10000
-    driver-class-name: net.sourceforge.jtds.jdbc.Driver
-    type: com.zaxxer.hikari.HikariDataSource
-
     username: ${LANID}
     password: ${LANPW}
     url: jdbc:jtds:sqlserver://ROEFDN927Q/dlmp_rtu_int;domain=MFAD;useNTLMv2=true
@@ -189,16 +186,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-      naming:
-        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
     show-sql: false  #flip to true only for debugging purpose
     properties:
       hibernate:
-        format_sql: true
+        format_sql: false
 
-  liquibase:
-    change-log: classpath:db/changelog/db.changelog-master.xml
-    enabled: false
 
 app:
   sftp:
