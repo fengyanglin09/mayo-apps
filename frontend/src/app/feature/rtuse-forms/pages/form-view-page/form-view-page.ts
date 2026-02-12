@@ -4,7 +4,7 @@ import {FormViewRow} from '../../services/form-view-service.model';
 import {Table, TableLazyLoadEvent, TableModule} from 'primeng/table';
 import {combineLatest, distinctUntilChanged, finalize, switchMap} from 'rxjs';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {NgForOf, NgStyle} from '@angular/common';
+import {NgStyle} from '@angular/common';
 import {Skeleton} from 'primeng/skeleton';
 import {createPageRequest, Filter, Sort} from '../../../../shared/models/pageRequest.model';
 import {FormsModule} from '@angular/forms';
@@ -22,7 +22,6 @@ type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'tak
 @Component({
   selector: 'app-form-view-page',
   imports: [
-    NgForOf,
     Skeleton,
     NgStyle,
     TableModule,
@@ -73,6 +72,8 @@ export class FormViewPage implements OnInit, AfterViewInit {
   protected totalRecords: number = 0;
 
   protected loading: boolean = false;
+
+  protected pageSizes: number[] = [10, 15, 25, 50, 100, 1000];
 
   type: string | null = null;
 
