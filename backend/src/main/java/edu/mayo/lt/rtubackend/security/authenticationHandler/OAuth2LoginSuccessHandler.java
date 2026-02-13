@@ -110,7 +110,14 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
                 .map(UserRole::valueOf) // or use a custom mapping if needed
                 .collect(Collectors.toSet()) : Set.of();
 
-        user.setRoles(userRoles);
+        user.setRoles(userRoles)
+                .setPhoto(photo)
+                .setDepartment(graphUser.getDepartment())
+                .setJobTitle(graphUser.getJobTitle())
+                .setEmailAddress(graphUser.getEmailAddress())
+                .setFirstname(graphUser.getFirstName())
+                .setLastname(graphUser.getLastName())
+                .setFullname(graphUser.getFullName());
 
         if (photo != null) {
             user.setPhoto(photo);

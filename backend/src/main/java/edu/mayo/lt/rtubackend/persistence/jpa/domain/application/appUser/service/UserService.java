@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -17,6 +18,11 @@ public class UserService {
 
     public Optional<UserEntity> getUserByLanId(String lanId) {
         return userRepository.findByLanId(lanId);
+    }
+
+
+    public List<UserEntity> getAllUsers() {
+        return userRepository.findAll();
     }
 
 }

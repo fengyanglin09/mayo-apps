@@ -13,6 +13,7 @@ export class AppUser {
   workSiteCity?: string;
   mailLocation?: string;
   emailAddress?: string;
+  accessDateTime?: Date;
   roles?: string[];
   photo?: Uint8Array|string;
 }
