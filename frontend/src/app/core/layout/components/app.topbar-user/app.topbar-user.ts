@@ -2,12 +2,16 @@ import {AfterViewInit, ChangeDetectorRef, Component, ElementRef, HostListener, O
 import {Avatar} from 'primeng/avatar';
 import {ButtonDirective} from 'primeng/button';
 import {Ripple} from 'primeng/ripple';
-import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {AsyncPipe, NgClass, NgForOf, NgIf} from '@angular/common';
 import {AppSession} from '../../../../shared/models/appSession.model';
 import {AppConfigurationService} from '../../../../core/services/app-configuration';
 import {AppAuthenticationService} from '../../../../core/services/app-authentication';
 import {AppUser} from '../../../../shared/models/appUser.model';
+import {AppConfiguration} from '../../models/app.configuration.model';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
+
+@UntilDestroy()
 @Component({
   selector: '[app-topbar-user]',
   imports: [
@@ -16,7 +20,8 @@ import {AppUser} from '../../../../shared/models/appUser.model';
     Ripple,
     NgIf,
     NgClass,
-    NgForOf
+    NgForOf,
+    AsyncPipe
   ],
   templateUrl: './app.topbar-user.html',
   standalone: true,
@@ -26,6 +31,8 @@ export class AppTopbarUser implements OnInit, AfterViewInit {
 
   @ViewChild('userMenuRoot', { static: true }) userMenuRoot!: ElementRef<HTMLElement>;
   @ViewChild('userMenuPanel', { static: true }) userMenuPanel!: ElementRef<HTMLElement>;
+
+  protected environmentRibbonVisible: boolean = false;
 
   toggleUserMenu(event: MouseEvent) {
     event.stopPropagation();
@@ -68,6 +75,15 @@ export class AppTopbarUser implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+
+    this.appConfiguration.configuration$
+      .pipe(untilDestroyed(this))
+      .subscribe((configuration: AppConfiguration) => {
+      this.environmentRibbonVisible = configuration.environmentRibbonVisible;
+      this.cdr.detectChanges();
+    })
+
+
     this.appAuthenticationService.user$.subscribe((user) => {
       this.user = user;
       this.userPhotoUrl = this.appAuthenticationService.getUserPhoto(this.user as AppUser);

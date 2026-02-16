@@ -21,8 +21,6 @@ public class SftpFileProcessor {
      * Throw an exception to signal failure.
      */
     public void process(File localFile) throws Exception {
-        // TODO: RTU logic
-        // Example: validate file exists
 
         MCeform form = xmlJaxbReader.readFromXfaData(localFile);
 

@@ -3,8 +3,8 @@
 
 
 <app-environment-ribbon
-  [label]="appConfiguration.configuration.environmentName"
-  [visible]="appConfiguration.configuration.environmentRibbonVisible"
+  [label]="(appConfiguration.configuration$ | async)?.environmentName ?? ''"
+  [visible]="(appConfiguration.configuration$ | async)?.environmentRibbonVisible ?? false"
 >
 </app-environment-ribbon>
 
