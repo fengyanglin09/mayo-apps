@@ -1,5 +1,5 @@
-import {inject, Injectable, OnInit} from '@angular/core';
-import {Observable, of, shareReplay, take} from 'rxjs';
+import {inject, Injectable} from '@angular/core';
+import {BehaviorSubject, Observable, shareReplay} from 'rxjs';
 import {environment} from '../../../environments/environment';
 import {AppConfiguration} from '../layout/models/app.configuration.model';
 import {ApiClientService} from '../http/api-client.service';
@@ -18,31 +18,41 @@ interface AppProp {
 export class AppConfigurationService {
 
   private readonly baseUrl = 'api/app-configuration';
-
   private apiClient = inject(ApiClientService)
 
-  configuration: AppConfiguration = {
+  private configurationSubject = new BehaviorSubject<AppConfiguration>({
     applicationName: 'RTU',
     baseUrl: '',
-    environmentName: 'development',
+    environmentName: '',
     environmentRibbonVisible: false,
     appVersion: '',
     appRunningSince: new Date(),
     applicationFooter: {
       leftContent: ''
     }
+  });
+
+  configuration$ = this.configurationSubject.asObservable();
+
+  updateConfiguration(config: Partial<AppConfiguration>): void {
+    this.configurationSubject.next({
+      ...this.configurationSubject.value,
+      ...config
+    });
   }
 
   constructor() {
     this.getConfiguration()
-    .subscribe(configuration => {
-      this.configuration.applicationName = configuration.appName;
-      this.configuration.environmentName = configuration.environment;
-      this.configuration.environmentRibbonVisible = configuration.environmentRibbonVisible;
-      this.configuration.appVersion = configuration.version;
-    })
+      .subscribe(configuration => {
+        this.configurationSubject.next({
+          ...this.configurationSubject.value,
+          applicationName: configuration.appName,
+          environmentName: configuration.environment,
+          environmentRibbonVisible: configuration.environmentRibbonVisible,
+          appVersion: configuration.version
+        });
+      });
   }
-
 
   getConfiguration(): Observable<AppProp> {
 

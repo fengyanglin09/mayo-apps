@@ -55,14 +55,13 @@
         <a
           class="cursor-pointer flex items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2"
           pRipple
-          (click)="appConfiguration.configuration.environmentRibbonVisible =
-            !appConfiguration.configuration.environmentRibbonVisible"
+          (click)="appConfiguration.updateConfiguration({environmentRibbonVisible:!this.environmentRibbonVisible})"
         >
           <i
             class="fa mr-2"
             [ngClass]="{
-              'fa-eye success': appConfiguration.configuration.environmentRibbonVisible,
-              'fa-eye-slash danger': !appConfiguration.configuration.environmentRibbonVisible
+              'fa-eye success': this.environmentRibbonVisible,
+              'fa-eye-slash danger': !this.environmentRibbonVisible
             }"
           ></i>
           <span>Environment Ribbon</span>

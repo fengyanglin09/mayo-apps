@@ -1,27 +1,16 @@
-import { ChangeDetectorRef, Component, inject, OnInit, ViewChild } from '@angular/core';
-import { NgStyle } from '@angular/common';
+import {ChangeDetectorRef, Component, inject, OnInit, ViewChild} from '@angular/core';
 import {LabDivisionSiteService} from '../../services/lab-division-site.service';
 import {DivisionDto, LaboratoryDto} from '../../../../shared/models/laboratory.model';
 import {Table, TableLazyLoadEvent, TableModule} from 'primeng/table';
-import { Skeleton } from 'primeng/skeleton';
-import { FormsModule } from '@angular/forms';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { Button } from 'primeng/button';
-import { Toast } from 'primeng/toast';
-import { AccordionModule } from 'primeng/accordion';
+import {FormsModule} from '@angular/forms';
+import {AccordionModule} from 'primeng/accordion';
 
 @Component({
   selector: 'app-division-and-labs',
   imports: [
-    Skeleton,
-    NgStyle,
     TableModule,
     FormsModule,
-    RouterLink,
-    Button,
-    Toast, 
-    AccordionModule,
-    RouterOutlet ],
+    AccordionModule],
   templateUrl: './division-and-labs.html',
   styleUrl: './division-and-labs.css',
   standalone: true

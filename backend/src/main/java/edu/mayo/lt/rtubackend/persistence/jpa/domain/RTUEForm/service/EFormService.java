@@ -86,8 +86,7 @@ public class EFormService {
         //verify signature - eform needs to be signed by an authorized liaison
         UserEntity submitter = verifySignature(eform);
 
-//        if (submitter != null) {  //todo change back to not null after testing
-        if (submitter == null) {
+        if (submitter != null) {
             //verify that this is not a duplicate submission
             if(!formOrigRepository.existsByTrackingNumberIgnoreCase(eform.getTrackingNumber())) {
                 if (eform.getTrackingNumber().startsWith("RTU")) {
@@ -214,6 +213,7 @@ public class EFormService {
     }
 
 
+    //this currently verify that if the signature exists
     private UserEntity verifySignature(Eform eform) {
 
         Set<Object> allowedRoles = Set.of(UserRole.IT_ADMIN, UserRole.SYSADMIN, UserRole.IT_SUPPORT, UserRole.LIAISON);

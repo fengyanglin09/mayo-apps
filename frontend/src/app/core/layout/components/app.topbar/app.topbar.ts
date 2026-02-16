@@ -41,7 +41,7 @@ export class AppTopbar implements OnInit {
 
 
     async ngOnInit(): Promise<void> {
-        this.appConfig = this.appConfigService.configuration;
+        this.appConfig = await firstValueFrom(this.appConfigService.configuration$);
     }
 
     toggleSideMenu(): void {

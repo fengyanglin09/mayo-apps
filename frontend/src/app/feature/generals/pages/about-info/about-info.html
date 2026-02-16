@@ -48,13 +48,13 @@
     <div class="surface-ground p-4 border-round">
         <h3 class="text-xl font-medium mb-2">Application Information</h3>
         <p class="mb-3">
-            Environment: {{appPropService.configuration.environmentName}}
+            Environment: {{(appPropService.configuration$ | async)?.environmentName}}
         </p>
         <p class="mb-3">
-            Version: {{appPropService.configuration.appVersion}}
+            Version: {{(appPropService.configuration$ | async)?.appVersion}}
         </p>
         <p class="mb-3">
-            Running since: {{appPropService.configuration.appRunningSince}}
+            Running since: {{(appPropService.configuration$ | async)?.appRunningSince}}
         </p>
     </div>
 </div>

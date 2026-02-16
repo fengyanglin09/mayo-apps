@@ -1,7 +1,7 @@
 import {Component, inject, ViewChild} from '@angular/core';
 import {SftpUploadService} from '../../services/sftp-upload-service';
 import {FileUpload} from 'primeng/fileupload';
-import {MessageService, PrimeTemplate} from 'primeng/api';
+import {MessageService} from 'primeng/api';
 import {Toast} from 'primeng/toast';
 import {HttpEventType, HttpResponse} from '@angular/common/http';
 import {formatBytes, isAcceptedFileType} from '../../../../shared';
@@ -14,7 +14,6 @@ import {ProgressBar} from 'primeng/progressbar';
     FileUpload,
     Toast,
     ButtonDirective,
-    PrimeTemplate,
     ProgressBar
   ],
   templateUrl: './form-dropbox.html',

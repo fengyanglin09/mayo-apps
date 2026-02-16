@@ -1,10 +1,13 @@
-import { Injectable } from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {MenuItem, MenuItemCommandEvent} from 'primeng/api';
+import {ENVIRONMENT} from '../config/environment.token';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SideMenuService {
+
+  private readonly env = inject(ENVIRONMENT);
 
   items: MenuItem[]= [
     // {
@@ -98,6 +101,30 @@ export class SideMenuService {
             // console.log('Menu item clicked');
           },
           routerLink:['/tasks-and-tools/form-dropbox']
+        },
+
+        {
+          label: 'Api Documentation',
+          icon: 'fa fa-book',
+          // shortcut: '⌘+N',
+          command: (event: MenuItemCommandEvent) => {
+
+            if(this.env.production){
+              window.open('/swagger-ui/index.html', '_blank');
+            }
+            else{
+              window.open('http://localhost:8080/swagger-ui/index.html', '_blank');
+            }
+            // console.log('Menu item clicked');
+            // if(this["env"].production){
+            //   console.log(this["env"].production);
+            // }
+            // else{
+            //   console.log(this["env"].production);
+            // }
+
+          },
+          // routerLink:['swagger-ui/index.html']
         },
       ]
     },

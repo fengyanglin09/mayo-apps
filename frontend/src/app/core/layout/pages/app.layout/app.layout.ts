@@ -1,6 +1,6 @@
 import {Component, computed, ViewChild} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
-import {NgClass} from '@angular/common';
+import {AsyncPipe, NgClass} from '@angular/common';
 import {LayoutService} from '../../services/layout.service';
 import {AppFooter} from '../../components/app.footer/app.footer';
 import {AppTopbar} from '../../components/app.topbar/app.topbar';
@@ -20,6 +20,7 @@ import {AppBreadcrumb} from '../../components/app.breadcrumb/app.breadcrumb';
     AppSidebarMenu,
     AppEnvironmentRibbon,
     AppBreadcrumb,
+    AsyncPipe,
 
   ],
   templateUrl: './app.layout.html',
