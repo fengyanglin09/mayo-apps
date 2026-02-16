@@ -18,7 +18,6 @@ export class UserInfo implements OnInit {
   protected userService = inject(UserService);
 
   userInfo: AppUser[] = [];
-  get users() { return this.userInfo; }
 
   ngOnInit(): void {
     this.userService.getAllUsers().subscribe(

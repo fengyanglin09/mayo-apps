@@ -256,7 +256,54 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
 
   protected exportToCSV() {
-    //todo swaroop implement it
-    this.msgService.add({severity: 'info', summary: 'Info', detail: 'export to CSV clicked'});
+    if (!this.formView || !this.formView.length) {
+      this.msgService.add({severity: 'warn', summary: 'No Data', detail: 'No data to export'});
+      return;
+    }
+    // Get visible columns
+    const headers = this.cols.map(col => col.header);
+    const fields = this.cols.map(col => col.field);
+    // Build CSV content
+    const csvRows = [headers.join(",")];
+    for (const row of this.formView) {
+      const values = fields.map(field => {
+        let val = (row as any)[field];
+        if (val === null || val === undefined) return '';
+        // Escape quotes and commas
+        val = String(val).replace(/"/g, '""');
+        if (val.includes(',') || val.includes('"') || val.includes('\n')) {
+          val = '"' + val + '"';
+        }
+        return val;
+      });
+      csvRows.push(values.join(","));
+    }
+    const csvContent = csvRows.join("\r\n");
+    // Build descriptive filename
+    const now = new Date();
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    const dateStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
+    let typeLabel = '';
+    switch (this.formViewType) {
+      case 'prioritization': typeLabel = 'Pending_Prioritization_List'; break;
+      case 'active': typeLabel = 'Active_List'; break;
+      case 'licensing': typeLabel = 'Licensing_List'; break;
+      case 'cleared': typeLabel = 'Cleared_List'; break;
+      case 'taken-off': typeLabel = 'Taken_Off_List'; break;
+      case 'topbar-search': typeLabel = 'Topbar_Search_Results'; break;
+      default: typeLabel = 'Form_View';
+    }
+    const filename = `${typeLabel}_${dateStr}.csv`;
+    // Download
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    this.msgService.add({severity: 'success', summary: 'Exported', detail: `CSV file '${filename}' downloaded`});
   }
 }
