@@ -133,7 +133,7 @@ app:
     local:
       workDir: ./sftpLocal/temp
     poll:
-      fixedDelay: 1m   # ms
+      fixedDelay: 5m   # ms
       maxFilesPerPoll: 5
       autoStartup: true  # set to false for tests, true for production
     concurrency:
@@ -208,9 +208,9 @@ app:
     local:
       workDir: ./sftpLocal/temp
     poll:
-      fixedDelay: 2m   # mins
+      fixedDelay: 5m   # mins
       maxFilesPerPoll: 5
-      autoStartup: false  # set to false for tests, true for production
+      autoStartup: true  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10

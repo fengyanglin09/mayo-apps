@@ -115,13 +115,6 @@ export class SideMenuService {
             else{
               window.open('http://localhost:8080/swagger-ui/index.html', '_blank');
             }
-            // console.log('Menu item clicked');
-            // if(this["env"].production){
-            //   console.log(this["env"].production);
-            // }
-            // else{
-            //   console.log(this["env"].production);
-            // }
 
           },
           // routerLink:['swagger-ui/index.html']
