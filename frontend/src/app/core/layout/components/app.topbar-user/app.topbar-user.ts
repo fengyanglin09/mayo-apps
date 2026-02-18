@@ -2,7 +2,7 @@ import {AfterViewInit, ChangeDetectorRef, Component, ElementRef, HostListener, O
 import {Avatar} from 'primeng/avatar';
 import {ButtonDirective} from 'primeng/button';
 import {Ripple} from 'primeng/ripple';
-import {AsyncPipe, NgClass, NgForOf, NgIf} from '@angular/common';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {AppSession} from '../../../../shared/models/appSession.model';
 import {AppConfigurationService} from '../../../../core/services/app-configuration';
 import {AppAuthenticationService} from '../../../../core/services/app-authentication';
@@ -20,8 +20,7 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
     Ripple,
     NgIf,
     NgClass,
-    NgForOf,
-    AsyncPipe
+    NgForOf
   ],
   templateUrl: './app.topbar-user.html',
   standalone: true,

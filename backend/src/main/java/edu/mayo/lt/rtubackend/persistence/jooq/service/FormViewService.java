@@ -40,4 +40,16 @@ public class FormViewService {
     }
 
 
+    public List<FormViewRepository.FormViewRow> getAllFormsWithRegulatoryAssigned() {
+        return formViewRepository.findAllFormsWithRegulatoryAssigned();
+    }
+
+    public List<FormViewRepository.FormViewRow> getAllFormsByCurrentUserAndTypeWithMonitorApp(String lanId, String type) {
+        return formViewRepository.findAllFormsByCurrentUserAndTypeWithMonitorApp(lanId, type);
+    }
+
+    public List<FormViewRepository.FormViewRow> getAllFormsByCurrentUserAndTypeAndPhase(String lanId, String type, String phase) {
+        return formViewRepository.findAllFormsByCurrentUserAndTypeAndPhase(lanId, type, phase);
+    }
+
 }
