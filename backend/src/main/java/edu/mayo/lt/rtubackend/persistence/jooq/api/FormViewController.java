@@ -5,12 +5,12 @@ import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
 import edu.mayo.lt.rtubackend.persistence.jooq.repository.FormViewRepository;
 import edu.mayo.lt.rtubackend.persistence.jooq.service.FormViewService;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/form-views")
@@ -37,4 +37,25 @@ public class FormViewController {
         return ResponseEntity.ok(paginatedForms);
     }
 
+    @PostMapping("/regulatory-assigned")
+    public ResponseEntity<List<FormViewRepository.FormViewRow>> getAllFormsWithRegulatoryAssigned() {
+        return ResponseEntity.ok(formViewService.getAllFormsWithRegulatoryAssigned());
+    }
+
+    @PostMapping("/by-user-type-monitor-app")
+    public ResponseEntity<List<FormViewRepository.FormViewRow>> getAllFormsByCurrentUserAndTypeWithMonitorApp(
+            @RequestParam String type,
+            UserEntity user
+    ) {
+        return ResponseEntity.ok(formViewService.getAllFormsByCurrentUserAndTypeWithMonitorApp(user.getLanId(), type));
+    }
+
+    @PostMapping("/by-user-type-phase")
+    public ResponseEntity<List<FormViewRepository.FormViewRow>> getAllFormsByCurrentUserAndTypeAndPhase(
+            @RequestParam String type,
+            @RequestParam String phase,
+            UserEntity user
+            ) {
+        return ResponseEntity.ok(formViewService.getAllFormsByCurrentUserAndTypeAndPhase(user.getLanId(), type, phase));
+    }
 }

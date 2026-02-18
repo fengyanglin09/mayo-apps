@@ -71,6 +71,66 @@ public class FormViewRepository {
     ) {}
 
 
+
+    public List<FormViewRow> findAllFormsWithRegulatoryAssigned() {
+        return dslContext.select()
+                .from(FORM_VIEW)
+                .where(FORM_VIEW.REGULATORYASSIGNED.eq(true))
+                .orderBy(FORM_VIEW.PROPSUBDT.desc())
+                .fetch(FormViewRepository::mapRecordToFormViewRow);
+    }
+
+    /**
+     * @user - lanId
+     * @type
+     * */
+    public List<FormViewRow> findAllFormsByCurrentUserAndTypeWithMonitorApp(String lanId, String type) {
+        if (lanId == null || lanId.isEmpty() || type == null || type.isEmpty()) {
+            return List.of();
+        }
+
+        return dslContext.select()
+                .from(FORM_VIEW)
+                .where(
+                        FORM_VIEW.TYPE.eq(type)
+                                .and(
+                                        FORM_VIEW.LIAISONASSIGLANID.eq(lanId)
+//                                                .or(FORM_VIEW.CONSULTANTLANID.eq(lanId))
+//                                                .or(FORM_VIEW.CONSULTANT2LANID.eq(lanId))
+//                                                .or(FORM_VIEW.SUBMITTERLANID.eq(lanId))
+                                )
+                                .and(FORM_VIEW.MONITORAPP.eq(true))
+                )
+                .orderBy(FORM_VIEW.PROPSUBDT.desc())
+                .fetch(FormViewRepository::mapRecordToFormViewRow);
+    }
+
+    /**
+     * @user - lanId
+     * @type
+     * @phase
+     * */
+    public List<FormViewRow> findAllFormsByCurrentUserAndTypeAndPhase(String lanId, String type, String phase) {
+        if (lanId == null || lanId.isEmpty() || type == null || type.isEmpty() || phase == null || phase.isEmpty()) {
+            return List.of();
+        }
+
+        return dslContext.select()
+                .from(FORM_VIEW)
+                .where(
+                        FORM_VIEW.PHASE.like(phase + "%")
+                                .and(FORM_VIEW.TYPE.eq(type))
+                                .and(
+                                        FORM_VIEW.LIAISONASSIGLANID.eq(lanId)
+//                                                .or(FORM_VIEW.CONSULTANTLANID.eq(lanId))
+//                                                .or(FORM_VIEW.CONSULTANT2LANID.eq(lanId))
+//                                                .or(FORM_VIEW.SUBMITTERLANID.eq(lanId))
+                                )
+                )
+                .orderBy(FORM_VIEW.PROPSUBDT.desc())
+                .fetch(FormViewRepository::mapRecordToFormViewRow);
+    }
+
     /**
      *
      * page is zero-based (first page is 0).
@@ -82,59 +142,12 @@ public class FormViewRepository {
             return List.of();
         }
 
-
         return dslContext.select()
                 .from(FORM_VIEW)
                 .where(FORM_VIEW.PHASE.eq(phase).and(FORM_VIEW.TYPE.eq(type)))
                 .orderBy(FORM_VIEW.PROPSUBDT.desc())
-                .fetch(r -> new FormViewRow(
-                        r.get(FORM_VIEW.ID),
-                        r.get(FORM_VIEW.TYPE),
-                        r.get(FORM_VIEW.TRACKINGNUMBER),
-                        r.get(FORM_VIEW.PRELIMINARYID),
-                        r.get(FORM_VIEW.REQUESTID),
-                        r.get(FORM_VIEW.SUBMITTEDDT, LocalDateTime.class),
-                        r.get(FORM_VIEW.PROPSUBDT, LocalDateTime.class),
-                        r.get(FORM_VIEW.TESTNAME),
-                        r.get(FORM_VIEW.CONSULTANTSITEID, String.class),
-                        r.get(FORM_VIEW.CONSULTANTSITENAME),
-                        r.get(FORM_VIEW.CONSULTANTOTHERSITE),
-                        r.get(FORM_VIEW.CONSULTANTNAME),
-                        r.get(FORM_VIEW.CONSULTANTLANID),
-                        r.get(FORM_VIEW.CONSULTANT2SITEID, String.class),
-                        r.get(FORM_VIEW.CONSULTANT2SITENAME),
-                        r.get(FORM_VIEW.CONSULTANT2OTHERSITE),
-                        r.get(FORM_VIEW.CONSULTANT2NAME),
-                        r.get(FORM_VIEW.CONSULTANT2LANID),
-                        r.get(FORM_VIEW.SUBMITTERNAME),
-                        r.get(FORM_VIEW.SUBMITTERLANID),
-                        r.get(FORM_VIEW.LIAISONASSIGNAME),
-                        r.get(FORM_VIEW.LIAISONASSIGLANID),
-                        r.get(FORM_VIEW.REGULATORYASSIGNED),
-                        r.get(FORM_VIEW.PRIORITYID),
-                        r.get(FORM_VIEW.PHASEDEFID),
-                        r.get(FORM_VIEW.PHASE),
-                        r.get(FORM_VIEW.MONITORAPP),
-                        r.get(FORM_VIEW.TESTTYPE),
-                        r.get(FORM_VIEW.SENDOUT),
-                        r.get(FORM_VIEW.RELATEDSEARCHES),
-                        r.get(FORM_VIEW.FDAAPPROVED),
-                        r.get(FORM_VIEW.PCRBASEDTEST),
-                        r.get(FORM_VIEW.MLPABASEDTEST),
-                        r.get(FORM_VIEW.LUMINEXPLATFORM),
-                        r.get(FORM_VIEW.REGULATORYDUEDT, LocalDateTime.class),
-                        r.get(FORM_VIEW.NOTES),
-                        r.get(FORM_VIEW.INFORMEDCONSENTNEEDED),
-                        r.get(FORM_VIEW.INFORMEDCONSENTCOMPLETED),
-                        r.get(FORM_VIEW.PRODUCTUSEID),
-                        r.get(FORM_VIEW.ANALYTES),
-                        r.get(FORM_VIEW.MONITORAPPDESC)
-                ));
-
+                .fetch(FormViewRepository::mapRecordToFormViewRow);
     }
-
-
-
 
     public PageResponse<FormViewRow> findPaginatedForms(
             int page,
@@ -219,51 +232,58 @@ public class FormViewRepository {
                 .selectFrom(numbered)
                 .where(RN.between(fromRn, toRn))
                 .orderBy(RN.asc())
-                .fetch(r -> new FormViewRow(
-                        r.get(FORM_VIEW.ID),
-                        r.get(FORM_VIEW.TYPE),
-                        r.get(FORM_VIEW.TRACKINGNUMBER),
-                        r.get(FORM_VIEW.PRELIMINARYID),
-                        r.get(FORM_VIEW.REQUESTID),
-                        r.get(FORM_VIEW.SUBMITTEDDT, LocalDateTime.class),
-                        r.get(FORM_VIEW.PROPSUBDT, LocalDateTime.class),
-                        r.get(FORM_VIEW.TESTNAME),
-                        r.get(FORM_VIEW.CONSULTANTSITEID, String.class),
-                        r.get(FORM_VIEW.CONSULTANTSITENAME),
-                        r.get(FORM_VIEW.CONSULTANTOTHERSITE),
-                        r.get(FORM_VIEW.CONSULTANTNAME),
-                        r.get(FORM_VIEW.CONSULTANTLANID),
-                        r.get(FORM_VIEW.CONSULTANT2SITEID, String.class),
-                        r.get(FORM_VIEW.CONSULTANT2SITENAME),
-                        r.get(FORM_VIEW.CONSULTANT2OTHERSITE),
-                        r.get(FORM_VIEW.CONSULTANT2NAME),
-                        r.get(FORM_VIEW.CONSULTANT2LANID),
-                        r.get(FORM_VIEW.SUBMITTERNAME),
-                        r.get(FORM_VIEW.SUBMITTERLANID),
-                        r.get(FORM_VIEW.LIAISONASSIGNAME),
-                        r.get(FORM_VIEW.LIAISONASSIGLANID),
-                        r.get(FORM_VIEW.REGULATORYASSIGNED),
-                        r.get(FORM_VIEW.PRIORITYID),
-                        r.get(FORM_VIEW.PHASEDEFID),
-                        r.get(FORM_VIEW.PHASE),
-                        r.get(FORM_VIEW.MONITORAPP),
-                        r.get(FORM_VIEW.TESTTYPE),
-                        r.get(FORM_VIEW.SENDOUT),
-                        r.get(FORM_VIEW.RELATEDSEARCHES),
-                        r.get(FORM_VIEW.FDAAPPROVED),
-                        r.get(FORM_VIEW.PCRBASEDTEST),
-                        r.get(FORM_VIEW.MLPABASEDTEST),
-                        r.get(FORM_VIEW.LUMINEXPLATFORM),
-                        r.get(FORM_VIEW.REGULATORYDUEDT, LocalDateTime.class),
-                        r.get(FORM_VIEW.NOTES),
-                        r.get(FORM_VIEW.INFORMEDCONSENTNEEDED),
-                        r.get(FORM_VIEW.INFORMEDCONSENTCOMPLETED),
-                        r.get(FORM_VIEW.PRODUCTUSEID),
-                        r.get(FORM_VIEW.ANALYTES),
-                        r.get(FORM_VIEW.MONITORAPPDESC)
-                ));
+                .fetch(FormViewRepository::mapRecordToFormViewRow);
 
         return PageResponse.of(items, page, size, totalItems);
+    }
+
+    /**
+     * Extracts a FormViewRow from a jOOQ Record.
+     */
+    private static FormViewRow mapRecordToFormViewRow(Record r) {
+        return new FormViewRow(
+                r.get(FORM_VIEW.ID),
+                r.get(FORM_VIEW.TYPE),
+                r.get(FORM_VIEW.TRACKINGNUMBER),
+                r.get(FORM_VIEW.PRELIMINARYID),
+                r.get(FORM_VIEW.REQUESTID),
+                r.get(FORM_VIEW.SUBMITTEDDT, LocalDateTime.class),
+                r.get(FORM_VIEW.PROPSUBDT, LocalDateTime.class),
+                r.get(FORM_VIEW.TESTNAME),
+                r.get(FORM_VIEW.CONSULTANTSITEID, String.class),
+                r.get(FORM_VIEW.CONSULTANTSITENAME),
+                r.get(FORM_VIEW.CONSULTANTOTHERSITE),
+                r.get(FORM_VIEW.CONSULTANTNAME),
+                r.get(FORM_VIEW.CONSULTANTLANID),
+                r.get(FORM_VIEW.CONSULTANT2SITEID, String.class),
+                r.get(FORM_VIEW.CONSULTANT2SITENAME),
+                r.get(FORM_VIEW.CONSULTANT2OTHERSITE),
+                r.get(FORM_VIEW.CONSULTANT2NAME),
+                r.get(FORM_VIEW.CONSULTANT2LANID),
+                r.get(FORM_VIEW.SUBMITTERNAME),
+                r.get(FORM_VIEW.SUBMITTERLANID),
+                r.get(FORM_VIEW.LIAISONASSIGNAME),
+                r.get(FORM_VIEW.LIAISONASSIGLANID),
+                r.get(FORM_VIEW.REGULATORYASSIGNED),
+                r.get(FORM_VIEW.PRIORITYID),
+                r.get(FORM_VIEW.PHASEDEFID),
+                r.get(FORM_VIEW.PHASE),
+                r.get(FORM_VIEW.MONITORAPP),
+                r.get(FORM_VIEW.TESTTYPE),
+                r.get(FORM_VIEW.SENDOUT),
+                r.get(FORM_VIEW.RELATEDSEARCHES),
+                r.get(FORM_VIEW.FDAAPPROVED),
+                r.get(FORM_VIEW.PCRBASEDTEST),
+                r.get(FORM_VIEW.MLPABASEDTEST),
+                r.get(FORM_VIEW.LUMINEXPLATFORM),
+                r.get(FORM_VIEW.REGULATORYDUEDT, LocalDateTime.class),
+                r.get(FORM_VIEW.NOTES),
+                r.get(FORM_VIEW.INFORMEDCONSENTNEEDED),
+                r.get(FORM_VIEW.INFORMEDCONSENTCOMPLETED),
+                r.get(FORM_VIEW.PRODUCTUSEID),
+                r.get(FORM_VIEW.ANALYTES),
+                r.get(FORM_VIEW.MONITORAPPDESC)
+        );
     }
 
 }
