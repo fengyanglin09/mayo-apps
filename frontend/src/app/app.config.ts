@@ -32,6 +32,7 @@ export const appConfig: ApplicationConfig = {
       theme: {
         preset: Aura,
         options: {
+          darkModeSelector: 'none', // or '.dark-mode' if you want manual control
           cssLayer: {
             name: 'primeng',
             order: 'theme, base, primeng'
