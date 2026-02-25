@@ -30,4 +30,26 @@ public class LinkDto implements Serializable {
     public static final String TYPE_REGULATORY = "Regulatory";
     public static final String TYPE_INFORMATION = "Information";
 
+    public static LinkDto fromEntity(Link entity) {
+        if (entity == null) return null;
+        return new LinkDto(
+            entity.getId(),
+            entity.getUpdtUser(),
+            entity.getUpdtTime(),
+            entity.getType(),
+            entity.getLink()
+        );
+    }
+
+    public static Link toEntity(LinkDto dto) {
+        if (dto == null) return null;
+        Link entity = new Link();
+        entity.setId(dto.getId());
+        entity.setUpdtUser(dto.getUpdtUser());
+        entity.setUpdtTime(dto.getUpdtTime());
+        entity.setType(dto.getType());
+        entity.setLink(dto.getLink());
+        return entity;
+    }
+
 }

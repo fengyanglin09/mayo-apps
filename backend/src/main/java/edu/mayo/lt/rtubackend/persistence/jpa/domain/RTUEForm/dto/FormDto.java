@@ -99,4 +99,77 @@ public class FormDto implements Serializable {
 
         return form;
     }
+
+    public static FormDto fromEntity(Form entity) {
+        if (entity == null) return null;
+        return new FormDto(
+            entity.getId(),
+            entity.getStatus() != null ? new StatusDto(
+                entity.getStatus().getId(),
+                null, // PriorityDto, can be filled if needed
+                entity.getStatus().getUserId(),
+                entity.getStatus().getUpdtUser(),
+                entity.getStatus().getUpdtTime(),
+                entity.getStatus().getFinalDispDt(),
+                entity.getStatus().getLicensingCompletionDt(),
+                entity.getStatus().getNotes(),
+                entity.getStatus().getVfyTestImplDt()
+            ) : null,
+            entity.getRequest() != null ? RequestDto.fromEntity(entity.getRequest()) : null,
+            entity.getUpdtUser(),
+            entity.getUpdtTime(),
+            entity.getTrackingNumber(),
+            entity.getSubmittedDt(),
+            entity.getPropSubDt(),
+            entity.getTestName(),
+            entity.getProductUseDesc(),
+            entity.getKitLinked(),
+            entity.getKitAttached(),
+            entity.getKitMailed(),
+            entity.getHaveSop(),
+            entity.getSopLinked(),
+            entity.getSopAttached(),
+            entity.getSopMailed(),
+            entity.getAnalytes(),
+            entity.getThirdPartyRights(),
+            entity.getRegulatoryAssigned(),
+            entity.getMethodAssay(),
+            entity.getDiseaseCondition(),
+            entity.getHaveKit(),
+            entity.getType(),
+            entity.getAttachments(),
+            entity.getVersion()
+        );
+    }
+
+    public static Form toEntity(FormDto dto) {
+        if (dto == null) return null;
+        Form entity = new Form();
+        entity.setId(dto.getId());
+        // Status and Request should be set by their own mappers or services if needed
+        entity.setUpdtUser(dto.getUpdtUser());
+        entity.setUpdtTime(dto.getUpdtTime());
+        entity.setTrackingNumber(dto.getTrackingNumber());
+        entity.setSubmittedDt(dto.getSubmittedDt());
+        entity.setPropSubDt(dto.getPropSubDt());
+        entity.setTestName(dto.getTestName());
+        entity.setProductUseDesc(dto.getProductUseDesc());
+        entity.setKitLinked(dto.getKitLinked());
+        entity.setKitAttached(dto.getKitAttached());
+        entity.setKitMailed(dto.getKitMailed());
+        entity.setHaveSop(dto.getHaveSop());
+        entity.setSopLinked(dto.getSopLinked());
+        entity.setSopAttached(dto.getSopAttached());
+        entity.setSopMailed(dto.getSopMailed());
+        entity.setAnalytes(dto.getAnalytes());
+        entity.setThirdPartyRights(dto.getThirdPartyRights());
+        entity.setRegulatoryAssigned(dto.getRegulatoryAssigned());
+        entity.setMethodAssay(dto.getMethodAssay());
+        entity.setDiseaseCondition(dto.getDiseaseCondition());
+        entity.setHaveKit(dto.getHaveKit());
+        entity.setType(dto.getType());
+        entity.setAttachments(dto.getAttachments());
+        entity.setVersion(dto.getVersion());
+        return entity;
+    }
 }
