@@ -36,9 +36,11 @@
     "@primeuix/themes": "^2.0.2",
     "@rosskevin/ifvisible": "^3.3.6",
     "lodash-es": "^4.17.23",
+    "ngx-quill": "^30.0.1",
     "primeflex": "^4.0.0",
     "primeicons": "^7.0.0",
     "primeng": "^21.0.3",
+    "quill": "^2.0.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

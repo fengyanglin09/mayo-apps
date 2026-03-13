@@ -82,7 +82,7 @@ export class SideMenuService {
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
           },
-          routerLink:['/404']
+          routerLink:['/tasks-and-tools/advanced-search']
         },
         {
           label: 'Letter Template',
@@ -91,7 +91,7 @@ export class SideMenuService {
           command(event: MenuItemCommandEvent) {
             // console.log('Menu item clicked');
           },
-          routerLink:['/404']
+          routerLink:['/tasks-and-tools/letter-template']
         },
         {
           label: 'RTU Form Dropbox',

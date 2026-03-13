@@ -11,9 +11,26 @@ public record PageRequest(
     public record Sort(String sortBy, SortOrder sortOrder) {
         public enum SortOrder { ASC, DESC }
     }
-    public record Filter(String field, String value, ValueType valueType, Condition condition) {
+    public record Filter(String field, String value, String valueTo, List<String> values, ValueType valueType, Condition condition) {
         public enum Condition {
-            STARTS_WITH, CONTAINS, NOT_CONTAINS, ENDS_WITH, EQUALS, NOT_EQUALS
+            // text
+            STARTS_WITH, CONTAINS, NOT_CONTAINS, ENDS_WITH,
+
+            // generic comparisons (works for numbers, booleans, dates, enums)
+            EQUALS, NOT_EQUALS,
+
+            // dates + numbers (and any Comparable)
+            BEFORE,        // <
+            AFTER,         // >
+            BETWEEN,       // inclusive range by default
+
+            // optional (often useful for date filters)
+            ON_OR_BEFORE,  // <=
+            ON_OR_AFTER,    // >=
+
+            // set
+            IN,             // value is in the provided list of values
+            NOT_IN,         // value is not in the provided list of values
         }
         public enum ValueType {
             TEXT, NUMERIC, BOOLEAN, DATES

@@ -2,9 +2,9 @@ import {AfterViewInit, ChangeDetectorRef, Component, inject, OnInit, ViewChild} 
 import {FormViewService} from '../../services/form-view-service';
 import {FormViewRow} from '../../services/form-view-service.model';
 import {Table, TableLazyLoadEvent, TableModule} from 'primeng/table';
-import {combineLatest, distinctUntilChanged, finalize, switchMap} from 'rxjs';
+import {auditTime, combineLatest, distinctUntilChanged, filter, finalize, map, switchMap} from 'rxjs';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {NgStyle} from '@angular/common';
+import {DatePipe, NgStyle} from '@angular/common';
 import {Skeleton} from 'primeng/skeleton';
 import {createPageRequest, Filter, Sort} from '../../../../shared/models/pageRequest.model';
 import {FormsModule} from '@angular/forms';
@@ -14,8 +14,9 @@ import {isEqual} from 'lodash-es';
 import {Button} from 'primeng/button';
 import {MessageService} from 'primeng/api';
 import {Toast} from 'primeng/toast';
+import {ColumnHeader} from '../../../../shared/models/primengTable.model';
 
-type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'taken-off' | 'topbar-search' | null;
+type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'taken-off' | 'topbar-search' | 'advanced-search' | null;
 
 
 @UntilDestroy()
@@ -29,7 +30,8 @@ type FormViewType = 'prioritization' | 'active' | 'licensing' | 'cleared' | 'tak
     RouterLink,
     Button,
     Toast,
-    RouterOutlet
+    RouterOutlet,
+    DatePipe
   ],
   templateUrl: './form-view-page.html',
   styleUrl: './form-view-page.css',
@@ -41,6 +43,7 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
   @ViewChild('dt') table!: Table;
 
+  private suppressNextLazyLoad: boolean = true;
 
   formViewType: FormViewType = null;
 
@@ -91,28 +94,49 @@ export class FormViewPage implements OnInit, AfterViewInit {
     ];
 
 
+    this.loadingDataByParamsChanges();
+
   }
 
   ngAfterViewInit(): void {
+
+
+
+    this.cdr.detectChanges();
+  }
+
+
+  private loadingDataByParamsChanges() {
+    // this.router.events
+
     combineLatest([
-      this.route.params.pipe(distinctUntilChanged(isEqual)),
-      this.route.queryParams.pipe(distinctUntilChanged(isEqual)),
+      this.route.params,
+      this.route.queryParams,
     ])
-      .pipe(untilDestroyed(this))
-      // .pipe(
-      //   distinctUntilChanged(([prevParams, prevQuery], [currParams, currQuery]) =>
-      //     JSON.stringify(prevParams) === JSON.stringify(currParams) &&
-      //     JSON.stringify(prevQuery) === JSON.stringify(currQuery)
-      //   )
-      // )
+     .pipe(
+
+       // coalesce params+query updates into one emission
+       auditTime(0), // start with 0; only use 1000 if you truly want a 1s throttle
+
+       // use the emitted values, not snapshot
+       map(([params, queryParams]) => ({ params, queryParams })),
+
+       // optional: ignore empty state
+       filter(({ params }) => !!params?.['type']),
+
+       // dedupe combined state
+       distinctUntilChanged((a, b) => isEqual(a, b)),
+
+       untilDestroyed(this),
+
+    )
       .pipe(
-        switchMap(([params, queryParams]) => {
+        switchMap(({params, queryParams}) => {
           // Destroy and recreate the table to reset all internal state
           this.tableVisible = false;
           // Clear data immediately to avoid showing stale data
           this.formView = [];
           this.totalRecords = 0;
-
 
           this.formViewType = params['type'];
 
@@ -120,9 +144,7 @@ export class FormViewPage implements OnInit, AfterViewInit {
 
           // this.clearAllFilters();
 
-
-
-          switch(this.formViewType){
+          switch (this.formViewType) {
             case 'prioritization': {
               this.defaultFilters = [
                 {field: 'phase', value: 'Waiting for prioritization', valueType: "TEXT", condition: "CONTAINS"},
@@ -170,7 +192,75 @@ export class FormViewPage implements OnInit, AfterViewInit {
               ];
               break;
             }
+            case 'advanced-search': {
+              const filteredParams = Object.entries(queryParams)
+                .filter(([key, value]) => value !== undefined && value !== null && value !== '');
+
+              console.log(filteredParams);
+
+              this.defaultFilters = [];
+
+              // date conditions
+              const submittedDates = filteredParams.filter(([key, value]) => key.startsWith('submittedDt'));
+
+              if (submittedDates.length > 0) {
+                const from = submittedDates.find(([key, value]) => key.endsWith('from'))?.[1];
+                const to = submittedDates.find(([key, value]) => key.endsWith('to'))?.[1];
+
+                if (from && to) {
+                  this.defaultFilters.push({
+                    field: 'submittedDt',
+                    value: String(from),
+                    valueTo: String(to),
+                    valueType: "DATES",
+                    condition: "BETWEEN"
+                  });
+                } else if (from) {
+                  this.defaultFilters.push({
+                    field: 'submittedDt',
+                    value: String(from),
+                    valueType: "DATES",
+                    condition: "ON_OR_AFTER"
+                  });
+                } else if (to) {
+                  this.defaultFilters.push({
+                    field: 'submittedDt',
+                    value: String(to),
+                    valueType: "DATES",
+                    condition: "ON_OR_BEFORE"
+                  });
+                }
+              }
+
+              // other conditions
+              filteredParams.forEach(([key, value]) => {
+
+                if (key.startsWith('submittedDt')) {
+                // already handled above
+
+                } else if (["fdaApproved", "pcrBasedTest", "mlpaBasedTest", "luminexPlatform"].includes(key)) {
+                  this.defaultFilters.push({
+                    field: key,
+                    value: String(value),
+                    valueType: "BOOLEAN",
+                    condition: "EQUALS"
+                  });
+                } else {
+                  this.defaultFilters.push({
+                    field: key,
+                    value: String(value),
+                    valueType: "TEXT",
+                    condition: "CONTAINS"
+                  });
+                }
+
+
+              });
+
+              break;
+            }
             default: {
+
 
               this.defaultFilters = []
 
@@ -180,29 +270,30 @@ export class FormViewPage implements OnInit, AfterViewInit {
             }
           }
 
-          // Force change detection to destroy the table
-          this.cdr.detectChanges();
+          // // Force change detection to destroy the table
+          // this.cdr.detectChanges();
 
+          this.suppressNextLazyLoad = true;
           // Recreate the table
           this.tableVisible = true;
-          this.cdr.detectChanges();
+          // this.cdr.detectChanges();
 
           return this.loadFormViewObservable(null);
         })
       )
       .subscribe(response => {
-        // 1) Clear quickly (forces PrimeNG to rebuild rows)
-        // 2) Next microtask: apply real data
-        // queueMicrotask(() => {
+
         this.formView = [...(response.items ?? [])];
         this.totalRecords = response.meta.totalItems ?? 0;
         this.cdr.detectChanges();
-        // });
-      });
+        this.suppressNextLazyLoad = false
+      },
+        error => {
+          this.suppressNextLazyLoad = false
+        }
 
-    this.cdr.detectChanges();
+      );
   }
-
 
   loadFormViewObservable(event?: TableLazyLoadEvent | null) {
     // this.table.clear();
@@ -242,6 +333,11 @@ export class FormViewPage implements OnInit, AfterViewInit {
   }
 
   loadFormViewLazy(event?: TableLazyLoadEvent | null){
+
+    if (this.suppressNextLazyLoad){
+      return; // ignore the auto-fire caused by table recreation/reset
+    }
+
     this.loadFormViewObservable(event)
                   .subscribe(response => {
                     // 1) Clear quickly (forces PrimeNG to rebuild rows)

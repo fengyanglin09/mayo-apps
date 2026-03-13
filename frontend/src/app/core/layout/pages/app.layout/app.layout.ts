@@ -8,6 +8,7 @@ import {AppSidebarMenu} from '../../components/app.sidebar-menu/app.sidebar-menu
 import {AppEnvironmentRibbon} from '../../components/app.environment-ribbon/app.environment-ribbon';
 import {AppConfigurationService} from '../../../../core/services/app-configuration';
 import {AppBreadcrumb} from '../../components/app.breadcrumb/app.breadcrumb';
+import {Toast} from 'primeng/toast';
 
 
 @Component({
@@ -21,6 +22,7 @@ import {AppBreadcrumb} from '../../components/app.breadcrumb/app.breadcrumb';
     AppEnvironmentRibbon,
     AppBreadcrumb,
     AsyncPipe,
+    Toast,
 
   ],
   templateUrl: './app.layout.html',

@@ -1,0 +1,47 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  class="flex flex-col gap-6 px-2 py-1"
+>
+  <div>
+    <input
+      type="text"
+      formControlName="templateSubject"
+      placeholder="Template Subject"
+      class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full h-10 mb-2"
+    />
+
+    <quill-editor
+      [modules]="editorModules"
+      formControlName="templateContent"
+      class="w-full min-h-[350px] h-60 mb-2 bg-white"
+      style="background: white;"
+    ></quill-editor>
+  </div>
+  <!-- Divider -->
+<!--  <div class="border-t border-surface-200 dark:border-surface-700 my-2"></div>-->
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3">
+    <p-button
+      severity="danger"
+      label="Cancel"
+      [style]="{'min-width': '6rem'}"
+      (onClick)="cancel()"
+    ></p-button>
+
+    <p-button
+      severity="info"
+      label="Save"
+      type="submit"
+      [style]="{'min-width': '6rem'}"
+      [disabled]="form.invalid || form.pristine"
+    ></p-button>
+  </div>
+
+  <!-- Display form value -->
+  <pre class="mt-4 bg-gray-100 p-2 rounded text-sm">{{ form.value | json }}</pre>
+</form>
+
+
+

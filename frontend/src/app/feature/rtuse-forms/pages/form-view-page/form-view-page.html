@@ -80,6 +80,10 @@
             <td>
               <a class="styled-link" [routerLink]="['forms-detail', rowData[col.field]]">{{rowData[col.field]}}</a>
             </td>
+          } @else if (col.field === 'propSubDt'){
+            <td>
+              {{ rowData[col.field] | date:'yyyy-MM-dd' }}
+            </td>
           }
           @else{
             <td>
@@ -129,6 +133,9 @@
         }
         @case ('topbar-search') {
           <span class="font-bold text-2xl">Topbar Search Results - {{this.topBarSearchField}}</span>
+        }
+        @case ('advanced-search') {
+          <span class="font-bold text-2xl">Advanced Search Results</span>
         }
         @default {
           <span class="font-bold text-2xl">Unavailable</span>

@@ -1,0 +1,93 @@
+<!-- The breadcrumb is a separate component and should be placed outside of this component in the parent template. -->
+
+<div class="flex items-center justify-center w-full overflow-y-auto mt-10">
+  <form [formGroup]="form" (ngSubmit)="submit()" class = "w-full max-w-[110em]">
+    <div class="flex gap-x-4">
+      <div>
+        <div class="grid grid-cols-3 gap-6 flex-1 min-w-0">
+          @for (field of this.fields; track field) {
+
+            @switch (field.type) {
+              @case ('text') {
+
+                <div>
+                  <label class="mb-1 block text-lg font-bold">{{field.label}}:</label>
+                  <input
+                    class="border border-gray-300 bg-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 w-64 h-10"
+                    [type]="field.type" [formControlName]="field.name">
+                </div>
+
+              }
+              @case ('select'){
+                <div>
+                  <label class="mb-1 block text-lg font-bold">{{field.label}}:</label>
+                  <p-select
+                    [options]="field.options"
+                    placeholder="Select a Value"
+                    class="border border-gray-300 rounded-md  focus:outline-none focus:ring-2 focus:ring-blue-500 w-64 h-10"
+                    [formControlName]="field.name"/>
+                </div>
+              }
+              @case ('date'){
+
+                <div>
+                  <label class="mb-1 block text-lg font-bold">{{field.label}}:</label>
+                  <p-datePicker
+                    [showTime] = true
+                    [showIcon]="true"
+                    [hourFormat]= "'24'"
+                    placeholder="Select a Time"
+                    [inputStyle] = "{ 'width': '100%','height': '100%' }"
+                    class="rounded-md  focus:outline-none focus:ring-2 focus:ring-blue-500 w-64 h-10"
+                    [formControlName]="field.name"/>
+                </div>
+
+              }
+              @default {
+
+              }
+            }
+
+
+          }
+        </div>
+        <div class="mt-4 flex justify-end w-full">
+          <p-button class="mr-1"  type="submit" severity="info">Search</p-button>
+          <p-button  type="reset" severity="danger">Cancel</p-button>
+        </div>
+      </div>
+
+      <div class="ml-5 flex-1 min-w-0">
+        <h1 class="text-3xl font-bold">Search Tips</h1>
+        <div class="mt-4 space-y-4 text-base text-gray-700">
+          <div>
+            <span class="font-semibold">Search for Text Fields:</span>
+            <p>Just type in the exact or partial text and search. You don't need to use special search characters like <code>%</code> or <code>*</code>.</p>
+          </div>
+          <div>
+            <span class="font-semibold">Searching by Name (Primary Consultant, Other Consultant, Liaison, Submitter):</span>
+            <ul class="list-disc list-inside ml-4">
+              <li>Enter exact or partial last name or first name. Letter capitalization does not matter.</li>
+              <li>To find all Smiths, use <code>smith</code>. For all names containing <code>sm</code>, use <code>sm</code>.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="font-semibold">Submission Dates:</span>
+            <p>Submission date search has two fields; one labeled <b>From:</b> and the other <b>To:</b>. The following explains how the search works when at least one of these fields has a date in it.</p>
+            <ul class="list-disc list-inside ml-4">
+              <li>If only the <b>From:</b> date has a value (no <b>To:</b> date value given), then select all records submitted on and after the given date.</li>
+              <li>If only the <b>To:</b> date has a value (no <b>From:</b> date value given), then select all records submitted before or on the given date.</li>
+              <li>If the <b>From:</b> and <b>To:</b> dates have values which are not the same, then select all records that were submitted between the two dates.</li>
+              <li>If the <b>From:</b> date and <b>To:</b> date have equal values, select all records submitted on the exact date given.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </form>
+</div>
+
+
+<!--<pre class="mt-4 bg-gray-100 p-2 rounded text-sm">{{ form.value | json }}</pre>-->

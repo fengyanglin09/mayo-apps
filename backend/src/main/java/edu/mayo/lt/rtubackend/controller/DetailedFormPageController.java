@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.controller;
+package edu.mayo.lt.rtubackend.controller;
 
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.*;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.ProductUseDef;

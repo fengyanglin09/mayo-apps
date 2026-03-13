@@ -26,8 +26,8 @@ class FormViewRepositoryTest {
     @Test
     void findPaginatedForms_realDatabase_smokeTest() {
         List<PageRequest.Filter> filters = List.of(
-                new PageRequest.Filter("phase", "Waiting for prioritization", PageRequest.Filter.ValueType.TEXT, PageRequest.Filter.Condition.CONTAINS),
-                new PageRequest.Filter("Type", "RTU", PageRequest.Filter.ValueType.TEXT, PageRequest.Filter.Condition.CONTAINS)
+                new PageRequest.Filter("phase", "Waiting for prioritization", null, null, PageRequest.Filter.ValueType.TEXT, PageRequest.Filter.Condition.CONTAINS),
+                new PageRequest.Filter("Type", "RTU", null, null, PageRequest.Filter.ValueType.TEXT, PageRequest.Filter.Condition.CONTAINS)
         );
 
         List<PageRequest.Sort> sorts = List.of(

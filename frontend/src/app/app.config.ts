@@ -15,6 +15,7 @@ import Aura from '@primeuix/themes/aura';
 import {CORE_PROVIDERS} from './core/config/core.providers';
 import {httpErrorInterceptor} from './core/http/http-error.interceptor';
 import {MessageService} from 'primeng/api';
+import {provideQuillConfig} from 'ngx-quill';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -50,5 +51,7 @@ export const appConfig: ApplicationConfig = {
       const auth = inject(AppAuthenticationService);
       return auth.loadAuthenticatedUser(); // returns void or Promise
     }),
+    provideQuillConfig({})
+
   ]
 };

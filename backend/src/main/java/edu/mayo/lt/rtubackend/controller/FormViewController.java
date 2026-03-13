@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.persistence.jooq.api;
+package edu.mayo.lt.rtubackend.controller;
 
 
 import edu.mayo.lt.rtubackend.common.model.PageRequest;

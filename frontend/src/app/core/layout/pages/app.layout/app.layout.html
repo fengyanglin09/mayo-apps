@@ -15,9 +15,10 @@
 <!--  <div app-sidebar></div>-->
 <!--  <app-breadcrumb></app-breadcrumb>-->
   <div class="app-layout-content-wrapper">
-    <div app-breadcrumb></div>
+    <div app-breadcrumb class="sticky top-[56px] z-20 bg-white"></div>
 
     <div class="app-layout-content">
+      <p-toast [baseZIndex]="20000"></p-toast>
       <router-outlet></router-outlet>
     </div>
     <div app-footer></div>

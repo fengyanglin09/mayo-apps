@@ -24,7 +24,7 @@
       <div class="p-col">
         <p-card class="mb-2" styleClass="bg-gray-100">
           <div class="text-lg cursor-pointer" (click)="showActive = !showActive">
-            Active ({{(activeForms?.length || 0)}})
+            Active ({{(activeForms.length)}})
           </div>
           @if (showActive) {
             @if (activeForms.length) {
@@ -57,7 +57,7 @@
       <div class="p-col">
         <p-card class="mb-2" styleClass="bg-gray-100">
           <div class="text-lg cursor-pointer" (click)="showMonitor = !showMonitor">
-            Monitoring ({{(monitorAppForms?.length || 0)}})
+            Monitoring ({{(monitorAppForms.length)}})
           </div>
           @if (showMonitor) {
             @if (monitorAppForms.length) {
@@ -90,7 +90,7 @@
       <div class="p-col">
         <p-card class="mb-2" styleClass="bg-gray-100">
           <div class="text-lg cursor-pointer" (click)="showCleared = !showCleared">
-            Cleared ({{(clearedForms?.length || 0)}})
+            Cleared ({{(clearedForms.length)}})
           </div>
           @if (showCleared) {
             @if (clearedForms.length) {
@@ -123,4 +123,4 @@
     </div>
   </p-panel>
 
- </div>        
+ </div>

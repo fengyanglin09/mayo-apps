@@ -14,6 +14,7 @@ import { ChangeDetectorRef } from '@angular/core';
   imports: [PanelModule, CardModule, AccordionModule, TableModule, RouterLink, DatePipe],
   templateUrl: './my-workload.html',
   styleUrl: './my-workload.css',
+  standalone: true
 })
 export class MyWorkload implements OnInit {
 
@@ -21,7 +22,7 @@ export class MyWorkload implements OnInit {
   showActive = false;
   showMonitor = false;
   showCleared = false;
-  
+
   private myWorkloadService = inject(MyWorkloadService);
   private cdr = inject(ChangeDetectorRef);
 

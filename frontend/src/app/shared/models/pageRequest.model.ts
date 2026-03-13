@@ -10,11 +10,34 @@ export interface Sort {
   sortOrder: 'ASC' | 'DESC';
 }
 
+export type Condition =
+  | 'STARTS_WITH'
+  | 'CONTAINS'
+  | 'NOT_CONTAINS'
+  | 'ENDS_WITH'
+  | 'EQUALS'
+  | 'NOT_EQUALS'
+  | 'BEFORE'
+  | 'AFTER'
+  | 'BETWEEN'
+  | 'ON_OR_BEFORE'
+  | 'ON_OR_AFTER'
+  | 'IN'
+  | 'NOT_IN';
+
+export type ValueType =
+  | 'TEXT'
+  | 'NUMERIC'
+  | 'BOOLEAN'
+  | 'DATES';
+
 export interface Filter {
   field: string;
   value: string;
-  valueType: 'TEXT' | 'NUMERIC' | 'BOOLEAN' | 'DATES';
-  condition: 'STARTS_WITH' | 'CONTAINS' | 'NOT_CONTAINS' | 'ENDS_WITH' | 'EQUALS' | 'NOT_EQUALS'
+  valueTo?: string;
+  values?: string[];
+  valueType: ValueType;
+  condition: Condition;
 }
 
 
