@@ -1,3 +1,31 @@
-<p>form-detail-page works!</p>
-<p>trackId: {{ trackId }}</p>
-<p>type: {{ type }}</p>
+<!--<p>form-detail-page works!</p>-->
+<!--<p>trackId: {{ trackId }}</p>-->
+<!--<p>type: {{ type }}</p>-->
+
+
+<div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+
+  <p-tabs [value]="activeRoute">
+      <p-tablist>
+        @for (tab of tabs; track tab){
+          <p-tab
+            [value]="tab.label"
+            (click)="navigate(tab.route, tab.label)"
+            class="flex items-center gap-2 px-4 py-2 transition-all"
+            [ngClass]="{
+              'text-blue-600 border-b-2 border-blue-600 font-semibold': activeRoute === tab.route,
+              'text-gray-500': activeRoute !== tab.route
+            }"
+          >
+            <i [class] = "tab.icon"></i>
+            {{ tab.label }}
+          </p-tab>
+        }
+      </p-tablist>
+  </p-tabs>
+
+  <div class="w-full h-[670px] pt-4 overflow-auto">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

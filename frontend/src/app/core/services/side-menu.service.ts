@@ -60,12 +60,7 @@ export class SideMenuService {
             // console.log('Menu item clicked');
           },
           routerLink:['/forms/taken-off']
-        }
-      ]
-    },
-    {
-      label: 'Tasks & Tools',
-      items: [
+        },
         {
           label: 'My Workload',
           icon: 'fa fa-tasks',
@@ -75,6 +70,11 @@ export class SideMenuService {
           },
           routerLink:['/tasks-and-tools/my-workload']
         },
+      ]
+    },
+    {
+      label: 'Tasks & Tools',
+      items: [
         {
           label: 'Advanced Search',
           icon: 'fa fa-search',
@@ -156,17 +156,18 @@ export class SideMenuService {
           // },
           routerLink:['/generals/user-info']
         },
-        {
-          label: 'About',
-          icon: 'fa fa-info-circle',
-          // shortcut: '⌘+O'
-          routerLink:['/generals/about-info']
-        },
+
         {
           label: 'Division & Lab',
           icon: 'fa fa-flask',
           // badge: '2'
           routerLink:['/generals/divisions-labs']
+        },
+        {
+          label: 'About',
+          icon: 'fa fa-info-circle',
+          // shortcut: '⌘+O'
+          routerLink:['/generals/about-info']
         },
         // {
         //   label: 'Logout',

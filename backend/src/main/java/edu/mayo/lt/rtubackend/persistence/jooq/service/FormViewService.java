@@ -15,16 +15,17 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FormViewService {
 
-    /* Phase defs */
-    public static final String LICENSE_REVIEW_PHASE = "License Review";
-    public static final String CLEARED_PHASE = "Cleared";
-    public static final String ACTIVE_ALL_PHASE = "Active%";
-    public static final String WAITING_FOR_PRIORITIZATION_PHASE = "Waiting for prioritization";
-    public static final String TAKEN_OFF_LIST_PHASE = "Taken off List";
-
-    //Form types
-    public static final String RTU_FORM = "RTU";
-    public static final String PRELIM_FORM = "prelim";
+    //todo - clean up
+//    /* Phase defs */
+//    public static final String LICENSE_REVIEW_PHASE = "License Review";
+//    public static final String CLEARED_PHASE = "Cleared";
+//    public static final String ACTIVE_ALL_PHASE = "Active%";
+//    public static final String WAITING_FOR_PRIORITIZATION_PHASE = "Waiting for prioritization";
+//    public static final String TAKEN_OFF_LIST_PHASE = "Taken off List";
+//
+//    //Form types
+//    public static final String RTU_FORM = "RTU";
+//    public static final String PRELIM_FORM = "prelim";
 
     private final FormViewRepository formViewRepository;
 

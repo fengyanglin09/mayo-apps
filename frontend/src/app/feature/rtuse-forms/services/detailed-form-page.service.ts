@@ -8,6 +8,7 @@ import {ProductUseDefDto} from './detailed-form-page-models/product-use-def-dto.
 import {CliaClassificationDefDto} from './detailed-form-page-models/clia-classification-def-dto.model';
 import {InstrumentClassificationDefDto} from './detailed-form-page-models/instrument-classification-def-dto.model';
 import {ApiClientService} from '../../../core/http/api-client.service';
+import {RtuHeaderSectionDto} from './detailed-form-page-models/rut-detailedpage-headersection.model';
 
 
 @Injectable({
@@ -62,5 +63,9 @@ export class DetailedFormPageService {
   getAllInstrumentClassificationDefs(): Observable<InstrumentClassificationDefDto[]> {
     return this.apiClient.get<InstrumentClassificationDefDto[]>(`${this.baseUrl}/instrument-classification-defs`);
   }
-}
 
+  /** Get detailed form header section info by tracking number */
+  getDetailedFormHeaderSectionInfo(formTrackingNumber: string): Observable<RtuHeaderSectionDto> {
+    return this.apiClient.get<RtuHeaderSectionDto>(`${this.baseUrl}/header-section/${formTrackingNumber}`);
+  }
+}

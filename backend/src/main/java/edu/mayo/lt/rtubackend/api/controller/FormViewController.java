@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.controller;
+package edu.mayo.lt.rtubackend.api.controller;
 
 
 import edu.mayo.lt.rtubackend.common.model.PageRequest;

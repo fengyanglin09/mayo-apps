@@ -4,14 +4,8 @@ import {Button} from 'primeng/button';
 import {Select} from 'primeng/select';
 import {DatePicker} from 'primeng/datepicker';
 import {Router} from '@angular/router';
+import {ReactiveFormFieldConfig} from '../../../../shared';
 
-
-interface FieldConfig {
-  name: string;
-  label: string;
-  type: 'text' | 'select' | 'date';
-  options?: { value?: string; label: string }[]; // For select fields
-}
 
 
 @Component({
@@ -32,7 +26,7 @@ export class AdvancedSearchPage implements OnInit {
 
     form!: FormGroup;
 
-    fields: FieldConfig[] = [
+    fields: ReactiveFormFieldConfig[] = [
       {name:'trackingNumber', label: 'Tracking #', type: 'text'},
       {name: 'testName', label: 'Test Name', type: 'text'},
       {name: 'consultantSiteName', label: 'Site', type: 'select',

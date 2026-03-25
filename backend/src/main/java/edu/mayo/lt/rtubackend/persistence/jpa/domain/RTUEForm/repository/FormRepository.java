@@ -7,4 +7,7 @@ import java.util.Optional;
 
 public interface FormRepository extends JpaRepository<Form, Long> {
     Optional<Form> findByIdAndType(Long id, String type);
+
+    Optional<Form> findByTrackingNumberIgnoreCase(String trackingNumber);
+
 }

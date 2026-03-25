@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.controller;
+package edu.mayo.lt.rtubackend.api.controller;
 
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.DivisionDto;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.LaboratoryDto;

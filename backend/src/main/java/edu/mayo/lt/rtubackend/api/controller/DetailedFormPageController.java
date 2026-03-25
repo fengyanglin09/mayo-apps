@@ -1,7 +1,8 @@
-package edu.mayo.lt.rtubackend.controller;
+package edu.mayo.lt.rtubackend.api.controller;
 
+import edu.mayo.lt.rtubackend.api.dto.RtuHeaderSectionDto;
+import edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageHeaderSectionService;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.*;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.ProductUseDef;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +28,7 @@ public class DetailedFormPageController {
     private final ProductUseDefService productUseDefService;
     private final CliaClassificationDefService cliaClassificationDefService;
     private final InstrumentClassificationDefService instrumentClassificationDefService;
+    private final DetailedFormPageHeaderSectionService detailedFormPageService;
 
 
     @GetMapping("/request/{id}")
@@ -83,6 +85,12 @@ public class DetailedFormPageController {
     public ResponseEntity<List<InstrumentClassificationDefDto>> getAllInstrumentClassificationDefs() {
         List<InstrumentClassificationDefDto> defs = instrumentClassificationDefService.getAllInstrumentClassificationDefs();
         return ResponseEntity.ok(defs);
+    }
+    
+    @GetMapping("/header-section/{formTrackingNumber}")
+    public ResponseEntity<RtuHeaderSectionDto> getDetailedFormHeaderSectionInfo(@PathVariable String formTrackingNumber) {
+        RtuHeaderSectionDto dto = detailedFormPageService.getDetailedFormHeaderSectionInfo(formTrackingNumber);
+        return ResponseEntity.ok(dto);
     }
 
 }

@@ -1,0 +1,190 @@
+<div class="w-full h-full">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="pb-23">
+    @for (section of sections; track section; let i = $index) {
+
+
+
+        <h2 class="text-xl font-bold"
+            [ngClass]="{'mt-12': i !== 0, 'mt-1': i===0}"
+        >{{ section.label }}</h2>
+
+
+        <hr class="boarder-t border-gray-300 mb-4 w-[14em]" />
+
+
+        <div class="grid grid-cols-6 gap-x-6 gap-y-4" >
+
+          @for (field of groupedFields[section.key]; track field) {
+
+            @if (field.type === 'text') {
+              <div>
+                <label class="block font-semibold mb-1">{{ field.label }}</label>
+                <input pInputText [formControlName]="field.name" [readonly]="!!field.readonly" [ngClass]="{'bg-gray-200':!!field.readonly}" class="w-full"/>
+              </div>
+            }
+
+            @if (field.type === 'number') {
+              <div>
+                <label class="block font-semibold mb-1">{{ field.label }}</label>
+                <input pInputText type="number" [formControlName]="field.name" [readonly]="!!field.readonly" class="w-full"/>
+              </div>
+            }
+
+            @if (field.type === 'select') {
+              <div>
+                <label class="block font-semibold mb-1">{{ field.label }}</label>
+                <p-select
+                  [options]="field.options"
+                  [formControlName]="field.name"
+                  optionLabel="label"
+                  optionValue="value"
+                  class="w-full">
+                </p-select>
+              </div>
+            }
+
+
+            @if (field.type === 'calendar') {
+              <div>
+                <label class="block font-semibold mb-1">{{ field.label }}</label>
+                <p-datePicker
+                  [formControlName]="field.name"
+                  class="w-full"
+                  inputStyleClass="w-full">
+                </p-datePicker>
+              </div>
+            }
+
+
+            @if (field.type === 'checkbox') {
+              <div>
+                <label class="inline-flex items-center gap-2">
+                  <p-checkbox [formControlName]="field.name" [binary]="true"></p-checkbox>
+                  <span>{{ field.label }}</span>
+                </label>
+              </div>
+            }
+
+          }
+        </div>
+
+
+        @for (field of groupedFields[section.key] || []; track field) {
+
+          @if (field.type === 'array') {
+            <div class="mt-4 min-h-[100px]">
+              <div class="flex items-center justify-end w-1/2 mb-2">
+
+                @if (editMode){
+                  <p-button
+                    type="button"
+                    label="Add"
+                    severity="info"
+                    (click)="addArrayItem(field)">
+                  </p-button>
+                }
+
+              </div>
+
+              <div [formArrayName]="field.name" class="space-y-3">
+
+                @for (item of getFormArray(field.name).controls; track item; let i = $index) {
+
+                  <div
+                    [formGroupName]="i"
+                  >
+
+                    @if (editMode) {
+
+                      <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-3 items-start">
+
+                        @for (subField of field.controls; track subField) {
+
+                          @if (subField.type === 'text'){
+                            <div>
+                              <label class="block font-semibold mb-1">{{ subField.label }}</label>
+                              <input
+                                pInputText
+                                [formControlName]="subField.name"
+                                class="w-full"
+                              />
+                            </div>
+                          }
+
+                        }
+
+                        <div class="flex items-end h-full">
+                          <button
+                            pButton
+                            type="button"
+                            label="Delete"
+                            class="p-button-text p-button-danger"
+                            (click)="removeArrayItem(field.name, i)">
+                          </button>
+                        </div>
+                      </div>
+                    }
+
+                    @if (!editMode){
+                      @if (item.get('rtuTrackNumber')?.value) {
+                        <div>
+
+                          <button
+                            type="button"
+                            class="text-blue-600 underline cursor-pointer"
+                            (click)="goToRtuDetailPage(item.get('rtuTrackNumber')?.value)"
+                          >
+                            {{ item.get('label')?.value || item.get('rtuTrackNumber')?.value }}
+                          </button>
+
+<!--                          <a-->
+<!--                            [href]="item.get('rtuTrackNumber')?.value"-->
+<!--                            target="_blank"-->
+<!--                            rel="noopener noreferrer"-->
+<!--                            class="text-blue-600 underline"-->
+<!--                          >-->
+<!--                            {{ item.get('label')?.value || item.get('rtuTrackNumber')?.value }}-->
+<!--                          </a>-->
+                        </div>
+                      }
+
+                    }
+
+                  </div>
+
+                }
+              </div>
+            </div>
+          }
+        }
+
+
+    }
+    </div>
+
+    <div class="fixed right-15 bottom-15 z-50 p-4 flex gap-2 justify-end">
+      <p-button
+        type="button"
+        (click)="toggleEdit()"
+        [label]="editMode ? 'Cancel' : 'Edit'"
+        severity="info"
+      >
+      </p-button>
+
+      <p-button
+        type="submit"
+        label="Save"
+        [disabled]="!editMode || form.invalid"
+        severity="info"
+      >
+      </p-button>
+    </div>
+
+  </form>
+
+  <div class="mt-4">
+    <h3 class="font-bold">Form Value:</h3>
+    <pre>{{ form.getRawValue() | json }}</pre>
+  </div>
+</div>
