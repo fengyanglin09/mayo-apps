@@ -1,5 +1,64 @@
-<p>form-detail-response-letter works!</p>
-
-<div class="w-full h-full">
-  <!-- content -->
+<div *ngIf="currentMode === 'list'">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-bold">Response Letters</h2>
+    <p-button severity="info" label="Generate New Response Letter"
+      (onClick)="switchToAddMode()"></p-button>
+  </div>
+  <p-table [value]="(responseLetters$ | async) ?? []" [loading]="loading">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Letter Type</th>
+        <th>Updated By</th>
+        <th>Updated On</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-letter>
+      <tr>
+        <td>{{ getLetterTypeName(letter.responseLetterId) }}</td>
+        <td>{{ letter.updtUser }}</td>
+        <td>{{ letter.updtTime | date:'MM/dd/yyyy' }}</td>
+        <td>
+          <p-button label="Download PDF" severity="secondary" class="ml-2" (onClick)="generatePdf(letter)"></p-button>
+          <p-button label="Edit" severity="info" class="ml-2" (onClick)="switchToEditMode(letter)"></p-button>
+          <p-button label="Delete" severity="info" class="ml-2" (onClick)="delete(letter)"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 </div>
+
+<div *ngIf="currentMode !== 'list'">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="response-letter-form-grid">
+      <label for="responseLetter" class="response-letter-label required">Response Letter Type</label>
+      <div class="response-letter-field">
+        <p-select
+          inputId="responseLetter"
+          [options]="letterTypes$ | async"
+          [filter]="true"
+          formControlName="responseLetter"
+          optionLabel="name"
+          placeholder="Select letter template"
+          style="width: 100%;"
+          (onChange)="onResponseLetterChange($event.value)">
+        </p-select>
+      </div>
+
+      <label for="letterText" class="response-letter-label required">Letter Text</label>
+      <div class="response-letter-field">
+        <quill-editor
+          formControlName="letterText" format="html"
+          placeholder="Response letter content will appear here"
+          class="w-full min-h-[250px] h-60 mb-2 bg-white">
+        </quill-editor>
+      </div>
+    </div>
+    
+    <div class="flex justify-end gap-3">
+      <p-button label="Cancel" severity="info" type="button" (onClick)="cancel()" [disabled]="saving"></p-button>
+      <p-button label="Save" severity="info" type="submit" [disabled]="form.invalid || saving" [loading]="saving"></p-button>
+    </div>
+  </form>
+</div>
+

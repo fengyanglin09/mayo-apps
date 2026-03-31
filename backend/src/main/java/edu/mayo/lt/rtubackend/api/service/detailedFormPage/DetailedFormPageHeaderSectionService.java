@@ -29,13 +29,13 @@ public class DetailedFormPageHeaderSectionService {
 
         List<Person> relatedPeople = personRepository.findByForm_Id(form.getId());
 
-        Person consultant = relatedPeople.stream().filter(person -> person.getType().equalsIgnoreCase("Consultant")).findFirst()
+        Person consultant = relatedPeople.stream().filter(person -> hasType(person, "Consultant")).findFirst()
                 .orElse(null);
 
-        Person additionalContact = relatedPeople.stream().filter(person -> person.getType().equalsIgnoreCase("Other")).findFirst()
+        Person additionalContact = relatedPeople.stream().filter(person -> hasType(person, "Other")).findFirst()
                 .orElse(null);
 
-        Person LiaisonAssig = relatedPeople.stream().filter(person -> person.getType().equalsIgnoreCase("LiaisonAssig")).findFirst()
+        Person LiaisonAssig = relatedPeople.stream().filter(person -> hasType(person, "LiaisonAssig")).findFirst()
                 .orElse(null);
 
         List<RtuHeaderSectionDto.MergedRtuFormDto> mergedRtuFormDtoList = formMergeRepository.findByFormid_Id(form.getId())
@@ -74,6 +74,10 @@ public class DetailedFormPageHeaderSectionService {
                 mergedRtuFormDtoList
         );
 
+    }
+
+    private boolean hasType(Person person, String expectedType) {
+        return person != null && person.getType() != null && person.getType().equalsIgnoreCase(expectedType);
     }
 
 }

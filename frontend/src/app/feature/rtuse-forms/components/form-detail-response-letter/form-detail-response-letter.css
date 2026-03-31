@@ -1,0 +1,21 @@
+.response-letter-form-grid {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	column-gap: 1rem;
+	row-gap: 1rem;
+	align-items: start;
+}
+
+.response-letter-label {
+	font-weight: 600;
+	padding-top: 0.5rem;
+}
+
+.response-letter-label.required::before {
+	content: '*';
+	margin-right: 0.125rem;
+}
+
+.response-letter-field {
+	width: 100%;
+}

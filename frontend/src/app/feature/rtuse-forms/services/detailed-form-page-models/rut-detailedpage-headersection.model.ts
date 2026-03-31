@@ -5,6 +5,7 @@ export interface MergedRtuFormDto {
 }
 
 export interface RtuHeaderSectionDto {
+  formId: number | null;
   submissionInfoTestName: string | null;
   submissionInfoSubmittedDate: Date | null;
   submissionInfoCompletionDate: Date | null;
