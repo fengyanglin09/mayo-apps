@@ -10,11 +10,11 @@ import { CommonModule } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { Observable, of } from 'rxjs';
 import { catchError, distinctUntilChanged, filter, finalize, map, shareReplay, switchMap, take, tap } from 'rxjs/operators';
-import { GeneratedResponseLetter } from '../../../taskAndTools/services/generated-response-letter.model';
-import { FormDetailResponseLetterService } from '../../../taskAndTools/services/form-detail-response-letter.service';
 import { ResponseLetterService } from '../../../taskAndTools/services/response-letter.service';
 import { ResponseLetterRow } from '../../../taskAndTools/services/response-letter.model';
 import { DetailedFormPageService } from '../../services/detailed-form-page.service';
+import {GeneratedResponseLetter} from '../../services/detailed-form-page-models/generated-response-letter.model';
+import {FormDetailResponseLetterService} from '../../services/form-detail-response-letter.service';
 
 @Component({
   selector: 'app-form-detail-response-letter',

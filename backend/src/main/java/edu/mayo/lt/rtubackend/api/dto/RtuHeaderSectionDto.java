@@ -3,7 +3,6 @@ package edu.mayo.lt.rtubackend.api.dto;
 import java.util.List;
 
 public record RtuHeaderSectionDto(
-    Long formId,
     String submissionInfoTestName,
     String submissionInfoSubmittedDate,
     String submissionInfoCompletionDate,

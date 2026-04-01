@@ -48,7 +48,6 @@ public class DetailedFormPageHeaderSectionService {
 
 
         return new RtuHeaderSectionDto(
-                Objects.nonNull(form.getId()) ? form.getId() : null,
                 Objects.nonNull(form.getTestName()) ? form.getTestName() : null,
                 Objects.nonNull(form.getSubmittedDt()) ? form.getSubmittedDt().toString() : null,
                 Objects.nonNull(form.getPropSubDt()) ? form.getPropSubDt().toString() : null,

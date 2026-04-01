@@ -1,7 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiClientService } from '../../../core/http/api-client.service';
-import { GeneratedResponseLetter } from './generated-response-letter.model';
+import {GeneratedResponseLetter} from './detailed-form-page-models/generated-response-letter.model';
+
 
 @Injectable({
   providedIn: 'root',
