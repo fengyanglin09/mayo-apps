@@ -20,4 +20,10 @@ public class formService {
                 .orElseThrow(() -> new RuntimeException("Form not found with id: " + id + " and type: " + type));
     }
 
+    public FormDto getFormByTrackNumber(String trackNumber) {
+        return this.formRepository.findByTrackingNumberIgnoreCase(trackNumber)
+                .map(FormDto::fromEntity)
+                .orElseThrow(() -> new RuntimeException("Form not found with track number: " + trackNumber));
+    }
+
 }
