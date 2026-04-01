@@ -68,4 +68,6 @@ export class DetailedFormPageService {
   getDetailedFormHeaderSectionInfo(formTrackingNumber: string): Observable<RtuHeaderSectionDto> {
     return this.apiClient.get<RtuHeaderSectionDto>(`${this.baseUrl}/header-section/${formTrackingNumber}`);
   }
+
+
 }
