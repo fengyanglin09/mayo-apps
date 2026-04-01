@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service.formService;
 
 import java.util.List;
 
@@ -29,6 +30,7 @@ public class DetailedFormPageController {
     private final CliaClassificationDefService cliaClassificationDefService;
     private final InstrumentClassificationDefService instrumentClassificationDefService;
     private final DetailedFormPageHeaderSectionService detailedFormPageService;
+    private final formService formService;
 
 
     @GetMapping("/request/{id}")
@@ -90,6 +92,12 @@ public class DetailedFormPageController {
     @GetMapping("/header-section/{formTrackingNumber}")
     public ResponseEntity<RtuHeaderSectionDto> getDetailedFormHeaderSectionInfo(@PathVariable String formTrackingNumber) {
         RtuHeaderSectionDto dto = detailedFormPageService.getDetailedFormHeaderSectionInfo(formTrackingNumber);
+        return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/form-by-tracknumber/{trackingNumber}")
+    public ResponseEntity<FormDto> getFormByTrackNumber(@PathVariable String trackingNumber) {
+        FormDto dto = formService.getFormByTrackNumber(trackingNumber);
         return ResponseEntity.ok(dto);
     }
 

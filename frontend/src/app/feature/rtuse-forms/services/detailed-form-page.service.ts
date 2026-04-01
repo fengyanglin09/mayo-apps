@@ -69,5 +69,7 @@ export class DetailedFormPageService {
     return this.apiClient.get<RtuHeaderSectionDto>(`${this.baseUrl}/header-section/${formTrackingNumber}`);
   }
 
-
+  getFormByTrackingNumber(trackingNumber: string): Observable<any> {
+    return this.apiClient.get<any>(`${this.baseUrl}/form-by-tracknumber/${trackingNumber}`);
+  }
 }

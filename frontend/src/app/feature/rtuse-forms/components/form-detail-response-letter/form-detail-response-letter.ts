@@ -221,15 +221,15 @@ export class FormDetailResponseLetter implements OnInit {
   private loadResponseLettersByTrackingNumber(trackId: string): void {
     this.loading = true;
 
-    this.responseLetters$ = this.detailedFormPageService.getDetailedFormHeaderSectionInfo(trackId).pipe(
-      switchMap((headerSection) => {
-        this.currentFormId = headerSection.formId;
+    this.responseLetters$ = this.detailedFormPageService.getFormByTrackingNumber(trackId).pipe(
+      switchMap((form) => {
+        this.currentFormId = form?.id ?? null;
 
-        if (headerSection.formId == null) {
+        if (this.currentFormId == null) {
           return of([]);
         }
 
-        return this.formDetailResponseLetterService.getGeneratedResponseLettersByFormId(headerSection.formId);
+        return this.formDetailResponseLetterService.getGeneratedResponseLettersByFormId(this.currentFormId);
       }),
       map((letters): GeneratedResponseLetter[] => letters ?? []),
       catchError((error) => {
