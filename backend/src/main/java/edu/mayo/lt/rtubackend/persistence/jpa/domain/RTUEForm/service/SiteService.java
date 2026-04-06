@@ -21,4 +21,10 @@ public class SiteService {
                 .toList();
     }
 
+    public List<SiteDto> getAllSitesByActive(Boolean active) {
+        return siteRepository.findByActive(active).stream()
+                .map(SiteDto::fromEntity)
+                .toList();
+    }
+
 }

@@ -13,4 +13,10 @@ public interface LaboratoryRepository extends JpaRepository<Laboratory, Long> {
     List<Laboratory> findByActiveFalse();
 
     List<Laboratory> findByActiveTrue();
+
+    List<Laboratory> findByDivision_Id(Long id);
+
+    List<Laboratory> findByDivision_Active(Boolean active);
+
+    List<Laboratory> findByDivision_ActiveTrueAndDivision_Id(Long id);
 }

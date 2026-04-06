@@ -17,8 +17,8 @@ public class OpenApiConfig {
         return GroupedOpenApi.builder()
                 .group("public")
                 .packagesToScan("edu.mayo.lt.rtubackend.integration.sftp")     // only controllers in this package
-                .pathsToMatch("/api/**")              // only endpoints under /api
-                .pathsToExclude("/api/internal/**")   // optional extra exclusion
+                .pathsToMatch("/external/**")              // only endpoints under /api
+                .pathsToExclude("/api/**")   // optional extra exclusion
                 .build();
     }
 

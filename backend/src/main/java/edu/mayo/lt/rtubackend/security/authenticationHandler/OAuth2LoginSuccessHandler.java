@@ -60,7 +60,7 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         UserEntity userEntity = saveOrUpdateUser(accessToken, roles);
 
         //Update the authentication principal with our custom user details and update the spring security context
-        updateAuthenticatedPrincipal(roles, userEntity, client);
+//        updateAuthenticatedPrincipal(roles, userEntity, client);
 
         //redirect back to Angular app
         response.sendRedirect("/");

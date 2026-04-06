@@ -1,15 +1,16 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.time.Instant;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 @Entity
 @Table(name = "FormMerge", schema = "dbo")
 public class FormMerge {
@@ -20,11 +21,11 @@ public class FormMerge {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "formid")
-    private Form formid;
+    private Form form;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "relatedFormid")
-    private Form relatedFormid;
+    private Form relatedForm;
 
     @Size(max = 30)
     @Column(name = "updt_user", nullable = false, length = 30)

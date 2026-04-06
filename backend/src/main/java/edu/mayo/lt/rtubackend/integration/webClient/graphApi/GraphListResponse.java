@@ -1,0 +1,12 @@
+package edu.mayo.lt.rtubackend.integration.webClient.graphApi;
+
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.util.List;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record GraphListResponse<T>(
+        List<T> value
+) {
+}

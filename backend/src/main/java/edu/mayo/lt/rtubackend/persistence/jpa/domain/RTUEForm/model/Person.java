@@ -1,16 +1,17 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.time.Instant;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 @Entity
 @Table(name = "Person", schema = "dbo")
 public class Person {

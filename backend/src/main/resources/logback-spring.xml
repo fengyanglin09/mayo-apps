@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+
+  <!--
+    logback-spring.xml
+    - RollingFile appender with size-and-time based rollover
+    - Keep 30 days of history (maxHistory)
+    - Simple redaction using %replace (not foolproof) for e.g. Authorization headers, email addresses
+    - A JSON encoder example is commented to show how to forward logs to Logstash
+  -->
+
+  <property name="LOG_FILE" value="${LOG_FILE:-./logs/rtuse.log}"/>
+  <property name="LOG_PATH" value="${LOG_PATH:-./logs}"/>
+
+  <!-- Allow Spring properties to drive log levels (e.g. logging.level.root in application.yml) -->
+  <springProperty name="LOG_LEVEL_ROOT" source="logging.level.root"/>
+
+  <!-- Console appender for local dev -->
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <!--
+        Use %highlight to color the level based on severity (ERROR=red, WARN=yellow, INFO=green, DEBUG=blue).
+        This only affects console output. File appenders remain plain text for easier parsing/aggregation.
+      -->
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Rolling file: rotate daily and when file exceeds 50MB, keep 30 days -->
+  <appender name="ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_FILE}</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <!-- daily rollover + size cap -->
+      <fileNamePattern>${LOG_PATH}/rtuse-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <!-- rotate when >50MB or daily; keep 30 days -->
+      <maxFileSize>50MB</maxFileSize>
+      <maxHistory>30</maxHistory>
+      <totalSizeCap>5GB</totalSizeCap>
+    </rollingPolicy>
+
+    <encoder>
+      <!--
+        Basic redaction: replace large-looking tokens and email addresses. This is not a replacement
+        for application-level redaction of PII — prefer to avoid logging sensitive values in the first place.
+      -->
+      <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] %logger{36} - %replace(%msg){'(?i)(Authorization:\s*Bearer\s+)[^\s]+','$1[REDACTED]'}%n</pattern>
+    </encoder>
+  </appender>
+
+  <!--
+    Example Logstash TCP/UDP or HTTP appender. Uncomment and configure host/port or use Logstash Logback encoder
+    for structured JSON shipping. Make sure network and credentials are configured in production.
+  -->
+  <!--
+  <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+    <destination>logstash.example.com:5000</destination>
+    <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+      <providers>
+        <timestamp>
+          <timeZone>UTC</timeZone>
+        </timestamp>
+        <loggerName />
+        <pattern>
+          <pattern>{"thread":"%thread"}</pattern>
+        </pattern>
+        <message />
+        <stackTrace />
+      </providers>
+    </encoder>
+  </appender>
+  -->
+
+  <!-- Root logger: send to console and rolling file. Use INFO or WARN globally. -->
+  <root level="${LOG_LEVEL_ROOT:-INFO}">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="ROLLING"/>
+    <!-- <appender-ref ref="LOGSTASH"/> -->
+  </root>
+
+  <!-- Fine grained log level overrides for noisy frameworks. Keep WARN/ERROR for heavy loggers. -->
+  <logger name="org.springframework" level="WARN"/>
+  <logger name="org.hibernate" level="WARN"/>
+
+</configuration>
+

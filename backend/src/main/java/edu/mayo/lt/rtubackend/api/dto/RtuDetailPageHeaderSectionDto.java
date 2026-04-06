@@ -2,7 +2,7 @@ package edu.mayo.lt.rtubackend.api.dto;
 
 import java.util.List;
 
-public record RtuHeaderSectionDto(
+public record RtuDetailPageHeaderSectionDto(
     String submissionInfoTestName,
     String submissionInfoSubmittedDate,
     String submissionInfoCompletionDate,
@@ -11,9 +11,9 @@ public record RtuHeaderSectionDto(
     String primaryConsultantName,
     String primaryConsultantPhone,
     String primaryConsultantEmail,
-    String primaryConsultantSite,
-    String primaryConsultantDivision,
-    String primaryConsultantLaboratory,
+    Long primaryConsultantSiteId,
+    Long primaryConsultantDivisionId,
+    Long primaryConsultantLaboratoryId,
     Long additionalContactPersonId,
     String additionalContactLanId,
     String additionalContactJobTitle,

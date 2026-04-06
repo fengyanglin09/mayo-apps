@@ -15,7 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/sftp")
+@RequestMapping({"/api/sftp", "/external/sftp"})
 @RequiredArgsConstructor
 public class SftpUploadController {
 

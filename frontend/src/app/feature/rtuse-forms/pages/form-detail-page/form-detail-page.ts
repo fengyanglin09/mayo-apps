@@ -17,8 +17,8 @@ import {NgClass} from '@angular/common';
   styleUrl: './form-detail-page.css',
 })
 export class FormDetailPage implements OnInit {
-  trackId: string | null = null;
-  type: string | null = null;
+  // trackId: string | null = null;
+  // type: string | null = null;
 
   activeRoute = 'RTU Header';
 
@@ -53,16 +53,16 @@ export class FormDetailPage implements OnInit {
 
   constructor(private route: ActivatedRoute, private router: Router) {
     // Walk up the route tree to find both params
-    this.route.pathFromRoot.forEach(r => {
-      r.paramMap.subscribe(params => {
-        if (params.has('trackId')) {
-          this.trackId = params.get('trackId');
-        }
-        if (params.has('type')) {
-          this.type = params.get('type');
-        }
-      });
-    });
+    // this.route.pathFromRoot.forEach(r => {
+    //   r.paramMap.subscribe(params => {
+    //     if (params.has('trackId')) {
+    //       this.trackId = params.get('trackId');
+    //     }
+    //     if (params.has('type')) {
+    //       this.type = params.get('type');
+    //     }
+    //   });
+    // });
   }
 
 

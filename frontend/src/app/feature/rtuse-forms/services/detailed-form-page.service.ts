@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {Observable} from 'rxjs';
+import {map, Observable} from 'rxjs';
 import {RequestDto} from './detailed-form-page-models/request-dto.model';
 import {RTUQuestionDto} from './detailed-form-page-models/rtu-question-dto.model';
 import {LinkDto} from './detailed-form-page-models/link-dto.model';
@@ -8,7 +8,9 @@ import {ProductUseDefDto} from './detailed-form-page-models/product-use-def-dto.
 import {CliaClassificationDefDto} from './detailed-form-page-models/clia-classification-def-dto.model';
 import {InstrumentClassificationDefDto} from './detailed-form-page-models/instrument-classification-def-dto.model';
 import {ApiClientService} from '../../../core/http/api-client.service';
-import {RtuHeaderSectionDto} from './detailed-form-page-models/rut-detailedpage-headersection.model';
+import {RtuDetailPageHeaderSectionDto} from './detailed-form-page-models/rut-detail-page-header-section.model';
+import {RtuDetailPageStatusSectionDto} from './detailed-form-page-models/rtu-detail-page-status-section.dto';
+import {convertDateFields} from '../../../shared';
 
 
 @Injectable({
@@ -64,12 +66,69 @@ export class DetailedFormPageService {
     return this.apiClient.get<InstrumentClassificationDefDto[]>(`${this.baseUrl}/instrument-classification-defs`);
   }
 
-  /** Get detailed form header section info by tracking number */
-  getDetailedFormHeaderSectionInfo(formTrackingNumber: string): Observable<RtuHeaderSectionDto> {
-    return this.apiClient.get<RtuHeaderSectionDto>(`${this.baseUrl}/header-section/${formTrackingNumber}`);
-  }
-
   getFormByTrackingNumber(trackingNumber: string): Observable<any> {
     return this.apiClient.get<any>(`${this.baseUrl}/form-by-tracknumber/${trackingNumber}`);
   }
+
+  /** Get detailed form header section info by tracking number */
+  getDetailedFormHeaderSectionInfo(formTrackingNumber: string): Observable<RtuDetailPageHeaderSectionDto> {
+    return this.apiClient.get<RtuDetailPageHeaderSectionDto>(`${this.baseUrl}/header-section/${formTrackingNumber}`)
+      .pipe(
+        map(data => convertDateFields(data, ['submissionInfoSubmittedDate','submissionInfoCompletionDate'])
+
+      ));
+  }
+
+
+  /**
+   * Update header section info.
+   * Converts Date fields to ISO strings before sending.
+   */
+  updateDetailedFormHeaderSectionInfo(dto: RtuDetailPageHeaderSectionDto, formTrackingNumber: string): Observable<RtuDetailPageHeaderSectionDto> {
+    // Build a payload without mutating original dto
+    const payload: any = {
+      ...dto,
+      submissionInfoSubmittedDate: dto.submissionInfoSubmittedDate
+        ? (dto.submissionInfoSubmittedDate.toISOString()) // if already string
+        : null,
+      submissionInfoCompletionDate: dto.submissionInfoCompletionDate
+        ? (dto.submissionInfoCompletionDate.toISOString())
+        : null,
+      // If mergedRtuFormList items contain date-like fields, convert them here as well.
+      mergedRtuFormList: (() => {
+        const list = dto.mergedRtuFormList ?? [];
+        const seen = new Set<string>();
+        return list.map(m => ({ ...m })).filter(m => {
+          const key = (m as any).id ?? (m as any).trackingNumber ?? JSON.stringify(m);
+          if (seen.has(String(key))) return false;
+          seen.add(String(key));
+          return true;
+        });
+      })()
+    };
+
+    return this.apiClient.put<RtuDetailPageHeaderSectionDto>(`${this.baseUrl}/header-section/${formTrackingNumber}`, payload)
+      .pipe(
+        map(data => convertDateFields(data, ['submissionInfoSubmittedDate','submissionInfoCompletionDate'])
+      ));
+  }
+
+  /** Get detailed form status section info by tracking number */
+  getDetailedFormStatusSectionInfo(formTrackingNumber: string): Observable<RtuDetailPageStatusSectionDto>{
+    return this.apiClient.get<RtuDetailPageStatusSectionDto>(`${this.baseUrl}/status-section/${formTrackingNumber}`)
+      .pipe(
+        map(data => convertDateFields(data, ['finalDispositionDate','licensingCompletionDate'])
+        )
+      )
+  }
+
+  /** Update detailed form status station */
+
+  updateDetailedFormStatusSectionInfo(formTrackingNumber: string, dto: RtuDetailPageStatusSectionDto): Observable<RtuDetailPageStatusSectionDto>{
+    return this.apiClient.put<RtuDetailPageStatusSectionDto>(`${this.baseUrl}/status-section/${formTrackingNumber}`, dto)
+    .pipe(
+      map(data => convertDateFields(data, ['finalDispositionDate','licensingCompletionDate']))
+    )
+  }
+
 }

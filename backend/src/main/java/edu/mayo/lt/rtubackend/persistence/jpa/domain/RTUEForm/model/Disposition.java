@@ -1,5 +1,6 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -78,8 +79,9 @@ public class Disposition {
     @Column(name = "dlmpCategoryDesc")
     private String dlmpCategoryDesc;
 
-    @OneToMany(mappedBy = "disposition")
-    private Set<Form> forms = new LinkedHashSet<>();
+    @JsonBackReference(value = "form-disposition")
+    @OneToOne(mappedBy = "disposition")
+    private Form form;
 
     @PrePersist
     public void prePersist() {

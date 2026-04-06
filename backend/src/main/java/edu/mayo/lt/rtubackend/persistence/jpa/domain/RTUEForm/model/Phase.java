@@ -1,12 +1,12 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.Instant;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Getter
 @Setter
@@ -18,8 +18,10 @@ public class Phase {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "statusid")
+    // Phase owns the relationship to Status. Use OneToOne with a unique FK so a Status maps to a single Phase.
+    @JsonBackReference(value = "phase-status")
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "statusId", unique = true)
     private Status status;
 
     @ManyToOne(fetch = FetchType.LAZY)

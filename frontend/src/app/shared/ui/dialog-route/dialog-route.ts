@@ -1,7 +1,8 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {DialogService, DynamicDialogRef} from 'primeng/dynamicdialog';
 import {ActivatedRoute, Router} from '@angular/router';
-import {DialogRouteRefreshService} from './services/dialog-route-refresh-service';
+import {DialogRouteRefreshService} from '../../services/dialog-route-refresh-service';
+
 
 @Component({
   selector: 'app-dialog-route',

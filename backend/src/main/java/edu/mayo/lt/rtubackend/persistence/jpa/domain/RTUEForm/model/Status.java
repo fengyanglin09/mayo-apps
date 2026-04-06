@@ -1,14 +1,13 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.Instant;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Getter
 @Setter
@@ -49,11 +48,22 @@ public class Status {
     @Column(name = "vfyTestImplDt")
     private Instant vfyTestImplDt;
 
-    @OneToMany(mappedBy = "status")
-    private Set<Form> forms = new LinkedHashSet<>();
+    // In a one-to-one model each Status is owned by a single Form. This is the inverse side.
+    @JsonBackReference(value = "form-status")
+    @OneToOne(mappedBy = "status")
+    private Form form;
 
-    @OneToMany
-    private Set<Phase> phases = new LinkedHashSet<>();
+    // Each Status is also linked one-to-one with a Phase (inverse side).
+    // NOTE: To include Phase when serializing a Form -> Status -> Phase chain we
+    // expose the `phase` field as the managed (serialized) side. Jackson's
+    // @JsonManagedReference / @JsonBackReference pair prevents infinite recursion
+    // while allowing one side to be serialized. Here we mark `phase` as the
+    // managed side so it will appear in the JSON for Status. The corresponding
+    // field in Phase (the owner) should be annotated with
+    // @JsonBackReference(value = "phase-status").
+    @JsonManagedReference(value = "phase-status")
+    @OneToOne(mappedBy = "status", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Phase phase;
 
     @PrePersist
     public void prePersist() {

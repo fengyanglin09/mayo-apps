@@ -1,18 +1,22 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.time.Instant;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.ArrayList;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 @Entity
 @Table(name = "Form", schema = "dbo")
 public class Form {
@@ -29,12 +33,18 @@ public class Form {
     @JoinColumn(name = "productUseid")
     private ProductUseDef productUseDef;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "statusId")
+    // Each Form owns a unique Status instance. Use OneToOne with a unique FK so the same
+    // Status cannot be shared across multiple Forms.
+    @JsonManagedReference(value = "form-status")
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "statusId", unique = true)
     private Status status;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "dispositionId")
+    // Each Form owns a unique Disposition instance (one-to-one). Make the FK unique so a Disposition
+    // cannot be shared across Forms.
+    @JsonManagedReference(value = "form-disposition")
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "dispositionId", unique = true)
     private Disposition disposition;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -132,14 +142,66 @@ public class Form {
     @Column(name = "version", length = 10)
     private String version;
 
-    @OneToMany(mappedBy = "relatedFormid")
+    @OneToMany(mappedBy = "relatedForm")
     private Set<FormMerge> formMerges = new LinkedHashSet<>();
 
     @OneToMany(mappedBy = "form")
     private Set<Link> links = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "form")
-    private Set<Person> people = new LinkedHashSet<>();
+    @OneToMany(mappedBy = "form", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Person> people = new ArrayList<>();
+
+    // Convenience helpers to keep both sides of the bi-directional relationship in sync
+    public void addPerson(Person person) {
+        if (person == null) return;
+        this.people.add(person);
+        person.setForm(this);
+    }
+
+    public void removePerson(Person person) {
+        if (person == null) return;
+        this.people.remove(person);
+        person.setForm(null);
+    }
+
+    /**
+     * Clear all people from this form. Because orphanRemoval = true and cascade ALL is enabled,
+     * this will cause the Person rows to be deleted when the Form is saved (or at flush/commit).
+     */
+    public void clearPeople() {
+        // avoid ConcurrentModificationException by iterating a copy
+        for (Person p : new ArrayList<>(this.people)) {
+            p.setForm(null);
+            this.people.remove(p);
+        }
+    }
+
+    /**
+     * Clear all people with the type
+     * */
+    public void clearPeopleWithType(String type){
+        if (type == null) return;
+        for (Person p : new ArrayList<>(this.people)) {
+            if (p.getType() != null && p.getType().equalsIgnoreCase(type)) {
+                p.setForm(null);
+                this.people.remove(p);
+            }
+        }
+    }
+
+    /**
+     * Clear all people with the lanId
+     * */
+    public void clearPeopleWithLanId(String lanId){
+        for (Person p : new ArrayList<>(this.people)) {
+            if (p.getLanId() != null && p.getLanId().equals(lanId)) {
+                p.setForm(null);
+                this.people.remove(p);
+            }
+        }
+    }
+
+
 
     @OneToMany
     private Set<GeneratedResponseLetter> generatedResponseLetters = new LinkedHashSet<>();

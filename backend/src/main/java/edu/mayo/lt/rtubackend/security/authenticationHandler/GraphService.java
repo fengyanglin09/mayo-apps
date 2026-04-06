@@ -34,7 +34,8 @@ public class GraphService {
             "officeLocation",
             "onPremisesSecurityIdentifier",
             "state",
-            "surname"
+            "surname",
+            "businessPhones",
     };
 
     private final ObjectMapper objectMapper;

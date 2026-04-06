@@ -1,14 +1,17 @@
-import {Component, computed, ViewChild} from '@angular/core';
-import {RouterOutlet} from '@angular/router';
+import {Component, computed, inject, ViewChild} from '@angular/core';
+import {NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterOutlet} from '@angular/router';
 import {AsyncPipe, NgClass} from '@angular/common';
 import {LayoutService} from '../../services/layout.service';
 import {AppFooter} from '../../components/app.footer/app.footer';
 import {AppTopbar} from '../../components/app.topbar/app.topbar';
 import {AppSidebarMenu} from '../../components/app.sidebar-menu/app.sidebar-menu';
 import {AppEnvironmentRibbon} from '../../components/app.environment-ribbon/app.environment-ribbon';
-import {AppConfigurationService} from '../../../../core/services/app-configuration';
+import {AppConfigurationService} from '../../../services/app-configuration';
 import {AppBreadcrumb} from '../../components/app.breadcrumb/app.breadcrumb';
 import {Toast} from 'primeng/toast';
+import {LoadingOverlay} from '../../../../shared/ui/loading-overlay/loading-overlay';
+import {filter} from 'rxjs';
+import {LoadingSignal} from '../../../../shared';
 
 
 @Component({
@@ -23,6 +26,7 @@ import {Toast} from 'primeng/toast';
     AppBreadcrumb,
     AsyncPipe,
     Toast,
+    LoadingOverlay,
 
   ],
   templateUrl: './app.layout.html',
@@ -35,10 +39,33 @@ export class AppLayout {
 
   @ViewChild(AppSidebarMenu, {static: true}) sidebarMenu!: AppSidebarMenu;
 
+  private readonly router = inject(Router);
+  private readonly loading = inject(LoadingSignal);
+
   constructor(
     public layoutService: LayoutService,
     public appConfiguration: AppConfigurationService,
-  ) {}
+  ) {
+
+    this.router.events
+      .pipe(
+        filter(event =>
+          event instanceof NavigationStart ||
+          event instanceof NavigationEnd ||
+          event instanceof NavigationCancel ||
+          event instanceof NavigationError
+        )
+      )
+      // .subscribe(event => {
+      //   if (event instanceof NavigationStart) {
+      //     this.loading.show('Loading page...');
+      //
+      //   } else {
+      //     setTimeout(()=> {this.loading.hide()},500);
+      //   }
+      // });
+
+  }
 
 
 

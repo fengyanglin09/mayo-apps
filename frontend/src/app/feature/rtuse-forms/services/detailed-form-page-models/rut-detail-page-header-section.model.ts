@@ -4,17 +4,20 @@ export interface MergedRtuFormDto {
   rtuTrackNumber: string | null;
 }
 
-export interface RtuHeaderSectionDto {
+export interface RtuDetailPageHeaderSectionDto {
+  formId: number;
   submissionInfoTestName: string | null;
   submissionInfoSubmittedDate: Date | null;
   submissionInfoCompletionDate: Date | null;
+  primaryConsultantPersonId: number;
   primaryConsultantLanId: string | null;
   primaryConsultantName: string | null;
   primaryConsultantPhone: string | null;
   primaryConsultantEmail: string | null;
-  primaryConsultantSite: string | null;
-  primaryConsultantDivision: string | null;
-  primaryConsultantLaboratory: string | null;
+  primaryConsultantSiteId: number | null;
+  primaryConsultantDivisionId: number | null;
+  primaryConsultantLaboratoryId: number | null;
+  additionalContactPersonId: number;
   additionalContactLanId: string | null;
   additionalContactJobTitle: string | null;
   additionalContactName: string | null;
@@ -24,6 +27,7 @@ export interface RtuHeaderSectionDto {
   liaisonAssignedName: string | null;
   liaisonAssignedPhone: string | null;
   liaisonAssignedEmail: string | null;
+  liaisonAssignedPersonId: string | null;
   mergedRtuFormList: MergedRtuFormDto[];
 }
 

@@ -14,10 +14,13 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.time.Instant;
 import java.util.List;
 
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
 
     /**
@@ -88,6 +91,18 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Date/time parsing errors returned as 400 Bad Request with the parse error message.
+     * We treat these as client errors (invalid input) rather than internal server errors.
+     */
+    @ExceptionHandler(java.time.format.DateTimeParseException.class)
+    public ResponseEntity<ApiError> handleDateTimeParse(java.time.format.DateTimeParseException ex, HttpServletRequest req) {
+        // Log at debug so we still capture full stacktrace in logs for diagnosis
+        log.debug("DateTime parse failed for request {}: {}", req.getRequestURI(), ex.getMessage(), ex);
+        String msg = "Invalid date/time format: " + ex.getMessage();
+        return build(HttpStatus.BAD_REQUEST, msg, req, null);
+    }
+
+    /**
      * If you throw Spring's built-in ErrorResponseException (or subclasses),
      * handle it consistently.
      */
@@ -104,7 +119,10 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleUnexpected(Exception ex, HttpServletRequest req) {
-        // In real apps: log ex with stack trace here.
+        // Log full exception (stack trace) so the server logs contain the complete error.
+        // Spring's internal debug logging may abbreviate/truncate object bodies when it writes the response,
+        // so explicitly logging the exception here ensures you can inspect the full cause in the logs.
+        log.error("Unexpected server error while handling request {}", req.getRequestURI(), ex);
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected server error", req, null);
     }
 

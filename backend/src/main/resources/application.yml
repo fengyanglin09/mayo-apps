@@ -6,9 +6,11 @@ app:
     appEnvironment: ${TOMCATENV:DEV}
 
 logging:
+  # Set a safe, moderate global level. Change to WARN if you prefer less verbosity.
   level:
-    ROOT: ERROR
+    ROOT: INFO
     edu.mayo.lt: INFO
+    # Keep framework noise quiet by default
     org.hibernate: WARN
     org.hibernate.type: WARN
     org.hibernate.type.descriptor.sql: WARN
@@ -18,11 +20,25 @@ logging:
     org.springframework.security: WARN
     org.springframework.security.web: WARN
     org.springframework.security.web.FilterChainProxy: DEBUG
+    # DispatcherServlet at DEBUG can be noisy; keep for diagnostics but consider switching to WARN
     org.springframework.web.servlet.DispatcherServlet: DEBUG
     org.springframework.web: DEBUG
     com.google.cloud: DEBUG
     com.google.api: DEBUG
     com.google.auth: DEBUG
+
+  # Tell Spring Boot to use an explicit Logback config (see logback-spring.xml)
+  config: classpath:logback-spring.xml
+
+  # Default rolling log file location (overridable with env var LOG_FILE)
+  file:
+    name: ${LOG_FILE:./logs/rtuse.log}
+
+  # Notes: For redaction, rotation and centralized aggregation we use a Logback config
+  # (logback-spring.xml). Before increasing verbosity beyond INFO globally, ensure
+  # the logback config is enabled and centralized aggregation (Logstash/ELK or Splunk)
+  # is configured so sensitive information is not exposed and logs are retained/rotated.
+
 
 server:
   servlet:
@@ -39,7 +55,12 @@ spring:
       include-message: always
       include-stacktrace: never
 
-### this is enabled to allow file upload up to 50MB, adjust as needed. Note that you also need to configure the client (e.g. Postman) to allow large file upload, and if you are using a reverse proxy (e.g. nginx), you also need to configure it to allow large file upload.
+  ## Enable ANSI color output for console. On Windows you may need Jansi dependency to render colors.
+  output:
+    ansi:
+      enabled: always
+
+  ### this is enabled to allow file upload up to 50MB, adjust as needed. Note that you also need to configure the client (e.g. Postman) to allow large file upload, and if you are using a reverse proxy (e.g. nginx), you also need to configure it to allow large file upload.
   servlet:
     multipart:
       enabled: true

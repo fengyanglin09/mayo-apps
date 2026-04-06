@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.api.controller;
 
-import edu.mayo.lt.rtubackend.api.dto.RtuHeaderSectionDto;
+import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageHeaderSectionDto;
+import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageStatusSectionDto;
 import edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageHeaderSectionService;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.*;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service.*;
@@ -9,9 +10,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
-import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service.formService;
+
 
 import java.util.List;
+import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
 
 @Service
 @Slf4j
@@ -30,7 +32,8 @@ public class DetailedFormPageController {
     private final CliaClassificationDefService cliaClassificationDefService;
     private final InstrumentClassificationDefService instrumentClassificationDefService;
     private final DetailedFormPageHeaderSectionService detailedFormPageService;
-    private final formService formService;
+    private final edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageStatusSectionService detailedFormPageStatusSectionService;
+    private final FormService formService;
 
 
     @GetMapping("/request/{id}")
@@ -90,15 +93,44 @@ public class DetailedFormPageController {
     }
     
     @GetMapping("/header-section/{formTrackingNumber}")
-    public ResponseEntity<RtuHeaderSectionDto> getDetailedFormHeaderSectionInfo(@PathVariable String formTrackingNumber) {
-        RtuHeaderSectionDto dto = detailedFormPageService.getDetailedFormHeaderSectionInfo(formTrackingNumber);
+    public ResponseEntity<RtuDetailPageHeaderSectionDto> getDetailedFormHeaderSectionInfo(@PathVariable String formTrackingNumber) {
+        RtuDetailPageHeaderSectionDto dto = detailedFormPageService.getDetailedFormHeaderSectionInfo(formTrackingNumber);
         return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/status-section/{formTrackingNumber}")
+    public ResponseEntity<RtuDetailPageStatusSectionDto> getDetailedFormStatusSection(@PathVariable String formTrackingNumber) {
+        var dto = detailedFormPageStatusSectionService.getDetailedFormPageStatusSection(formTrackingNumber);
+        if (dto == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(dto);
+    }
+
+    @PutMapping("/status-section/{formTrackingNumber}")
+    public ResponseEntity<RtuDetailPageStatusSectionDto> updateDetailedFormStatusSection(
+            @RequestBody RtuDetailPageStatusSectionDto dto,
+            @PathVariable String formTrackingNumber,
+            UserEntity user
+    ) {
+        var updated = detailedFormPageStatusSectionService.updateDetailedFormPageStatusSection(dto, formTrackingNumber, user);
+        if (updated == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(updated);
     }
 
     @GetMapping("/form-by-tracknumber/{trackingNumber}")
     public ResponseEntity<FormDto> getFormByTrackNumber(@PathVariable String trackingNumber) {
         FormDto dto = formService.getFormByTrackNumber(trackingNumber);
         return ResponseEntity.ok(dto);
+    }
+
+    @PutMapping("/header-section/{formTrackingNumber}")
+    public ResponseEntity<RtuDetailPageHeaderSectionDto> updateDetailedFormHeaderSectionInfo(
+            @RequestBody RtuDetailPageHeaderSectionDto dto,
+            @PathVariable String formTrackingNumber,
+            UserEntity user
+    ) {
+        
+        RtuDetailPageHeaderSectionDto updated = detailedFormPageService.updateDetailedFormHeaderSectionInfo(dto, formTrackingNumber, user);
+        return ResponseEntity.ok(updated);
     }
 
 }
