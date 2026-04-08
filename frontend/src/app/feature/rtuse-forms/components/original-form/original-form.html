@@ -1,1 +1,322 @@
-<p>original-form works!</p>
+@if (loading) {
+<p-card>
+	<section>
+		<h3>Original Form</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">Loading original form...</span>
+		</div>
+	</section>
+</p-card>
+} @else if (originalForm; as data) {
+<p-card>
+	<section>
+		<h3>Consultant</h3>
+		<div class="rtu-section">
+			<div>
+				<b>Name: </b>
+				@if (data.consultant.email) {
+					<a class="rtu-link" [href]="'mailto:' + data.consultant.email">{{ data.consultant.name }}</a>
+				} @else {
+					<span class="rtu-value">{{ data.consultant.name }}</span>
+				}
+			</div>
+			<div><b>Phone: </b><span class="rtu-value">{{ data.consultant.phone }}</span></div>
+			<div><b>Site: </b><span class="rtu-value">{{ data.consultant.site }}</span></div>
+			<div><b>Division: </b><span class="rtu-value">{{ data.consultant.division }}</span></div>
+			<div><b>Laboratory: </b><span class="rtu-value">{{ data.consultant.laboratory }}</span></div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Consultant #2</h3>
+		@if (data.consultant2) {
+			<div class="rtu-section">
+				<div>
+					<b>Name: </b>
+					@if (data.consultant2.email) {
+						<a class="rtu-link" [href]="'mailto:' + data.consultant2.email">{{ data.consultant2.name }}</a>
+					} @else {
+						<span class="rtu-value">{{ data.consultant2.name }}</span>
+					}
+				</div>
+				<div><b>Phone: </b><span class="rtu-value">{{ data.consultant2.phone }}</span></div>
+				<div><b>Site: </b><span class="rtu-value">{{ data.consultant2.site }}</span></div>
+				<div><b>Other Site: </b><span class="rtu-value">{{ data.consultant2.otherSite }}</span></div>
+				<div><b>Division: </b><span class="rtu-value">{{ data.consultant2.division }}</span></div>
+				<div><b>Laboratory: </b><span class="rtu-value">{{ data.consultant2.laboratory }}</span></div>
+			</div>
+		} @else {
+			<div class="rtu-section"><span class="rtu-value">Not Assigned</span></div>
+		}
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Submission</h3>
+		<div class="rtu-section">
+			<div><b>Eform Submission Date: </b><span class="rtu-value">{{ data.formOrig.submittedDt | date:'MM/dd/yyyy' }}</span></div>
+			<div>
+				<b>Submitter: </b>
+				@if (data.submitter.email) {
+					<a class="rtu-link" [href]="'mailto:' + data.submitter.email">{{ data.submitter.name }}</a>
+				} @else {
+					<span class="rtu-value">{{ data.submitter.name }}</span>
+				}
+				<span class="rtu-value"> {{ data.submitter.phone }}</span>
+			</div>
+			<div>
+				<b>Development Tech: </b>
+				@if (data.additionalContact.email) {
+					<a class="rtu-link" [href]="'mailto:' + data.additionalContact.email">{{ data.additionalContact.name }}</a>
+				} @else {
+					<span class="rtu-value">{{ data.additionalContact.name }}</span>
+				}
+				<span class="rtu-value"> {{ data.additionalContact.phone }}</span>
+			</div>
+			<div>
+				<b>Liaison Submitter: </b>
+				<span class="rtu-value">{{ data.liaisonSub.name }} {{ data.liaisonSub.phone }}</span>
+			</div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Test Details</h3>
+		<div class="rtu-section">
+			<div><b>Test Name: </b><span class="rtu-value">{{ data.formOrig.testName }}</span></div>
+			<div><b>Test Code: </b><span class="rtu-value">{{ data.requestOrig.testCode }}</span></div>
+			<div><b>RTU Request Proposed Completion Date: </b><span class="rtu-value">{{ data.formOrig.propSubDt | date:'MM/dd/yyyy' }}</span></div>
+			<div><b>Proposed Test Implementation Date: </b><span class="rtu-value">{{ data.requestOrig.propGoliveDt | date:'MM/dd/yyyy' }}</span></div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Test Prioritization</h3>
+		<div class="rtu-section">
+			<div><b>Prioritization Requested: </b><span class="rtu-value">{{ data.requestOrig.prioritized ? 'Yes' : 'No' }}</span></div>
+			<div class="full-width"><b>Prioritization Description: </b><span class="rtu-value">{{ data.requestOrig.prioritizationDesc }}</span></div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Test Modifications</h3>
+		<div class="rtu-section">
+			<div><b>Is this a modification to an existing test? </b><span class="rtu-value">{{ data.requestOrig.modstoExistingTest ? 'Yes' : 'No' }}</span></div>
+			@if (data.requestOrig.modstoExistingTest) {
+				<div><b>Reporting Name of Existing Test: </b><span class="rtu-value">{{ data.requestOrig.currentReportingName }}</span></div>
+				<div><b>Test I.D. of Existing Test: </b><span class="rtu-value">{{ data.requestOrig.currentTestID }}</span></div>
+				<div><b>Published Name of Existing Test: </b><span class="rtu-value">{{ data.requestOrig.currentPublishedName }}</span></div>
+				<div><b>Secondary Test I.D. of Existing Test: </b><span class="rtu-value">{{ data.requestOrig.currentSecondTestID }}</span></div>
+				<div><b>RTU# for existing test if known: </b><span class="rtu-value">{{ data.requestOrig.existingRtuNbr }}</span></div>
+				<div class="full-width"><b>Describe any additions or changes to the existing test: </b><span class="rtu-value">{{ data.requestOrig.additionalChanges }}</span></div>
+			}
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Product Details</h3>
+		<div class="rtu-section">
+			<div><b>Product Use: </b><span class="rtu-value">{{ data.formOrig.productUse }}</span></div>
+			<div class="full-width"><b>Off-label Use Desc: </b><span class="rtu-value">{{ data.formOrig.productUseDesc }}</span></div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Kit or Reagent Inserts</h3>
+		<div class="rtu-section">
+			<div><b>Do you have a kit insert or reagent insert? </b><span class="rtu-value">{{ data.formOrig.haveKit ? 'Yes' : 'No' }}</span></div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Sent Kit or Reagent Inserts to Patent Liaisons</h3>
+		<div class="rtu-section single-column">
+			<ul class="show-bullets">
+				<li>URL Linked: {{ data.formOrig.kitLinked ? 'Yes' : 'No' }}</li>
+				@for (url of kitUrls; track url) {
+					<li><a class="rtu-link" [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
+				}
+				<li>Document Attached: {{ data.formOrig.kitAttached ? 'Yes' : 'No' }}</li>
+				<li>Intra Clinic Mail: {{ data.formOrig.kitMailed ? 'Yes' : 'No' }}</li>
+			</ul>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>SOP Details</h3>
+		<div class="rtu-section single-column">
+			<div><b>Do you have an SOP, design plan, verification plan or publication for this test?</b> <span class="rtu-value">{{ data.formOrig.haveSOP ? 'Yes' : 'No' }}</span></div>
+			<ul class="show-bullets">
+				<li>URL Linked: {{ data.formOrig.sopLinked ? 'Yes' : 'No' }}</li>
+				@for (url of sopUrls; track url) {
+					<li><a class="rtu-link" [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
+				}
+				<li>Document Attached: {{ data.formOrig.sopAttached ? 'Yes' : 'No' }}</li>
+				<li>Intra Clinic Mail: {{ data.formOrig.sopMailed ? 'Yes' : 'No' }}</li>
+			</ul>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>What proficiency testing do you plan to use?</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">{{ data.requestOrig.profTestingPlan }}</span>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Disease(s) / Clinical Utility / Applications</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">{{ data.requestOrig.diseaseClinApps }}</span>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Analyte(s)</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">{{ data.formOrig.analytes }}</span>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Assay Type</h3>
+		<div class="rtu-section single-column">
+			<ul class="show-bullets">
+				@for (item of assayTypes; track item) {
+					<li>{{ item }}</li>
+				}
+			</ul>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Does this test use any of the following reagents or platforms?</h3>
+		<div class="rtu-section single-column">
+			<ul class="show-bullets">
+				@for (item of platformReagents; track item) {
+					<li>{{ item }}</li>
+				}
+			</ul>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Sample Prep Methods</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">{{ data.requestOrig.samplePrep }}</span>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Technology Platforms / Detection Methods</h3>
+		<div class="rtu-section">
+			<div><b>Is Luminex?</b> <span class="rtu-value">{{ data.requestOrig.luminexPlatform ? 'Yes' : 'No' }}</span></div>
+			<div class="full-width"><b>Platform Details:</b> <span class="rtu-value">{{ data.requestOrig.techPlatform }}</span></div>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Interpretations, Reference Ranges, Algorithms</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">{{ data.requestOrig.interpretations }}</span>
+		</div>
+	</section>
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Is this test planned or potentially a..:</h3>
+		<div class="rtu-section single-column">
+			<ul class="show-bullets">
+				@for (item of plannedUse; track item) {
+					<li>{{ item }}</li>
+				}
+			</ul>
+		</div>
+	</section>
+
+	<!--<p-divider></p-divider>
+
+	<section>
+		<h3>Questions</h3>
+		<p-table [value]="questions">
+			<ng-template pTemplate="header">
+				<tr>
+					<th>Question</th>
+					<th>Answer</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-row>
+				<tr>
+					<td>{{ row.question }}</td>
+					<td>{{ row.answer }}</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</section>-->
+
+	<p-divider></p-divider>
+
+	<section>
+		<h3>Roche Royalty Checklist</h3>
+		<p-table [value]="rocheRoyaltyChecklist">
+			<ng-template pTemplate="header">
+				<tr>
+					<th>Category</th>
+					<th>Checklist Item</th>
+					<th>Answer</th>
+				</tr>
+			</ng-template>
+			<ng-template pTemplate="body" let-row>
+				<tr>
+					<td>{{ row.category }}</td>
+					<td>{{ row.label }}</td>
+					<td>{{ row.answer }}</td>
+				</tr>
+			</ng-template>
+		</p-table>
+	</section>
+</p-card>
+} @else {
+<p-card>
+	<section>
+		<h3>Original Form</h3>
+		<div class="rtu-section single-column">
+			<span class="rtu-value">Original form data not found.</span>
+		</div>
+	</section>
+</p-card>
+}

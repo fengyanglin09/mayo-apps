@@ -66,6 +66,41 @@ public class FormOrigDto implements Serializable {
     @Size(max = 10)
     String version;
 
+    public static FormOrigDto fromEntity(FormOrig entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new FormOrigDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getTrackingNumber(),
+                entity.getSubmittedDt(),
+                entity.getPropSubDt(),
+                entity.getTestName(),
+                entity.getProductUse(),
+                entity.getProductUseDesc(),
+                entity.getKitURL(),
+                entity.getKitLinked(),
+                entity.getKitAttached(),
+                entity.getKitMailed(),
+                entity.getHaveSOP(),
+                entity.getSopURL(),
+                entity.getSopLinked(),
+                entity.getSopAttached(),
+                entity.getSopMailed(),
+                entity.getAnalytes(),
+                entity.getThirdPartyRights(),
+                entity.getMethodAssay(),
+                entity.getDiseaseCondition(),
+                entity.getHaveKit(),
+                entity.getType(),
+                entity.getAttachments(),
+                entity.getVersion()
+        );
+    }
+
 
     public static FormOrig eFormToFormOrig (Eform eform) {
         FormOrig formOrig = new FormOrig();

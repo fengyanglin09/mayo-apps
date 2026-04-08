@@ -62,6 +62,37 @@ public class AssayOrigDto implements Serializable {
     @NotNull
     Boolean nextGen;
 
+    public static AssayOrigDto fromEntity(AssayOrig entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new AssayOrigDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getCghArray(),
+                entity.getCish(),
+                entity.getDnaSeq(),
+                entity.getElisa(),
+                entity.getEnzymaticAssay(),
+                entity.getFish(),
+                entity.getFlowCytometry(),
+                entity.getGenotyping(),
+                entity.getHplc(),
+                entity.getImmunoassay(),
+                entity.getImmunoFl(),
+                entity.getMassSpec(),
+                entity.getMultiplexSpec(),
+                entity.getPcr(),
+                entity.getOther(),
+                entity.getDescription(),
+                entity.getCulture(),
+                entity.getMlpa(),
+                entity.getNextGen()
+        );
+    }
+
 
     public static AssayOrig eFormToAssayOrig(Eform eform) {
         AssayOrig assayOrig = new AssayOrig();

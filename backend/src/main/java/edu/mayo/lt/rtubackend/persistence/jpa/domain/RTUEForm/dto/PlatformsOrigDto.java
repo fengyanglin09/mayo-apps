@@ -41,6 +41,27 @@ public class PlatformsOrigDto implements Serializable {
     Boolean bioprdictive;
     @NotNull
     Boolean none;
+
+    public static PlatformsOrigDto fromEntity(PlatformsOrig entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new PlatformsOrigDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getLuminex(),
+                entity.getNucleicAcids(),
+                entity.getClickIt(),
+                entity.getEnzymatic(),
+                entity.getBridged(),
+                entity.getTrackerSys(),
+                entity.getProlongGold(),
+                entity.getBioprdictive(),
+                entity.getNone()
+        );
+    }
     
     public static PlatformsOrig eFormToPlatformsOrig(Eform eform){
         PlatformsOrig platformsOrig = new PlatformsOrig();
