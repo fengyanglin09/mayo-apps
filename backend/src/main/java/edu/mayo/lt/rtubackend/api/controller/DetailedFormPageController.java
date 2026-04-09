@@ -3,6 +3,7 @@ package edu.mayo.lt.rtubackend.api.controller;
 import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageHeaderSectionDto;
 import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageStatusSectionDto;
 import edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageHeaderSectionService;
+import edu.mayo.lt.rtubackend.api.service.originalForm.OriginalFormService;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.*;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service.*;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,7 @@ public class DetailedFormPageController {
     private final DetailedFormPageHeaderSectionService detailedFormPageService;
     private final edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageStatusSectionService detailedFormPageStatusSectionService;
     private final FormService formService;
+    private final OriginalFormService originalFormService;
 
 
     @GetMapping("/request/{id}")
@@ -133,4 +135,9 @@ public class DetailedFormPageController {
         return ResponseEntity.ok(updated);
     }
 
+    @GetMapping("/original-form/{trackingNumber}")
+    public ResponseEntity<RequestOrigFormDto> getOriginalFormByTrackingNumber(@PathVariable String trackingNumber) {
+        RequestOrigFormDto dto = originalFormService.getByTrackingNumber(trackingNumber);
+        return ResponseEntity.ok(dto);
+    }
 }

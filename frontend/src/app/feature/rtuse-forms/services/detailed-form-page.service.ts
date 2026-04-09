@@ -10,6 +10,7 @@ import {InstrumentClassificationDefDto} from './detailed-form-page-models/instru
 import {ApiClientService} from '../../../core/http/api-client.service';
 import {RtuDetailPageHeaderSectionDto} from './detailed-form-page-models/rut-detail-page-header-section.model';
 import {RtuDetailPageStatusSectionDto} from './detailed-form-page-models/rtu-detail-page-status-section.dto';
+import {RequestOrigFormDto} from './detailed-form-page-models/request-orig-form-dto.model';
 import {convertDateFields} from '../../../shared';
 
 
@@ -68,6 +69,10 @@ export class DetailedFormPageService {
 
   getFormByTrackingNumber(trackingNumber: string): Observable<any> {
     return this.apiClient.get<any>(`${this.baseUrl}/form-by-tracknumber/${trackingNumber}`);
+  }
+
+  getOriginalFormByTrackingNumber(trackingNumber: string): Observable<RequestOrigFormDto> {
+    return this.apiClient.get<RequestOrigFormDto>(`${this.baseUrl}/original-form/${trackingNumber}`);
   }
 
   /** Get detailed form header section info by tracking number */

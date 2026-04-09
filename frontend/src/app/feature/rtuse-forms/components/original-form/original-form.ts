@@ -1,8 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { finalize } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { finalize, takeUntil } from 'rxjs/operators';
 import { CardModule } from 'primeng/card';
 import { DividerModule } from 'primeng/divider';
 import { TableModule } from 'primeng/table';
@@ -13,8 +14,8 @@ import {
   RequestOrigDto,
   RequestOrigFormDto,
   RocheRoyaltyChecklistDto
-} from './original-form.model';
-import { OriginalFormService } from '../../services/original-form.service';
+} from '../../services/detailed-form-page-models/request-orig-form-dto.model';
+import { DetailedFormPageService } from '../../services/detailed-form-page.service';
 
 @Component({
   selector: 'app-original-form',
@@ -23,7 +24,7 @@ import { OriginalFormService } from '../../services/original-form.service';
   styleUrl: './original-form.css',
   standalone: true
 })
-export class OriginalForm implements OnInit {
+export class OriginalForm implements OnInit, OnDestroy {
   originalForm: RequestOrigFormDto | null = null;
   selectedFormType: 'rtu' | 'original' = 'original';
   assayTypes: string[] = [];
@@ -34,32 +35,39 @@ export class OriginalForm implements OnInit {
   kitUrls: string[] = [];
   sopUrls: string[] = [];
   loading = true;
+  private readonly destroy$ = new Subject<void>();
+  private isDestroyed = false;
 
   constructor(
     private route: ActivatedRoute,
-    private originalFormService: OriginalFormService,
+    private detailedFormPageService: DetailedFormPageService,
     private changeDetectorRef: ChangeDetectorRef
   ) {
   }
 
   ngOnInit(): void {
-    this.route.parent?.paramMap.subscribe((params) => {
+    this.route.parent?.paramMap.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe((params) => {
       const trackId = params.get('trackId');
       if (!trackId) {
         this.resetView();
         this.loading = false;
-        this.changeDetectorRef.detectChanges();
+        this.detectChangesIfAlive();
         return;
       }
 
       this.loading = true;
       this.resetView();
 
-      this.originalFormService.getByTrackingNumber(trackId)
-        .pipe(finalize(() => {
-          this.loading = false;
-          this.changeDetectorRef.detectChanges();
-        }))
+      this.detailedFormPageService.getOriginalFormByTrackingNumber(trackId)
+        .pipe(
+          takeUntil(this.destroy$),
+          finalize(() => {
+            this.loading = false;
+            this.detectChangesIfAlive();
+          })
+        )
         .subscribe({
         next: (data) => {
           const normalizedData = this.normalizeOriginalForm(data);
@@ -73,14 +81,28 @@ export class OriginalForm implements OnInit {
           this.rocheRoyaltyChecklist = normalizedData.rrChklistVw ?? [];
           this.kitUrls = this.splitDelimitedValues(normalizedData.formOrig.kitURL);
           this.sopUrls = this.splitDelimitedValues(normalizedData.formOrig.sopURL);
-          this.changeDetectorRef.detectChanges();
+          this.detectChangesIfAlive();
         },
         error: () => {
           this.resetView();
-          this.changeDetectorRef.detectChanges();
+          this.detectChangesIfAlive();
         }
       });
     });
+  }
+
+  ngOnDestroy(): void {
+    this.isDestroyed = true;
+    this.destroy$.next();
+    this.destroy$.complete();
+    this.resetView();
+    this.loading = false;
+  }
+
+  private detectChangesIfAlive(): void {
+    if (!this.isDestroyed) {
+      this.changeDetectorRef.detectChanges();
+    }
   }
 
   private normalizeOriginalForm(data: RequestOrigFormDto): RequestOrigFormDto {
