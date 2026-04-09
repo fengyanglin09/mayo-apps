@@ -16,7 +16,10 @@ import {
   RocheRoyaltyChecklistDto
 } from '../../services/detailed-form-page-models/request-orig-form-dto.model';
 import { DetailedFormPageService } from '../../services/detailed-form-page.service';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
+
+@UntilDestroy()
 @Component({
   selector: 'app-original-form',
   imports: [CommonModule, FormsModule, CardModule, DividerModule, TableModule],
@@ -62,7 +65,7 @@ export class OriginalForm implements OnInit, OnDestroy {
 
       this.detailedFormPageService.getOriginalFormByTrackingNumber(trackId)
         .pipe(
-          takeUntil(this.destroy$),
+          untilDestroyed(this),
           finalize(() => {
             this.loading = false;
             this.detectChangesIfAlive();
