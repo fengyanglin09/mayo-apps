@@ -1,9 +1,7 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { Subject } from 'rxjs';
-import { finalize, takeUntil } from 'rxjs/operators';
 import { CardModule } from 'primeng/card';
 import { DividerModule } from 'primeng/divider';
 import { TableModule } from 'primeng/table';
@@ -27,7 +25,7 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
   styleUrl: './original-form.css',
   standalone: true
 })
-export class OriginalForm implements OnInit, OnDestroy {
+export class OriginalForm implements OnInit {
   originalForm: RequestOrigFormDto | null = null;
   selectedFormType: 'rtu' | 'original' = 'original';
   assayTypes: string[] = [];
@@ -38,8 +36,6 @@ export class OriginalForm implements OnInit, OnDestroy {
   kitUrls: string[] = [];
   sopUrls: string[] = [];
   loading = true;
-  private readonly destroy$ = new Subject<void>();
-  private isDestroyed = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -50,13 +46,13 @@ export class OriginalForm implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.route.parent?.paramMap.pipe(
-      takeUntil(this.destroy$)
+      untilDestroyed(this)
     ).subscribe((params) => {
       const trackId = params.get('trackId');
       if (!trackId) {
         this.resetView();
         this.loading = false;
-        this.detectChangesIfAlive();
+        this.changeDetectorRef.detectChanges();
         return;
       }
 
@@ -65,11 +61,7 @@ export class OriginalForm implements OnInit, OnDestroy {
 
       this.detailedFormPageService.getOriginalFormByTrackingNumber(trackId)
         .pipe(
-          untilDestroyed(this),
-          finalize(() => {
-            this.loading = false;
-            this.detectChangesIfAlive();
-          })
+          untilDestroyed(this)
         )
         .subscribe({
         next: (data) => {
@@ -84,28 +76,16 @@ export class OriginalForm implements OnInit, OnDestroy {
           this.rocheRoyaltyChecklist = normalizedData.rrChklistVw ?? [];
           this.kitUrls = this.splitDelimitedValues(normalizedData.formOrig.kitURL);
           this.sopUrls = this.splitDelimitedValues(normalizedData.formOrig.sopURL);
-          this.detectChangesIfAlive();
+          this.loading = false;
+          this.changeDetectorRef.detectChanges();
         },
         error: () => {
           this.resetView();
-          this.detectChangesIfAlive();
+          this.loading = false;
+          this.changeDetectorRef.detectChanges();
         }
       });
     });
-  }
-
-  ngOnDestroy(): void {
-    this.isDestroyed = true;
-    this.destroy$.next();
-    this.destroy$.complete();
-    this.resetView();
-    this.loading = false;
-  }
-
-  private detectChangesIfAlive(): void {
-    if (!this.isDestroyed) {
-      this.changeDetectorRef.detectChanges();
-    }
   }
 
   private normalizeOriginalForm(data: RequestOrigFormDto): RequestOrigFormDto {
