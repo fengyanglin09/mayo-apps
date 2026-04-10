@@ -128,6 +128,75 @@ public class RequestOrigDto implements Serializable {
     String reagentsDesc;
     String existingRtuNbr;
 
+    public static RequestOrigDto fromEntity(RequestOrig entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new RequestOrigDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getInterpretations(),
+                entity.getPcrBasedTest(),
+                entity.getLuminexPlatform(),
+                entity.getSamplePrep(),
+                entity.getDiseaseClinApps(),
+                entity.getProfTestingPlan(),
+                entity.getTechPlatform(),
+                entity.getOfferedToExClients(),
+                entity.getSentOutsideMayo(),
+                entity.getPropGoliveDt(),
+                entity.getModstoExistingTest(),
+                entity.getModDesc(),
+                entity.getTestCode(),
+                entity.getScreeningTest(),
+                entity.getReflexTest(),
+                entity.getPartOfPanel(),
+                entity.getNotApplicable(),
+                entity.getValidationIP(),
+                entity.getPrelimFormSubmitted(),
+                entity.getMlpaBasedTest(),
+                entity.getRtuUpdate(),
+                entity.getRegulatoryClassification(),
+                entity.getPrioritized(),
+                entity.getPrioritizationDesc(),
+                entity.getListITReq(),
+                entity.getSharedIDTest(),
+                entity.getReportingName(),
+                entity.getTestID(),
+                entity.getPublishedName(),
+                entity.getSecondTestID(),
+                entity.getOriginalLocation(),
+                entity.getOtherLocation(),
+                entity.getTestModifications(),
+                entity.getModifications(),
+                entity.getReferenceLab(),
+                entity.getReferenceLabDes(),
+                entity.getDlmp(),
+                entity.getAnnualVolume(),
+                entity.getNppaaml(),
+                entity.getFdaApproved(),
+                entity.getFdaInstruction(),
+                entity.getInstructionModification(),
+                entity.getPanelTest(),
+                entity.getPanelTestDetails(),
+                entity.getCurrentReportingName(),
+                entity.getCurrentTestID(),
+                entity.getCurrentPublishedName(),
+                entity.getCurrentSecondTestID(),
+                entity.getAdditionalChanges(),
+                entity.getLabDevTest(),
+                entity.getPreTrackingNumber(),
+                entity.getInventionDisclosure(),
+                entity.getReagentsAvailability(),
+                entity.getReagentInAlreadyImplementedTest(),
+                entity.getReagentsList(),
+                entity.getReagentsDesc(),
+                entity.getExistingRtuNbr()
+        );
+    }
+
 
     public static RequestOrig eformToRequestOrig(Eform eform){
         RequestOrig requestOrig = new RequestOrig();

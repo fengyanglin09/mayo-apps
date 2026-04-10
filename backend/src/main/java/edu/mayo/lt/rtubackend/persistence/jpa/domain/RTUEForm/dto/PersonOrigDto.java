@@ -49,6 +49,28 @@ public class PersonOrigDto implements Serializable {
     public static final String CONSULTANT2 = "Consultant2";
     public static final String SUBMITTER = "Submitter";
     public static final String LIAISON_SUBMITTER = "LiaisonSub";
+
+    public static PersonOrigDto fromEntity(PersonOrig entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new PersonOrigDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getType(),
+                entity.getLanId(),
+                entity.getName(),
+                entity.getPhone(),
+                entity.getEmail(),
+                entity.getLaboratory(),
+                entity.getDivision(),
+                entity.getOtherType(),
+                entity.getOtherSite(),
+                entity.getSite()
+        );
+    }
     
     public static PersonOrig eFormToConsultantOrig(Eform eform) {
         PersonOrig personOrig = new PersonOrig();
