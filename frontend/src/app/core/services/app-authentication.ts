@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {Router} from '@angular/router';
-import {BehaviorSubject, catchError, delay, filter, map, Observable, of} from 'rxjs';
+import {BehaviorSubject, catchError, delay, filter, map, Observable, of, switchMap} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
 import {AppUser} from '../../shared/models/appUser.model';
 
@@ -25,9 +25,17 @@ export class AppAuthenticationService {
   }
 
   loadAuthenticatedUser() {
-    this.getAuthenticatedUser().subscribe(user => {
-      this.appUser$.next(user);
-    });
+    this.authState$.pipe(
+      filter(isAuth => isAuth !== null && isAuth),
+      switchMap(() =>
+        this.getAuthenticatedUser()
+      )
+    ).subscribe(user => {
+        this.appUser$.next(user);
+      });
+    // this.getAuthenticatedUser().subscribe(user => {
+    //   this.appUser$.next(user);
+    // });
   }
 
   get auth$(): Observable<boolean> {

@@ -69,10 +69,6 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
 
-  reactor:
-    netty:
-      transport: nio
-
 ### this is database setup
 
   datasource:

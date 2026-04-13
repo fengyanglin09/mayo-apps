@@ -8,7 +8,7 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   const authService = inject(AppAuthenticationService);
 
-  console.log('authGuard route:', state.url);
+  // console.log('authGuard route:', state.url);
 
   return authService.auth$.pipe(
     map(isAuth => {
