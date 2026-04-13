@@ -15,4 +15,13 @@ public class AuthController {
         response.sendRedirect("/oauth2/authorization/entra");
     }
 
+    @GetMapping(value = {
+            "/appLogin",
+            "/appError",
+            "/appAccessdenied"
+    })
+    public String forwardSpa() {
+        return "forward:/index.html";
+    }
+
 }

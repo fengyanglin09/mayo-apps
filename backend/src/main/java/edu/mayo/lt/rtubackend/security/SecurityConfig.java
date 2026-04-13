@@ -3,6 +3,7 @@ package edu.mayo.lt.rtubackend.security;
 
 import edu.mayo.lt.rtubackend.security.authenticationHandler.OAuth2LoginSuccessHandler;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -17,6 +18,7 @@ import static org.springframework.security.config.Customizer.withDefaults;
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
+@Slf4j
 public class SecurityConfig {
 
     private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
@@ -60,7 +62,9 @@ public class SecurityConfig {
                         ).permitAll()
                         .requestMatchers(
                                 "/appAuthenticate",
-                                "/appLogin"
+                                "/appLogin",
+                                "/appError",
+                                "/appAccessdenied"
                         ).permitAll()
 
                         .anyRequest()
@@ -71,8 +75,9 @@ public class SecurityConfig {
                         .loginPage("/appAuthenticate")//this prevents default login page showing up
                         .successHandler(oAuth2LoginSuccessHandler)
                         .failureHandler((request, response, exception) -> {
-                            exception.printStackTrace(response.getWriter());
-                            response.sendRedirect("/error");
+//                            exception.printStackTrace();
+                            log.error("OAuth login failed", exception);
+                            response.sendRedirect("/appError");
                         })
                 )
                 .formLogin(AbstractHttpConfigurer::disable) // Disable form login

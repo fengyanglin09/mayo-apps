@@ -16,7 +16,7 @@ export const routes: Routes = [
       {path: 'tasks-and-tools', loadChildren: () => import('./feature/taskAndTools/rtuse-task-tools.routes').then(m => m.APP_TASK_TOOLS_ROUTES)},
     ]
   },
-  {path: 'error', component: AppError},
+  {path: 'appError', component: AppError},
   {path: 'appLogin', component: AppLogin},
   {path: '**', component: AppNotFound}
 ];
