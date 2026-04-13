@@ -50,6 +50,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                               "/favicon.ico",
+                                "/index.html",
                                 // Angular build outputs
                                 "/*.js", "/*.css", "/*.woff2", "/*.woff", "/*.ttf", "/*.png", "/*.svg",
                                 // Optional for assets folder
