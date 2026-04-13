@@ -3,7 +3,11 @@ package edu.mayo.lt.rtubackend.integration.webClient;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.reactive.JdkClientHttpConnector;
 import org.springframework.web.reactive.function.client.WebClient;
+
+import java.net.http.HttpClient;
+import java.time.Duration;
 
 @Configuration
 public class WebClientConfig {
@@ -14,7 +18,13 @@ public class WebClientConfig {
     // globally if needed.
     @Bean
     public WebClient.Builder webClientBuilder() {
-        return WebClient.builder();
+        HttpClient jdkHttpClient = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(10))
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        return WebClient.builder()
+                .clientConnector(new JdkClientHttpConnector(jdkHttpClient));
     }
 
 }
