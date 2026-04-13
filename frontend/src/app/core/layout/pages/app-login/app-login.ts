@@ -40,6 +40,7 @@ export class AppLogin {
   }
 
   login(): void {
+    console.trace('AppAuthenticationService.login() called');
     this.authenticationService.login();
   }
 
