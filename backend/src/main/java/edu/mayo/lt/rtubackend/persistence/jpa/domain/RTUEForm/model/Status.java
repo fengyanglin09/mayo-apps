@@ -1,17 +1,23 @@
 package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import lombok.experimental.Accessors;
 
 @Getter
 @Setter
 @Entity
+@Accessors(chain = true)
 @Table(name = "Status", schema = "dbo")
 public class Status {
     @Id
@@ -53,17 +59,41 @@ public class Status {
     @OneToOne(mappedBy = "status")
     private Form form;
 
-    // Each Status is also linked one-to-one with a Phase (inverse side).
-    // NOTE: To include Phase when serializing a Form -> Status -> Phase chain we
-    // expose the `phase` field as the managed (serialized) side. Jackson's
-    // @JsonManagedReference / @JsonBackReference pair prevents infinite recursion
-    // while allowing one side to be serialized. Here we mark `phase` as the
-    // managed side so it will appear in the JSON for Status. The corresponding
-    // field in Phase (the owner) should be annotated with
-    // @JsonBackReference(value = "phase-status").
+
     @JsonManagedReference(value = "phase-status")
-    @OneToOne(mappedBy = "status", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Phase phase;
+    @OneToMany(mappedBy = "status", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("updtTime DESC")
+    private List<Phase> phases;
+
+
+    public void addPhase(Phase phase) {
+        if(phase == null) return;
+        if(this.phases == null) this.phases = new ArrayList<>();
+
+        phase.setStatus(this);
+        this.phases.add(phase);
+    }
+
+    public boolean removePhaseById(Long phaseId){
+        if (phaseId == null || this.phases == null || this.phases.isEmpty()) return false;
+
+        return this.phases.removeIf(phase -> {
+            if(phaseId.equals(phase.getId())){
+                phase.setStatus(null);
+                return true;
+            }
+            return false;
+        });
+    }
+
+
+//    @Transient
+    @JsonProperty("latestPhase")
+    public Phase getLatestPhase() {
+        System.out.println("getLatestPhase called, phases = " + (phases == null ? null : phases.size()));
+        if (phases == null || phases.isEmpty()) return null;
+        return phases.get(0); // first element is latest because of @OrderBy(... DESC)
+    }
 
     @PrePersist
     public void prePersist() {

@@ -2,7 +2,7 @@ package edu.mayo.lt.rtubackend.api.controller;
 
 import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
-import edu.mayo.lt.rtubackend.persistence.jooq.repository.ResponseLetterJOOQRepository;
+import edu.mayo.lt.rtubackend.persistence.jooq.repository.ResponseLetterJooqRepository;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.ResponseLetterDto;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service.ResponseLetterService;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
@@ -60,9 +60,9 @@ public class ResponseLetterController {
     }
 
     @PostMapping("/page")
-    public ResponseEntity<PageResponse<ResponseLetterJOOQRepository.ResponseLetterRow>> getPaginatedResponseLetters(
+    public ResponseEntity<PageResponse<ResponseLetterJooqRepository.ResponseLetterRow>> getPaginatedResponseLetters(
             @RequestBody PageRequest pageRequest) {
-        PageResponse<ResponseLetterJOOQRepository.ResponseLetterRow> paginatedResponseLetters = responseLetterService.getPaginatedResponseLetters(
+        PageResponse<ResponseLetterJooqRepository.ResponseLetterRow> paginatedResponseLetters = responseLetterService.getPaginatedResponseLetters(
                 pageRequest.page(),
                 pageRequest.size(),
                 pageRequest.sorts(),

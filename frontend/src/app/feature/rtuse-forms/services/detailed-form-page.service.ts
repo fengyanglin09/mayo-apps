@@ -9,9 +9,15 @@ import {CliaClassificationDefDto} from './detailed-form-page-models/clia-classif
 import {InstrumentClassificationDefDto} from './detailed-form-page-models/instrument-classification-def-dto.model';
 import {ApiClientService} from '../../../core/http/api-client.service';
 import {RtuDetailPageHeaderSectionDto} from './detailed-form-page-models/rut-detail-page-header-section.model';
-import {RtuDetailPageStatusSectionDto} from './detailed-form-page-models/rtu-detail-page-status-section.dto';
+import {
+  RtuDetailPagePhaseHistoryDto,
+  RtuDetailPageStatusSectionDto
+} from './detailed-form-page-models/rtu-detail-page-status-section.dto';
 import {RequestOrigFormDto} from './detailed-form-page-models/request-orig-form-dto.model';
 import {convertDateFields} from '../../../shared';
+import {HttpParams} from '@angular/common/http';
+import {PageResponse} from '../../../shared/models/pageResponse.model';
+import {TimeLineResponse} from '../../../shared/models/timelineEvent.model';
 
 
 @Injectable({
@@ -122,18 +128,35 @@ export class DetailedFormPageService {
   getDetailedFormStatusSectionInfo(formTrackingNumber: string): Observable<RtuDetailPageStatusSectionDto>{
     return this.apiClient.get<RtuDetailPageStatusSectionDto>(`${this.baseUrl}/status-section/${formTrackingNumber}`)
       .pipe(
-        map(data => convertDateFields(data, ['finalDispositionDate','licensingCompletionDate'])
+        map(data =>
+           convertDateFields(data, ['finalDispositionDate','licensingCompletionDate'])
         )
       )
   }
 
   /** Update detailed form status station */
 
-  updateDetailedFormStatusSectionInfo(formTrackingNumber: string, dto: RtuDetailPageStatusSectionDto): Observable<RtuDetailPageStatusSectionDto>{
+  updateDetailedFormStatusSectionInfo( dto: RtuDetailPageStatusSectionDto, formTrackingNumber: string): Observable<RtuDetailPageStatusSectionDto>{
     return this.apiClient.put<RtuDetailPageStatusSectionDto>(`${this.baseUrl}/status-section/${formTrackingNumber}`, dto)
     .pipe(
       map(data => convertDateFields(data, ['finalDispositionDate','licensingCompletionDate']))
     )
+  }
+
+  /**
+   * get all phase history in descending order
+   * */
+
+  getDetailedFormPhaseHistory(trackingNumber: string, offset: number, limit: number): Observable<TimeLineResponse<RtuDetailPagePhaseHistoryDto>>{
+    const params = new HttpParams()
+      .set('trackingNumber', trackingNumber)
+      .set('page', offset.toString())
+      .set('size', limit.toString());
+
+    return this.apiClient.get<TimeLineResponse<RtuDetailPagePhaseHistoryDto>>(
+      `${this.baseUrl}/status-section/phase-history`, {params: params}
+    )
+
   }
 
 }

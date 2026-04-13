@@ -1,0 +1,52 @@
+<p-scroller
+  [items]="items"
+  [itemSize]="itemSize"
+  [showLoader]="true"
+  [loading]="loading"
+  [lazy]="true"
+  (onLazyLoad)="onLazyLoad($event)"
+  styleClass="timeline-scroller border border-surface rounded-x"
+  [style]="{ width: width, height: scrollerHeight }"
+>
+
+  <ng-template #item let-item let-options="options">
+    <div
+      class="timeline-row"
+      [style.height.px]="itemSize"
+      [ngClass]="{ 'alt-row': options.odd }"
+    >
+      <div class="timeline-date">
+        @if (item) {
+          {{ item.eventTime | date: dateFormat }}
+        } @else {
+          <p-skeleton width="8rem" height="1rem"></p-skeleton>
+        }
+      </div>
+
+      <div class="timeline-axis">
+        <span class="timeline-marker"></span>
+        @if (options.index < totalCount - 1) {
+          <span class="timeline-line"></span>
+        }
+      </div>
+
+      <div class="timeline-card">
+        @if (item) {
+          <div class="timeline-title">{{ item.title }}</div>
+          <div class="timeline-desc">{{ item.description || emptyDescription }}</div>
+
+          @if (item.user) {
+            <div class="timeline-meta">User: {{ item.user }}</div>
+          }
+        } @else {
+          <div class="space-y-2">
+            <p-skeleton width="10rem" height="1rem"></p-skeleton>
+            <p-skeleton width="100%" height="0.9rem"></p-skeleton>
+            <p-skeleton width="6rem" height="0.9rem"></p-skeleton>
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+
+</p-scroller>

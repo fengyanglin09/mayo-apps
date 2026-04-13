@@ -3,7 +3,7 @@ package edu.mayo.lt.rtubackend.api.controller;
 
 import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
-import edu.mayo.lt.rtubackend.persistence.jooq.repository.FormViewRepository;
+import edu.mayo.lt.rtubackend.persistence.jooq.repository.FormViewJooqRepository;
 import edu.mayo.lt.rtubackend.persistence.jooq.service.FormViewService;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.application.appUser.model.UserEntity;
 import lombok.RequiredArgsConstructor;
@@ -21,10 +21,10 @@ public class FormViewController {
 
 
     @PostMapping("/page")
-    public ResponseEntity<PageResponse<FormViewRepository.FormViewRow>> getPaginatedFormViews(
+    public ResponseEntity<PageResponse<FormViewJooqRepository.FormViewRow>> getPaginatedFormViews(
             @RequestBody PageRequest request
     ) {
-        PageResponse<FormViewRepository.FormViewRow> paginatedForms = formViewService.getPaginatedForms(
+        PageResponse<FormViewJooqRepository.FormViewRow> paginatedForms = formViewService.getPaginatedForms(
                 request.page(),
                 request.size(),
                 request.sorts(),
@@ -38,12 +38,12 @@ public class FormViewController {
     }
 
     @PostMapping("/regulatory-assigned")
-    public ResponseEntity<List<FormViewRepository.FormViewRow>> getAllFormsWithRegulatoryAssigned() {
+    public ResponseEntity<List<FormViewJooqRepository.FormViewRow>> getAllFormsWithRegulatoryAssigned() {
         return ResponseEntity.ok(formViewService.getAllFormsWithRegulatoryAssigned());
     }
 
     @PostMapping("/by-user-type-monitor-app")
-    public ResponseEntity<List<FormViewRepository.FormViewRow>> getAllFormsByCurrentUserAndTypeWithMonitorApp(
+    public ResponseEntity<List<FormViewJooqRepository.FormViewRow>> getAllFormsByCurrentUserAndTypeWithMonitorApp(
             @RequestParam String type,
             UserEntity user
     ) {
@@ -51,7 +51,7 @@ public class FormViewController {
     }
 
     @PostMapping("/by-user-type-phase")
-    public ResponseEntity<List<FormViewRepository.FormViewRow>> getAllFormsByCurrentUserAndTypeAndPhase(
+    public ResponseEntity<List<FormViewJooqRepository.FormViewRow>> getAllFormsByCurrentUserAndTypeAndPhase(
             @RequestParam String type,
             @RequestParam String phase,
             UserEntity user

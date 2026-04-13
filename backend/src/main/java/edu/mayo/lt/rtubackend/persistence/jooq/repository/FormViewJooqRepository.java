@@ -8,7 +8,6 @@ import edu.mayo.lt.rtubackend.persistence.jooq.util.JooqSortUtils;
 import lombok.RequiredArgsConstructor;
 import org.jooq.*;
 import org.jooq.Record;
-import org.jooq.impl.DSL;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
@@ -22,7 +21,7 @@ import static org.jooq.impl.DSL.*;
 
 @Repository
 @RequiredArgsConstructor
-public class FormViewRepository {
+public class FormViewJooqRepository {
 
     private final DSLContext dslContext;
 
@@ -77,7 +76,7 @@ public class FormViewRepository {
                 .from(FORM_VIEW)
                 .where(FORM_VIEW.REGULATORYASSIGNED.eq(true))
                 .orderBy(FORM_VIEW.PROPSUBDT.desc())
-                .fetch(FormViewRepository::mapRecordToFormViewRow);
+                .fetch(FormViewJooqRepository::mapRecordToFormViewRow);
     }
 
     /**
@@ -102,7 +101,7 @@ public class FormViewRepository {
                                 .and(FORM_VIEW.MONITORAPP.eq(true))
                 )
                 .orderBy(FORM_VIEW.PROPSUBDT.desc())
-                .fetch(FormViewRepository::mapRecordToFormViewRow);
+                .fetch(FormViewJooqRepository::mapRecordToFormViewRow);
     }
 
     /**
@@ -128,7 +127,7 @@ public class FormViewRepository {
                                 )
                 )
                 .orderBy(FORM_VIEW.PROPSUBDT.desc())
-                .fetch(FormViewRepository::mapRecordToFormViewRow);
+                .fetch(FormViewJooqRepository::mapRecordToFormViewRow);
     }
 
     /**
@@ -146,8 +145,13 @@ public class FormViewRepository {
                 .from(FORM_VIEW)
                 .where(FORM_VIEW.PHASE.eq(phase).and(FORM_VIEW.TYPE.eq(type)))
                 .orderBy(FORM_VIEW.PROPSUBDT.desc())
-                .fetch(FormViewRepository::mapRecordToFormViewRow);
+                .fetch(FormViewJooqRepository::mapRecordToFormViewRow);
     }
+
+    /**
+     * paginated method
+     *
+     * */
 
     public PageResponse<FormViewRow> findPaginatedForms(
             int page,
@@ -232,7 +236,7 @@ public class FormViewRepository {
                 .selectFrom(numbered)
                 .where(RN.between(fromRn, toRn))
                 .orderBy(RN.asc())
-                .fetch(FormViewRepository::mapRecordToFormViewRow);
+                .fetch(FormViewJooqRepository::mapRecordToFormViewRow);
 
         return PageResponse.of(items, page, size, totalItems);
     }

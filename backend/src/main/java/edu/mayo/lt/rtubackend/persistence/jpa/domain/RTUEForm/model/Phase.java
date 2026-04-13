@@ -20,7 +20,7 @@ public class Phase {
 
     // Phase owns the relationship to Status. Use OneToOne with a unique FK so a Status maps to a single Phase.
     @JsonBackReference(value = "phase-status")
-    @OneToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "statusId", unique = true)
     private Status status;
 

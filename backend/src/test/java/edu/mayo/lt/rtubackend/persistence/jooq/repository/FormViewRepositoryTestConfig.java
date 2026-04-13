@@ -11,7 +11,7 @@ import org.springframework.integration.config.EnableIntegration;
 @EnableIntegration
 @EnableConfigurationProperties(SftpProps.class)
 @Import({
-        FormViewRepository.class
+        FormViewJooqRepository.class
 })
 public class FormViewRepositoryTestConfig {
 }

@@ -6,7 +6,8 @@ import {
   GraphUserService,
   LoadingSignal,
   ReactiveFormFieldConfig,
-  ReactiveFormSectionConfig, setFieldOptions
+  ReactiveFormSectionConfig,
+  setFieldOptions
 } from '../../../../shared';
 import {ActivatedRoute, Router} from '@angular/router';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
@@ -20,6 +21,8 @@ import {JsonPipe, NgClass} from '@angular/common';
 import {catchError, filter, map, of, Subject, switchMap} from 'rxjs';
 import {GraphUserDto} from '../../../../shared/models/appUser.model';
 import {Textarea} from 'primeng/textarea';
+import {TimelineEvent, TimelineLazyEvent} from '../../../../shared/models/timelineEvent.model';
+import {VirtualScrollTimeline} from '../../../../shared/ui/virtual-scroll-timeline/virtual-scroll-timeline';
 
 
 @UntilDestroy()
@@ -35,7 +38,8 @@ import {Textarea} from 'primeng/textarea';
     ReactiveFormsModule,
     NgClass,
     Textarea,
-    JsonPipe
+    JsonPipe,
+    VirtualScrollTimeline,
   ],
   templateUrl: './form-detail-status-change.html',
   styleUrl: './form-detail-status-change.css',
@@ -110,23 +114,34 @@ export class FormDetailStatusChange implements OnInit {
   ]
 
   fields: ReactiveFormFieldConfig[] = [
-    {type: 'select', label: 'RTU Phase', name: 'rtuPhase', sectionKey: 'phase-details', options:[]},
+    {type: 'select', label: 'RTU Phase', name: 'rtuPhaseId', sectionKey: 'phase-details', options:[]},
     {type: 'text', label: 'Other Active Phase', name: 'phaseDesc', sectionKey: 'phase-details'},
     {type: 'calendar', label: 'Final Disposition Date', name: 'finalDispositionDate', sectionKey: 'phase-details'},
     {type: 'calendar', label: 'Licensing Completion Date', name: 'licensingCompletionDate', sectionKey: 'phase-details'},
     {type: 'text', label: 'Licensing Manager (LANID)', trackReturnKey: true, name: 'licensingManagerLanId', sectionKey: 'licensing-mgr'},
-    {type: 'text', label: 'Name', name: 'licensingManagerName', sectionKey: 'licensing-mgr'},
-    {type: 'text', label: 'Phone', name: 'licensingManagerPhone', sectionKey: 'licensing-mgr'},
-    {type: 'text', label: 'Email', name: 'licensingManagerEmail', sectionKey: 'licensing-mgr'},
+    {type: 'text', label: 'Name', name: 'licensingManagerName', readonly: true, sectionKey: 'licensing-mgr'},
+    {type: 'text', label: 'Phone', name: 'licensingManagerPhone', readonly: true, sectionKey: 'licensing-mgr'},
+    {type: 'text', label: 'Email', name: 'licensingManagerEmail', readonly: true, sectionKey: 'licensing-mgr'},
     {type: 'text', label: '2nd Licensing Manager (LANID)',  trackReturnKey: true, name: 'secondLicensingManagerLanId', sectionKey: 'licensing-mgr-sec'},
-    {type: 'text', label: 'Name', name: 'secondLicensingManagerName', sectionKey: 'licensing-mgr-sec'},
-    {type: 'text', label: 'Phone', name: 'secondLicensingManagerPhone', sectionKey: 'licensing-mgr-sec'},
-    {type: 'text', label: 'Email', name: 'secondLicensingManagerEmail', sectionKey: 'licensing-mgr-sec'},
+    {type: 'text', label: 'Name', name: 'secondLicensingManagerName', readonly: true, sectionKey: 'licensing-mgr-sec'},
+    {type: 'text', label: 'Phone', name: 'secondLicensingManagerPhone', readonly: true, sectionKey: 'licensing-mgr-sec'},
+    {type: 'text', label: 'Email', name: 'secondLicensingManagerEmail', readonly: true, sectionKey: 'licensing-mgr-sec'},
     {type: 'textarea', label: '', name: 'statusNote', sectionKey: 'status-note'},
     {type: 'textarea', label: '', name: 'relatedSearch', sectionKey: 'related-searches'},
   ]
 
   groupedFields: Record<string, ReactiveFormFieldConfig[]> = {};
+
+
+  //-------------------for phase history
+  phaseItemSize = 130;
+  phaseItemVisibleCount = 6;
+  phaseItemTotalCount = 0;
+  phaseItems: (TimelineEvent | null)[] = [];
+  phaseItemLazyLoading = false;
+
+  showPhaseTimeline= true;
+
 
   constructor(
     private fb: FormBuilder,
@@ -149,6 +164,7 @@ export class FormDetailStatusChange implements OnInit {
             this.trackId = params.get('trackId');
             if (this.trackId) {
               this.loadFormData();
+              // this.loadPhaseHistoryData(0, this.phaseItemVisibleCount);
             }
           }
           if (params.has('type')) {
@@ -158,10 +174,15 @@ export class FormDetailStatusChange implements OnInit {
         });
     });
 
-
+    //allow search for users by lanid
     this.enterKeyUserSearchHandler$.pipe(
       untilDestroyed(this),
     ).subscribe();
+
+
+    //init the virtual scroll
+
+
 
   }
 
@@ -189,13 +210,13 @@ export class FormDetailStatusChange implements OnInit {
 
         //init the rtu form phase options
 
-        setFieldOptions(this.fields, 'rtuPhase', data?.rtuPhaseOptions?.map(o => ({value: o.id, label: o.phaseName})) ?? []);
+        setFieldOptions(this.fields, 'rtuPhaseId', data?.rtuPhaseOptions?.map(o => ({value: o.id!, label: o.phaseName!})) ?? []);
 
-        const {rtuPhase, ...rest} = data;
+        // const {rtuPhase, ...rest} = data;
 
-        this.form.patchValue(rest, {emitEvent: false});
+        this.form.patchValue(data, {emitEvent: false});
 
-        this.form.patchValue({ rtuPhase: {value: rtuPhase?.id ?? null, label: rtuPhase?.phaseName ?? null}}, { emitEvent: false });
+        //this.form.patchValue({ rtuPhase: {value: rtuPhase?.id ?? null, label: rtuPhase?.phaseName ?? null}}, { emitEvent: false });
 
         },
         error => {
@@ -221,23 +242,102 @@ export class FormDetailStatusChange implements OnInit {
 
       this.loading.show();
 
-      // this.detailedFormPageService.updateDetailedFormHeaderSectionInfo(this.form.getRawValue(), this.trackId!)
-      //   .pipe(
-      //     take(1),
-      //     finalize(() => this.loading.hide())
-      //   )
-      //   .subscribe(data => {
-      //
-      //       this.originalFormValue = structuredClone(data);
-      //       this.toggleEdit();
-      //     },
-      //     error => {
-      //       this.toggleEdit();
-      //     }
-      //   )
-      //
-      // // this.toggleEdit();
+
+      this.detailedFormPageService.updateDetailedFormStatusSectionInfo(this.form.getRawValue(), this.trackId!)
+        .pipe(
+          take(1),
+          finalize(() => this.loading.hide())
+        )
+        .subscribe(data => {
+
+            this.originalFormValue = structuredClone(data);
+            this.toggleEdit();
+            this.refreshPhaseTimeline();
+          },
+          error => {
+            this.toggleEdit();
+          }
+        )
+
+      // this.toggleEdit();
     }
   }
 
+
+  phaseItemOnLazyLoad(event: TimelineLazyEvent){
+
+    this.loadPhaseHistoryData(event.first!, event.count!);
+  }
+
+
+  private loadPhaseHistoryData(offset: number, limit: number) {
+
+    this.phaseItemLazyLoading = true;
+
+    this.changeRF.markForCheck();
+
+    // const page = Math.floor(offset / limit);
+    //
+    // const size = limit;
+
+    this.detailedFormPageService.getDetailedFormPhaseHistory(this.trackId!,offset, limit)
+      .pipe(take(1),
+        finalize(() => {
+          this.phaseItemLazyLoading = false;
+          this.changeRF.markForCheck();
+        })
+
+      )
+      .subscribe(data => {
+        // console.log(data);
+
+        //   console.log('totalItems =', data.meta?.totalItems);
+        //   console.log('items.length =', data.items?.length);
+        //   console.log('phaseItems.length before init =', this.phaseItems.length);
+        //
+        if(!this.phaseItemTotalCount || this.phaseItems.length !== data.meta.totalItemCount){
+          this.phaseItemTotalCount = data.meta.totalItemCount;
+          this.phaseItems = Array.from({length: data.meta.totalItemCount}, ()=> null);
+        }
+        //
+        //   console.log('phaseItems.length after init =', this.phaseItems.length);
+        //
+        const updated = [...this.phaseItems];
+        //
+        const timelineEventDtos = data.rawItems.map(item => ({
+          id: item.id,
+          title: item.phaseName,
+          description: item.phaseDesc,
+          eventTime: item.updtTime,
+          user: item.updtUser
+        } as TimelineEvent) );
+        //
+        for (let i = 0; i < timelineEventDtos.length; ++i) {
+          updated[offset + i] = timelineEventDtos[i];
+        }
+
+        this.phaseItems = updated;
+
+        this.changeRF.detectChanges();
+      },
+      error => {
+
+        this.changeRF.markForCheck();
+
+      }
+      )
+  }
+
+  private refreshPhaseTimeline(): void {
+
+    this.showPhaseTimeline = false;
+    this.phaseItemTotalCount = 0;
+    this.phaseItems = [];
+    this.phaseItemLazyLoading = false;
+
+    queueMicrotask(() => {
+      this.showPhaseTimeline = true;
+    })
+
+  }
 }

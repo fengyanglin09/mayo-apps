@@ -1,10 +1,9 @@
 package edu.mayo.lt.rtubackend.api.dto;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 public record RtuDetailPageStatusSectionDto(
-        RtuPhaseOptionDto rtuPhase,
+        Long rtuPhaseId,
         List<RtuPhaseOptionDto> rtuPhaseOptions,
         String phaseDesc, // Other Active Phase
         String finalDispositionDate,

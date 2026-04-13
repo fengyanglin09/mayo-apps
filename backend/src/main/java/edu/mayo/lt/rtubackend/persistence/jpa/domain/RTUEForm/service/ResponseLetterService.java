@@ -3,7 +3,7 @@ package edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.service;
 
 import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
-import edu.mayo.lt.rtubackend.persistence.jooq.repository.ResponseLetterJOOQRepository;
+import edu.mayo.lt.rtubackend.persistence.jooq.repository.ResponseLetterJooqRepository;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.dto.ResponseLetterDto;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.model.ResponseLetter;
 import edu.mayo.lt.rtubackend.persistence.jpa.domain.RTUEForm.repository.ResponseLetterRepository;
@@ -20,7 +20,7 @@ import java.util.List;
 public class ResponseLetterService {
 
     private final ResponseLetterRepository responseLetterRepository;
-    private final ResponseLetterJOOQRepository responseLetterJOOQRepository;
+    private final ResponseLetterJooqRepository responseLetterJOOQRepository;
 
 
     @Transactional(readOnly = true)
@@ -81,7 +81,7 @@ public class ResponseLetterService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<ResponseLetterJOOQRepository.ResponseLetterRow> getPaginatedResponseLetters(
+    public PageResponse<ResponseLetterJooqRepository.ResponseLetterRow> getPaginatedResponseLetters(
             int page,
             int size,
             List<PageRequest.Sort> sorts,

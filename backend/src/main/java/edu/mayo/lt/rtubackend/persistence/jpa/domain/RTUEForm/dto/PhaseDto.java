@@ -14,8 +14,8 @@ import java.time.Instant;
 @Value
 public class PhaseDto implements Serializable {
     Long id;
-    StatusDto statusid;
-    PhaseDefDto phaseDefid;
+    StatusDto status;
+    PhaseDefDto phaseDef;
     @NotNull
     @Size(max = 30)
     String updtUser;

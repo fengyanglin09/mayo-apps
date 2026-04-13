@@ -3,7 +3,7 @@ package edu.mayo.lt.rtubackend.persistence.jooq.service;
 
 import edu.mayo.lt.rtubackend.common.model.PageRequest;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
-import edu.mayo.lt.rtubackend.persistence.jooq.repository.FormViewRepository;
+import edu.mayo.lt.rtubackend.persistence.jooq.repository.FormViewJooqRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -27,30 +27,30 @@ public class FormViewService {
 //    public static final String RTU_FORM = "RTU";
 //    public static final String PRELIM_FORM = "prelim";
 
-    private final FormViewRepository formViewRepository;
+    private final FormViewJooqRepository formViewJooqRepository;
 
 
 
-    public PageResponse<FormViewRepository.FormViewRow> getPaginatedForms(
+    public PageResponse<FormViewJooqRepository.FormViewRow> getPaginatedForms(
             int page,
             int size,
             List<PageRequest.Sort> sorts,
             List<PageRequest.Filter> filters
     ) {
-        return formViewRepository.findPaginatedForms(page, size, sorts, filters);
+        return formViewJooqRepository.findPaginatedForms(page, size, sorts, filters);
     }
 
 
-    public List<FormViewRepository.FormViewRow> getAllFormsWithRegulatoryAssigned() {
-        return formViewRepository.findAllFormsWithRegulatoryAssigned();
+    public List<FormViewJooqRepository.FormViewRow> getAllFormsWithRegulatoryAssigned() {
+        return formViewJooqRepository.findAllFormsWithRegulatoryAssigned();
     }
 
-    public List<FormViewRepository.FormViewRow> getAllFormsByCurrentUserAndTypeWithMonitorApp(String lanId, String type) {
-        return formViewRepository.findAllFormsByCurrentUserAndTypeWithMonitorApp(lanId, type);
+    public List<FormViewJooqRepository.FormViewRow> getAllFormsByCurrentUserAndTypeWithMonitorApp(String lanId, String type) {
+        return formViewJooqRepository.findAllFormsByCurrentUserAndTypeWithMonitorApp(lanId, type);
     }
 
-    public List<FormViewRepository.FormViewRow> getAllFormsByCurrentUserAndTypeAndPhase(String lanId, String type, String phase) {
-        return formViewRepository.findAllFormsByCurrentUserAndTypeAndPhase(lanId, type, phase);
+    public List<FormViewJooqRepository.FormViewRow> getAllFormsByCurrentUserAndTypeAndPhase(String lanId, String type, String phase) {
+        return formViewJooqRepository.findAllFormsByCurrentUserAndTypeAndPhase(lanId, type, phase);
     }
 
 }

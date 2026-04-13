@@ -1,5 +1,5 @@
 export interface RtuDetailPageStatusSectionDto {
-  rtuPhase?: RtuPhaseOptionDto;
+  rtuPhaseId?: number;
   rtuPhaseOptions?: RtuPhaseOptionDto[];
   phaseDesc?: string; // Other Active Phase
   finalDispositionDate?: Date;
@@ -19,6 +19,15 @@ export interface RtuDetailPageStatusSectionDto {
 }
 
 export interface RtuPhaseOptionDto {
-  id: number;
-  phaseName: string;
+  id?: number;
+  phaseName?: string;
+}
+
+export interface RtuDetailPagePhaseHistoryDto {
+  id?: number;
+  statusId?: number;
+  phaseName?: string;
+  updtUser?: string;
+  updtTime?: string;
+  phaseDesc?: string;
 }

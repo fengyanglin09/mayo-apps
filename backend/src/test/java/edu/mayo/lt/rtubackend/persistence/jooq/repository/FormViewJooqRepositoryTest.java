@@ -18,10 +18,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(classes = FormViewRepositoryTestConfig.class)
 @ActiveProfiles("test") // or whatever profile points to your real DB
 @Disabled("Manual integration test against real database")
-class FormViewRepositoryTest {
+class FormViewJooqRepositoryTest {
 
     @Autowired
-    private FormViewRepository repository;
+    private FormViewJooqRepository repository;
 
     @Test
     void findPaginatedForms_realDatabase_smokeTest() {
@@ -35,7 +35,7 @@ class FormViewRepositoryTest {
                 new PageRequest.Sort("priorityId", PageRequest.Sort.SortOrder.ASC)
         );
 
-        PageResponse<FormViewRepository.FormViewRow> page =
+        PageResponse<FormViewJooqRepository.FormViewRow> page =
                 repository.findPaginatedForms(0, 10, sorts, filters);
 
         // ---- Assertions (keep these light & safe) ----

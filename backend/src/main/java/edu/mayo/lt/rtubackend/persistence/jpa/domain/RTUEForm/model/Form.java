@@ -202,7 +202,6 @@ public class Form {
     }
 
 
-
     @OneToMany
     private Set<GeneratedResponseLetter> generatedResponseLetters = new LinkedHashSet<>();
 

@@ -11,20 +11,18 @@ import org.jooq.Record;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
 import static edu.mayo.lt.generated.jooq.Tables.RESPONSELETTER;
-import static edu.mayo.lt.generated.jooq.tables.FormView.FORM_VIEW;
 import static org.jooq.impl.DSL.*;
 
 
 @Repository
 @RequiredArgsConstructor
-public class ResponseLetterJOOQRepository {
+public class ResponseLetterJooqRepository {
 
     private final DSLContext dslContext;
 
@@ -112,7 +110,7 @@ public class ResponseLetterJOOQRepository {
                 .selectFrom(numbered)
                 .where(RN.between(fromRn, toRn))
                 .orderBy(RN.asc())
-                .fetch(ResponseLetterJOOQRepository::mapToResponseLetterRow);
+                .fetch(ResponseLetterJooqRepository::mapToResponseLetterRow);
 
         return PageResponse.of(items, page, size, totalItems);
 
