@@ -69,7 +69,12 @@ public class SecurityConfig {
                 )
                 .oauth2Login(oauth -> oauth
                         .loginPage("/appAuthenticate")//this prevents default login page showing up
-                        .successHandler(oAuth2LoginSuccessHandler))
+                        .successHandler(oAuth2LoginSuccessHandler)
+                        .failureHandler((request, response, exception) -> {
+                            exception.printStackTrace(response.getWriter());
+                            response.sendRedirect("/error");
+                        })
+                )
                 .formLogin(AbstractHttpConfigurer::disable) // Disable form login
                 .logout(logout -> logout
                         .logoutSuccessUrl("/") //specifies where the user is redirected after a successful logout (e.g., /).

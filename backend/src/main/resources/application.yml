@@ -18,6 +18,8 @@ logging:
     org.hibernate.SQL_SLOW: WARN
     org.springframework.orm.jpa: WARN
     org.springframework.security: WARN
+    org.springframework.security.oauth2: TRACE
+    org.springframework.web.client: TRACE
     org.springframework.security.web: WARN
     org.springframework.security.web.FilterChainProxy: DEBUG
     # DispatcherServlet at DEBUG can be noisy; keep for diagnostics but consider switching to WARN
