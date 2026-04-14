@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.config.configController;
 
 
+import edu.mayo.lt.rtubackend.config.appProp.AppInfoProps;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

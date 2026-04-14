@@ -1,7 +1,10 @@
 package edu.mayo.lt.rtubackend.exception;
 
+import edu.mayo.lt.rtubackend.integration.mail.EmailComposeService;
+import edu.mayo.lt.rtubackend.integration.mail.EmailSenderService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -17,10 +20,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 @RestControllerAdvice
 @Slf4j
+@RequiredArgsConstructor
 public class GlobalExceptionHandler {
 
     /**
@@ -32,6 +37,10 @@ public class GlobalExceptionHandler {
      * This is useful for debugging and tracing the lifecycle of a request across your entire system.
      *
      */
+
+    private final EmailSenderService emailSenderService;
+    private final EmailComposeService emailComposeService;
+
     private String traceId() {
         // Use whatever your logging setup uses, e.g. "traceId" in MDC
         return MDC.get("traceId");
@@ -94,8 +103,8 @@ public class GlobalExceptionHandler {
      * Date/time parsing errors returned as 400 Bad Request with the parse error message.
      * We treat these as client errors (invalid input) rather than internal server errors.
      */
-    @ExceptionHandler(java.time.format.DateTimeParseException.class)
-    public ResponseEntity<ApiError> handleDateTimeParse(java.time.format.DateTimeParseException ex, HttpServletRequest req) {
+    @ExceptionHandler(DateTimeParseException.class)
+    public ResponseEntity<ApiError> handleDateTimeParse(DateTimeParseException ex, HttpServletRequest req) {
         // Log at debug so we still capture full stacktrace in logs for diagnosis
         log.debug("DateTime parse failed for request {}: {}", req.getRequestURI(), ex.getMessage(), ex);
         String msg = "Invalid date/time format: " + ex.getMessage();
@@ -110,6 +119,25 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleErrorResponseException(ErrorResponseException ex, HttpServletRequest req) {
         HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
         String message = safeMessage(ex);
+        return build(status, message, req, null);
+    }
+
+    /**
+     * if file processing exceptions are caught
+     * */
+    @ExceptionHandler(SftpProcessingException.class)
+    public ResponseEntity<ApiError> handleSftpProcessingException(SftpProcessingException ex, HttpServletRequest req) {
+
+        String subject = "SftpProcessingException occurred";
+        String body = this.emailComposeService.buildEmailBody(ex, req);
+
+        this.emailSenderService.sendExceptionAlertEmail(subject, body);
+
+
+
+        ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Error processing SFTP file: " + ex.getMessage());
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+        String message = ex.getMessage();
         return build(status, message, req, null);
     }
 

@@ -1,4 +1,4 @@
-package edu.mayo.lt.rtubackend.config.configController;
+package edu.mayo.lt.rtubackend.config.appProp;
 
 
 import org.springframework.boot.context.properties.ConfigurationProperties;

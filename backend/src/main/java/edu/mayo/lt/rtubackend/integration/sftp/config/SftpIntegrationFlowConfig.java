@@ -1,6 +1,7 @@
 package edu.mayo.lt.rtubackend.integration.sftp.config;
 
 
+import edu.mayo.lt.rtubackend.exception.SftpProcessingException;
 import edu.mayo.lt.rtubackend.integration.sftp.persistence.InboundFileService;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpFileProcessor;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpOps;
@@ -35,6 +36,7 @@ public class SftpIntegrationFlowConfig {
                         c -> c
                                 .id("sftpInboundPoller")
                                 .autoStartup(props.poll().autoStartup())
+//                                .autoStartup(true)
                                 .poller(Pollers.fixedDelay(props.poll().fixedDelay() )
                                 .maxMessagesPerPoll(props.poll().maxFilesPerPoll())) // supplier returns a list; we will split it
                 )
@@ -105,6 +107,8 @@ public class SftpIntegrationFlowConfig {
                     } catch (Exception ex) {
 
                         // Best effort: move remote to error
+                        log.error("Error processing {} {} {}", processingDir, processingName, processingPath, ex);
+
                         try {
                             sftpOps.moveRemote(processingPath, errorDir + "/" + processingName);
                         } catch (Exception moveEx) {
@@ -115,7 +119,7 @@ public class SftpIntegrationFlowConfig {
                         inboundFileService.markFailed(processingName, truncate(ex.toString(), 4000));
 
 
-                        throw new RuntimeException("Failed processing inbound file=" + fileName +
+                        throw new SftpProcessingException("Failed processing inbound file=" + fileName +
                                 " processingName=" + processingName, ex);
 
                     } finally {

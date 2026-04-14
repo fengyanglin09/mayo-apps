@@ -30,6 +30,8 @@ Remote (SFTP server – Cleo)
 
 - error folder: /cleo/rtu/error
 
+- processing folder: /cleo/rtu/processing
+
 Example files that appear on SFTP:
 
 - /cleo/rtu/inbound/RTU_2026-01-24_070000.csv

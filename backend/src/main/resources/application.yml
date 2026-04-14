@@ -5,6 +5,10 @@ app:
     appVersion: 3.0.0
     appEnvironment: ${TOMCATENV:DEV}
 
+  mail-info:
+    from: ${MAIL_FROM:no-reply@mayo.edu}
+    alert-to: ${MAIL_ALERT_TO:lin.pengpeng@mayo.edu}
+
 logging:
   # Set a safe, moderate global level. Change to WARN if you prefer less verbosity.
   level:
@@ -91,6 +95,23 @@ spring:
     change-log: classpath:db/changelog/db.changelog-master.xml
     enabled: false
 
+#this is for mail setup
+
+  mail:
+    host: smtprelay.mayo.edu
+    port: 25
+#    username: ${MAIL_USERNAME}
+#    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
   profiles:
     active: ${TOMCATENV:DEV}
 
@@ -157,7 +178,7 @@ app:
     poll:
       fixedDelay: 5m   # ms
       maxFilesPerPoll: 5
-      autoStartup: true  # set to false for tests, true for production
+      autoStartup: false  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10
@@ -168,6 +189,7 @@ logging:
   level:
     ROOT: INFO
     edu.mayo.lt: INFO
+    edu.mayo.lt.rtubackend.integration.sftp: INFO
 
 ---
 spring:
@@ -223,16 +245,16 @@ app:
     # privateKey: classpath:/keys/id_rsa
     # privateKeyPassphrase: ""
     remote:
-      inboundDir: /Development/inbound
-      archiveDir: /Development/archive
-      errorDir: /Development/error
-      processingDir: /Development/processing
+      inboundDir: /Integration/inbound
+      archiveDir: /Integration/archive
+      errorDir: /Integration/error
+      processingDir: /Integration/processing
     local:
       workDir: ./sftpLocal/temp
     poll:
       fixedDelay: 5m   # mins
       maxFilesPerPoll: 5
-      autoStartup: true  # set to false for tests, true for production
+      autoStartup: false  # set to false for tests, true for production
     concurrency:
       corePoolSize: 5
       maxPoolSize: 10
