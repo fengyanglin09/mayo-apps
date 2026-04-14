@@ -24,6 +24,8 @@ import java.util.Set;
 
 
     /**
+     * tokenClient is responsible for exchanging the authorization code for an access token during the OAuth2 login flow.
+     *
      * Force Spring Security's OAuth authorization-code token exchange
      * to use JDK HttpClient instead of the default Netty-based path.
      * this is important because the midware container sometimes does not support reactive netty
@@ -65,6 +67,9 @@ public class OAuth2TokenClientConfig {
         return client;
     }
 
+    /**
+     * this is a customized converter for the access token to pojo
+     * */
     static final class NonNullAdditionalParametersTokenResponseConverter
             implements Converter<Map<String, Object>, OAuth2AccessTokenResponse> {
 
