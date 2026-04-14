@@ -11,6 +11,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.oauth2.client.endpoint.OAuth2AccessTokenResponseClient;
+import org.springframework.security.oauth2.client.endpoint.OAuth2AuthorizationCodeGrantRequest;
 import org.springframework.security.web.SecurityFilterChain;
 
 import static org.springframework.security.config.Customizer.withDefaults;
@@ -42,7 +44,11 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    public SecurityFilterChain web(HttpSecurity http) throws Exception {
+    public SecurityFilterChain web(
+            HttpSecurity http,
+            OAuth2AccessTokenResponseClient<OAuth2AuthorizationCodeGrantRequest> accessTokenResponseClient
+
+    ) throws Exception {
 
 //        http.securityMatcher(); // to limit security filter to specific request patterns if needed
 
@@ -80,6 +86,9 @@ public class SecurityConfig {
                             log.error("OAuth login failed", exception);
                             response.sendRedirect("/appError");
                         })
+                        .tokenEndpoint(token -> token
+                                .accessTokenResponseClient(accessTokenResponseClient)
+                        )
                 )
                 .formLogin(AbstractHttpConfigurer::disable) // Disable form login
                 .logout(logout -> logout

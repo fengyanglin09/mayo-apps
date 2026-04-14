@@ -12,10 +12,16 @@ import java.time.Duration;
 @Configuration
 public class WebClientConfig {
 
-    // Provide an explicit WebClient.Builder bean so IDEs and static analysis
-    // can see a builder bean for autowiring (Spring Boot also auto-configures
-    // one at runtime). This is harmless and lets you customize the builder
-    // globally if needed.
+    /**
+     *     // Provide an explicit WebClient.Builder bean so IDEs and static analysis
+     *     // can see a builder bean for autowiring (Spring Boot also auto-configures
+     *     // one at runtime). This is harmless and lets you customize the builder
+     *     // globally if needed.
+     *
+     *     note: this setup is used when reactive netty is not supported by the container
+     *
+     * */
+
     @Bean
     public WebClient.Builder webClientBuilder() {
         HttpClient jdkHttpClient = HttpClient.newBuilder()
