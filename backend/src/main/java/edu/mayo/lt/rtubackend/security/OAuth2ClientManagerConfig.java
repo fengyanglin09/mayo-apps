@@ -48,18 +48,19 @@ public class OAuth2ClientManagerConfig {
     }
 
 
-    /**
-     * Force Spring Security's OAuth authorization-code token exchange
-     * to use JDK HttpClient instead of the default Netty-based path.
-     */
-    @Bean
-    public OAuth2AccessTokenResponseClient<OAuth2AuthorizationCodeGrantRequest>
-    accessTokenResponseClient() {
-
-        RestClientAuthorizationCodeTokenResponseClient client =
-                new RestClientAuthorizationCodeTokenResponseClient();
-
-        return client;
-    }
+//    /**
+//     * Force Spring Security's OAuth authorization-code token exchange
+//     * to use JDK HttpClient instead of the default Netty-based path.
+//     * this is important because the midware container sometimes does not support reactive netty
+//     */
+//    @Bean
+//    OAuth2AccessTokenResponseClient<OAuth2AuthorizationCodeGrantRequest> accessTokenResponseClient() {
+//        RestClientAuthorizationCodeTokenResponseClient client =
+//                new RestClientAuthorizationCodeTokenResponseClient();
+//
+//        client.setRestClient(customRestClient());
+//
+//        return client;
+//    }
 
 }
