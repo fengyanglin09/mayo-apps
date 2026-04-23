@@ -1,5 +1,299 @@
-<p>form-detail-body-section works!</p>
+@if (loading) {
+<p-card>
+  <section>
+    <h3>RTU Form</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">Loading RTU form...</span>
+    </div>
+  </section>
+</p-card>
+} @else if (bodySectionData; as data) {
+<p-card>
+  <div class="body-section-actions">
+    <p-button type="button" label="Edit" severity="info" (onClick)="navigateToEdit()"></p-button>
+  </div>
+  <section>
+    <h3>Test Prioritization</h3>
+    <div class="rtu-section">
+      <div><b>Is Prioritized? </b><span class="rtu-value">{{ data.request.prioritization ? 'Yes' : 'No' }}</span></div>
+      @if (data.request.prioritizationDesc) {
+      <div class="full-width"><b>Add'l Prioritization Info: </b><span class="rtu-value">{{ data.request.prioritizationDesc }}</span></div>
+      }
+    </div>
+  </section>
 
-<div class="w-full h-full">
-  <!-- content -->
-</div>
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Test Modifications</h3>
+    <div class="rtu-section">
+      <div><b>Is this a modification to an existing test? </b><span class="rtu-value">{{ data.request.modstoExistingTest ? 'Yes' : 'No' }}</span></div>
+      @if (data.request.modstoExistingTest) {
+        <div><b>Reporting Name of Existing Test: </b><span class="rtu-value">{{ data.request.currentReportingName }}</span></div>
+        <div><b>Test I.D. of Existing Test: </b><span class="rtu-value">{{ data.request.currentTestID }}</span></div>
+        <div><b>Published Name of Existing Test: </b><span class="rtu-value">{{ data.request.currentPublishedName }}</span></div>
+        <div><b>Secondary Test I.D. of Existing Test: </b><span class="rtu-value">{{ data.request.currentSecondTestID }}</span></div>
+        @if (isV1Version(data.form.version)) {
+        <div><b>RTU# for existing test if known: </b><span class="rtu-value">{{ data.request.existingRtuNbr }}</span></div>
+        }
+        <div class="full-width">
+          <b>{{ isV1Version(data.form.version)
+            ? 'Describe the correlated changes to the existing test (ex. Billing, new location, instructions, reagents, etc.): '
+            : 'Describe any additions or changes to the existing test: ' }}</b>
+          <span class="rtu-value">{{ data.request.additionalChanges }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (data.productUse) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Product Details</h3>
+    <div class="rtu-section">
+      <div><b>Product Use: </b><span class="rtu-value">{{ data.productUse }}</span></div>
+      @if (data.form.productUseDesc && data.form.productUseDesc.toUpperCase() !== 'N/A') {
+      <div class="full-width"><b>Describe off-label use: </b><span class="rtu-value">{{ data.form.productUseDesc }}</span></div>
+      }
+    </div>
+  </section>
+  }
+
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Kit or Reagent Inserts</h3>
+    <div class="rtu-section">
+      <div><b>Do you have a kit insert or reagent insert? </b><span class="rtu-value">{{ data.form.haveKit ? 'Yes' : 'No' }}</span></div>
+    </div>
+  </section>
+
+  <p-divider></p-divider>
+
+  <section>
+    <h3>SOP Details</h3>
+    <div class="rtu-section single-column">
+      <div>
+        <b>{{ isV1Version(data.form.version)
+          ? 'Do you have an SOP, design plan, verification plan for this test?'
+          : 'Do you have an SOP, design plan, verification plan or publication for this test?' }}</b>
+        <span class="rtu-value">{{ data.form.haveSop ? 'Yes' : 'No' }}</span>
+      </div>
+    </div>
+  </section>
+
+  @if (data.request.diseaseClinApps) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Disease(s) / Clinical Utility / Applications</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">{{ data.request.diseaseClinApps }}</span>
+    </div>
+  </section>
+  }
+
+  @if (isV1Version(data.form.version) && data.form.analytes) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Analyte(s)(including genes, proteins, drugs, etc. as well as primers, probes, antibodies, etc.)</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">{{ data.form.analytes }}</span>
+    </div>
+  </section>
+  }
+
+  @if (assayTypes.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Assay Type</h3>
+    <div class="rtu-section single-column">
+      <ul class="show-bullets">
+        @for (item of assayTypes; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+  }
+
+  @if (isV1Version(data.form.version) && platformReagents.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Does this test use any of the following reagents or platforms?</h3>
+    <div class="rtu-section single-column">
+      <ul class="show-bullets">
+        @for (item of platformReagents; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+  }
+
+  @if (isEmptyVersion(data.form.version) && data.form.analytes?.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Analyte(s)(including genes, proteins, drugs, etc. as well as primers, probes, antibodies, etc.)</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">{{ data.form.analytes }}</span>
+    </div>
+  </section>
+  }
+
+  @if (data.request.samplePrep) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Sample Prep Methods</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">{{ data.request.samplePrep }}</span>
+    </div>
+  </section>
+  }
+
+  @if (isEmptyVersion(data.form.version)) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Technology Platforms/detection methods</h3>
+    <div class="rtu-section">
+      <div><b>Is Luminex?</b> <span class="rtu-value">{{ data.request.luminexPlatform ? 'Yes' : 'No' }}</span></div>
+      <div class="full-width"><b>Platform Details:</b> <span class="rtu-value">{{ data.request.techPlatform }}</span></div>
+    </div>
+  </section>
+  }
+
+  @if (data.request.interpretations) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Interpretations, Reference Ranges, Algorithms</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">{{ data.request.interpretations }}</span>
+    </div>
+  </section>
+  }
+
+  @if (isEmptyVersion(data.form.version) && plannedUse.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Is this test planned or potentially a..:</h3>
+    <div class="rtu-section single-column">
+      <ul class="show-bullets">
+        @for (item of plannedUse; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+  }
+
+  @if (questions.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Questions</h3>
+    <p-table [value]="questions">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Question</th>
+          <th>Answer</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{ row.question }}</td>
+          <td>{{ row.answer }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+  }
+
+  @if (data.request.pcrBasedTest) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Roche Royalty Checklist</h3>
+    @if (data.rocheRoyaltyChecklist.length) {
+    <p-table [value]="data.rocheRoyaltyChecklist">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Checklist Item</th>
+          <th>Answer</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+        @if (rowIndex === 0 || data.rocheRoyaltyChecklist[rowIndex - 1].category !== row.category) {
+        <tr class="roche-category-row">
+          <td colspan="2"><b>{{ row.category }}</b></td>
+        </tr>
+        }
+        <tr>
+          <td>{{ row.label }}</td>
+          <td>{{ row.answer }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    }
+    <div class="rtu-section royalty-meta">
+      <div><b>Apply Roche Royalty? </b><span class="rtu-value">{{ data.request.applyRocheRoyalty ? 'Yes' : 'No' }}</span></div>
+      <div class="full-width"><b>Roche Royalty Notes: </b><span class="rtu-value">{{ data.request.rocheRoyaltyNotes }}</span></div>
+    </div>
+  </section>
+  }
+
+  @if (designPlans.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Design Plans</h3>
+    <div class="rtu-section single-column design-plan-list">
+      @for (item of designPlans; track item) {
+      <div class="design-plan-row">
+        <div class="design-plan-label">{{ item.question }}</div>
+        <div class="design-plan-answer rtu-value">{{ item.answer }}</div>
+      </div>
+      }
+    </div>
+  </section>
+  }
+
+  @if (attachmentLinks.length) {
+  <p-divider></p-divider>
+
+  <section>
+    <h3>Links</h3>
+    <div class="rtu-section single-column">
+      <ul class="show-bullets">
+        @for (link of attachmentLinks; track link) {
+          <li>
+            @if (isLink(link)) {
+              <a class="rtu-link" [href]="toHref(link)" target="_blank" rel="noopener noreferrer">{{ link }}</a>
+            } @else {
+              <span class="rtu-value">{{ link }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+  }
+</p-card>
+} @else {
+<p-card>
+  <section>
+    <h3>RTU Form</h3>
+    <div class="rtu-section single-column">
+      <span class="rtu-value">RTU form data not found.</span>
+    </div>
+  </section>
+</p-card>
+}

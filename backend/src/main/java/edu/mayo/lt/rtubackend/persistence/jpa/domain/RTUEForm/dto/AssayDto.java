@@ -60,6 +60,38 @@ public class AssayDto implements Serializable {
     @NotNull
     Boolean nextGen;
     Set<RequestDto> requests;
+
+    public static AssayDto fromEntity(Assay entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new AssayDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getCghArray(),
+                entity.getCish(),
+                entity.getDnaSeq(),
+                entity.getElisa(),
+                entity.getEnzymaticAssay(),
+                entity.getFish(),
+                entity.getFlowCytometry(),
+                entity.getGenotyping(),
+                entity.getHplc(),
+                entity.getImmunoassay(),
+                entity.getImmunoFl(),
+                entity.getMassSpec(),
+                entity.getMultiplexSpec(),
+                entity.getPcr(),
+                entity.getOther(),
+                entity.getDescription(),
+                entity.getCulture(),
+                entity.getMlpa(),
+                entity.getNextGen(),
+                null
+        );
+    }
     
     
         public static Assay assayOrigToAssay(AssayOrig assayOrig){

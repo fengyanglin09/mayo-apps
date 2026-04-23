@@ -29,11 +29,11 @@ public class RocheRoyaltyChklist {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "requestid")
-    private Request requestid;
+    private Request request;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "rocheRoyaltyDefid")
-    private RocheRoyaltyDef rocheRoyaltyDefid;
+    private RocheRoyaltyDef rocheRoyaltyDef;
 
     @Lob
     @Column(name = "textValue")

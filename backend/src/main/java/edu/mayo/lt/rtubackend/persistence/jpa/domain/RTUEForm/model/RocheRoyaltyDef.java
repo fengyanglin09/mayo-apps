@@ -58,7 +58,7 @@ public class RocheRoyaltyDef {
     @Column(name = "updt_time", nullable = false)
     private Instant updtTime;
 
-    @OneToMany(mappedBy = "rocheRoyaltyDefid")
+    @OneToMany(mappedBy = "rocheRoyaltyDef")
     private Set<RocheRoyaltyChklist> rocheRoyaltyChklists = new LinkedHashSet<>();
 
     @OneToMany

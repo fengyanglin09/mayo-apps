@@ -1,0 +1,302 @@
+<div class="body-edit-shell">
+  @if (loading) {
+  <section class="body-edit-card">
+    <h2>RTU Form Edit</h2>
+    <p class="body-edit-muted">Loading editable RTU body data...</p>
+  </section>
+  } @else {
+  <form [formGroup]="form" class="body-edit-form">
+    <section class="body-edit-card">
+      <div class="body-edit-header-row">
+        <div class="body-edit-header-title">
+          <h2>RTU Form Edit</h2>
+        </div>
+        <div class="body-edit-actions top-actions">
+          <p-button type="button" label="Cancel" severity="contrast" (onClick)="cancel()"></p-button>
+          <p-button type="button" label="Save" severity="success" [disabled]="form.invalid || saving" (onClick)="submit()"></p-button>
+        </div>
+      </div>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>Special Request</h3>
+      <div class="special-request-row">
+        <span>Special Request?</span>
+        <p-checkbox formControlName="specialRTURequest" [binary]="true"></p-checkbox>
+      </div>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>Test Prioritization</h3>
+      <div class="form-row-grid">
+        <div class="form-row-label">Has this test been prioritized within your division?</div>
+        <div class="form-row-content">
+          <div class="radio-line prioritization-choice-line">
+            <label><input type="radio" formControlName="prioritization" [value]="true"> Yes</label>
+            <label><input type="radio" formControlName="prioritization" [value]="false"> No</label>
+          </div>
+          <div class="body-edit-help-text">
+            If yes, please attach prioritization documents to this request and share any additional information that
+            will help us ensure our resources are allocated appropriately to meet your needs.
+          </div>
+        </div>
+      </div>
+      <div class="form-row-grid">
+        <div class="form-row-label">Add'l Prioritization Info:</div>
+        <div class="form-row-content">
+          <textarea class="prioritization-textarea" pInputTextarea formControlName="prioritizationDesc" rows="3" maxlength="1000"></textarea>
+          <div class="body-edit-help-text">Maximum Characters Allowed: 1000</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>Test Modifications</h3>
+      <div class="radio-line">
+        <span class="field-label">Is this a modification to an existing test?</span>
+        <label><input type="radio" formControlName="modstoExistingTest" [value]="true"> Yes</label>
+        <label><input type="radio" formControlName="modstoExistingTest" [value]="false"> No</label>
+      </div>
+      <div class="two-column-grid">
+        <label>
+          <span class="field-label">Reporting Name of Existing Test</span>
+          <input pInputText formControlName="currentReportingName">
+        </label>
+        <label>
+          <span class="field-label">Test I.D. of Existing Test</span>
+          <input pInputText formControlName="currentTestID">
+        </label>
+        <label>
+          <span class="field-label">Published Name of Existing Test</span>
+          <input pInputText formControlName="currentPublishedName">
+        </label>
+        <label>
+          <span class="field-label">Secondary Test I.D. of Existing Test</span>
+          <input pInputText formControlName="currentSecondTestID">
+        </label>
+        @if (isV1) {
+        <label class="full-width">
+          <span class="field-label">RTU# for existing test if known</span>
+          <input pInputText formControlName="existingRtuNbr">
+        </label>
+        }
+      </div>
+      <label class="textarea-block">
+        <span class="field-label">{{ modificationLabel }}</span>
+        <textarea pInputTextarea formControlName="additionalChanges" rows="4" maxlength="1000"></textarea>
+        <div class="body-edit-help-text">Maximum Characters Allowed: 1000</div>
+      </label>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>Kit or Reagent Inserts</h3>
+      <div class="radio-line compact-radio-line">
+        <span class="field-label">Do you have a kit insert or reagent insert?</span>
+        <label><input type="radio" formControlName="haveKit" [value]="true"> Yes</label>
+        <label><input type="radio" formControlName="haveKit" [value]="false"> No</label>
+      </div>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>SOP Details</h3>
+      <div class="radio-line compact-radio-line">
+        <span class="field-label">{{ sopLabel }}</span>
+        <label><input type="radio" formControlName="haveSop" [value]="true"> Yes</label>
+        <label><input type="radio" formControlName="haveSop" [value]="false"> No</label>
+      </div>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>Disease(s) / Clinical Utility / Applications (Required)</h3>
+      <label class="textarea-block">
+        <textarea pInputTextarea formControlName="diseaseClinApps" rows="3" maxlength="500"></textarea>
+        <div class="body-edit-help-text">Maximum Characters Allowed: 500</div>
+      </label>
+    </section>
+
+    <section class="body-edit-card" formGroupName="assay">
+      <h3>Assay Type (Select all that apply)</h3>
+      <div class="checkbox-grid">
+        @for (item of assayOptions; track item.key) {
+        <label class="checkbox-line">
+          <p-checkbox [formControlName]="item.key" [binary]="true"></p-checkbox>
+          <span>{{ item.label }}</span>
+        </label>
+        }
+        <label class="checkbox-line">
+          <p-checkbox formControlName="other" [binary]="true"></p-checkbox>
+          <span>Other Assay Type</span>
+        </label>
+      </div>
+      <label>
+        <span class="field-label">Other Description</span>
+        <input pInputText formControlName="description">
+      </label>
+    </section>
+
+    <section class="body-edit-card">
+      <h3>Analyte(s)(including genes, proteins, drugs, etc. as well as primers, probes, antibodies, etc.) (Required)</h3>
+      <label class="textarea-block">
+        <textarea pInputTextarea formControlName="analytes" rows="5" maxlength="2500"></textarea>
+        <div class="body-edit-help-text">Maximum Characters Allowed: 2500</div>
+      </label>
+    </section>
+
+    @if (isV1) {
+    <section class="body-edit-card" formGroupName="platform">
+      <h3>Does this test use any of the following reagents or platforms?</h3>
+      <div class="checkbox-grid">
+        @for (item of platformOptions; track item.key) {
+        <label class="checkbox-line">
+          <p-checkbox [formControlName]="item.key" [binary]="true"></p-checkbox>
+          <span>{{ item.label }}</span>
+        </label>
+        }
+      </div>
+    </section>
+    }
+
+    <section class="body-edit-card">
+      <h3>Sample Prep Methods</h3>
+      <label class="textarea-block">
+        <textarea pInputTextarea formControlName="samplePrep" rows="3" maxlength="500"></textarea>
+        <div class="body-edit-help-text">Maximum Characters Allowed: 500</div>
+      </label>
+    </section>
+
+    @if (isCurrentVersion) {
+    <section class="body-edit-card">
+      <h3>Technology Platforms / Detection Methods</h3>
+      <div class="radio-line compact-radio-line">
+        <span class="field-label">Is this a Luminex Platform?</span>
+        <label><input type="radio" formControlName="luminexPlatform" [value]="true"> Yes</label>
+        <label><input type="radio" formControlName="luminexPlatform" [value]="false"> No</label>
+      </div>
+      <label class="textarea-block">
+        <span class="field-label">Platform Details</span>
+        <textarea pInputTextarea formControlName="techPlatform" rows="3" maxlength="500"></textarea>
+        <div class="body-edit-help-text">Maximum Characters Allowed: 500</div>
+      </label>
+    </section>
+    }
+
+    <section class="body-edit-card">
+      <h3>Interpretations, Reference Ranges, Algorithms</h3>
+      <label class="textarea-block">
+        <textarea pInputTextarea formControlName="interpretations" rows="3"></textarea>
+        <div class="body-edit-help-text">Maximum Characters Allowed: 500</div>
+      </label>
+    </section>
+
+    @if (isCurrentVersion) {
+    <section class="body-edit-card">
+      <h3>Is this test planned or potentially a...</h3>
+      <div class="checkbox-grid planned-use-grid">
+        @for (item of plannedUseOptions; track item.controlName) {
+        <label class="checkbox-line">
+          <p-checkbox [formControlName]="item.controlName" [binary]="true"></p-checkbox>
+          <span>{{ item.label }}</span>
+        </label>
+        }
+      </div>
+    </section>
+    }
+
+    <section class="body-edit-card">
+      <h3>Questions</h3>
+      <div class="question-edit-table">
+        @for (row of questionSectionRows; track row.controlName; let rowIndex = $index) {
+          @if (shouldIncludeQuestionRow(row)) {
+          <div class="question-edit-row" [class.question-edit-row-alt]="rowIndex % 2 === 0">
+            <div class="question-edit-label">{{ row.label }}</div>
+            <div class="question-edit-control">
+              @if (row.type === 'boolean') {
+              <div class="question-radio-group">
+                <label><input type="radio" [formControlName]="row.controlName" [value]="true" [disabled]="isQuestionRowDisabled(row)"> Yes</label>
+                <label><input type="radio" [formControlName]="row.controlName" [value]="false" [disabled]="isQuestionRowDisabled(row)"> No</label>
+              </div>
+              } @else if (row.type === 'choice') {
+              <div class="question-radio-group">
+                @for (option of row.options ?? []; track option.label) {
+                <label><input type="radio" [formControlName]="row.controlName" [value]="option.value" [disabled]="isQuestionRowDisabled(row)"> {{ option.label }}</label>
+                }
+              </div>
+              } @else if (row.type === 'text') {
+              <input pInputText [formControlName]="row.controlName" [maxlength]="row.maxLength ?? null" [disabled]="isQuestionRowDisabled(row)">
+              } @else {
+              <textarea pInputTextarea [formControlName]="row.controlName" [rows]="row.rows ?? 4" [maxlength]="row.maxLength ?? null" [disabled]="isQuestionRowDisabled(row)"></textarea>
+              }
+
+              @if (row.note) {
+              <div class="body-edit-help-text">{{ row.note }}</div>
+              }
+            </div>
+          </div>
+          }
+        }
+      </div>
+    </section>
+
+    @if (form.controls.pcrBasedTest.value) {
+    <section class="body-edit-card">
+      <h3>Roche Royalty Checklist</h3>
+      <div class="roche-edit-table" formArrayName="rocheRoyaltyChecklist">
+        @for (row of rocheRoyaltyChecklistArray.controls; track row; let rowIndex = $index) {
+          @if (isRocheCategoryStart(rowIndex)) {
+          <div class="roche-category-row">{{ row.value.category }}</div>
+          }
+          <div class="roche-edit-row" [formGroup]="$any(row)">
+            <div class="roche-edit-label">{{ row.value.label }}</div>
+            <div class="roche-edit-control">
+              @if (row.value.type === 'text') {
+              <input pInputText formControlName="textValue" maxlength="50">
+              } @else {
+              <div class="question-radio-group">
+                <label><input type="radio" formControlName="textValue" [value]="'true'"> Yes</label>
+                <label><input type="radio" formControlName="textValue" [value]="'false'"> No</label>
+              </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="form-row-grid roche-meta-row">
+        <div class="form-row-label">Apply Roche Royalty</div>
+        <div class="form-row-content">
+          <div class="question-radio-group">
+            <label><input type="radio" formControlName="applyRocheRoyalty" [value]="true"> Yes</label>
+            <label><input type="radio" formControlName="applyRocheRoyalty" [value]="false"> No</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row-grid roche-meta-row">
+        <div class="form-row-label">Roche Royalty Notes</div>
+        <div class="form-row-content">
+          <textarea pInputTextarea formControlName="rocheRoyaltyNotes" rows="3" maxlength="500"></textarea>
+          <div class="body-edit-help-text">Maximum Characters Allowed: 500</div>
+        </div>
+      </div>
+    </section>
+    }
+
+    <section class="body-edit-card">
+      <h3>Design Plans</h3>
+      <div class="design-plan-grid">
+        @for (item of designPlanFields; track item.code; let i = $index) {
+        <label class="design-plan-row">
+          <span class="field-label">{{ i + 1 }}. {{ resolvePromptLabel(item.code, item.fallbackLabel) }}</span>
+          <textarea pInputTextarea [formControlName]="item.controlName" rows="3"></textarea>
+        </label>
+        }
+      </div>
+    </section>
+
+    <section class="body-edit-actions bottom-actions">
+      <p-button type="button" label="Cancel" severity="contrast" (onClick)="cancel()"></p-button>
+      <p-button type="button" label="Save" severity="success" [disabled]="form.invalid || saving" (onClick)="submit()"></p-button>
+    </section>
+  </form>
+  }
+</div>

@@ -557,20 +557,6 @@ public class RequestRecord extends UpdatableRecordImpl<RequestRecord> {
     }
 
     /**
-     * Setter for <code>dbo.Request.prcBasedTest2</code>.
-     */
-    public void setPrcbasedtest2(String value) {
-        set(35, value);
-    }
-
-    /**
-     * Getter for <code>dbo.Request.prcBasedTest2</code>.
-     */
-    public String getPrcbasedtest2() {
-        return (String) get(35);
-    }
-
-    /**
      * Setter for <code>dbo.Request.listITReq</code>.
      */
     public void setListitreq(Boolean value) {
@@ -1167,7 +1153,7 @@ public class RequestRecord extends UpdatableRecordImpl<RequestRecord> {
     /**
      * Create a detached, initialised RequestRecord
      */
-    public RequestRecord(Object id, Long pcrid, Long specialrequestid, Long regulatoryid, Long assayid, String updtUser, Object updtTime, String testcode, Boolean modstoexistingtest, String moddesc, Object propgolivedt, Boolean sentoutsidemayo, Boolean offeredtoexclients, String techplatform, String proftestingplan, String diseaseclinapps, String sampleprep, Boolean luminexplatform, Boolean pcrbasedtest, String interpretations, Boolean screeningtest, Boolean reflextest, Boolean partofpanel, Boolean notapplicable, Boolean validationip, Boolean prelimformsubmitted, Boolean specialrturequest, Boolean mlpabasedtest, Object regulatoryduedt, Boolean rtuupdate, Boolean regulatoryclassification, Boolean prioritization, String prioritizationdesc, Boolean applyrocheroyalty, String rocheroyaltynotes, String prcbasedtest2, Boolean listitreq, Boolean sharedidtest, String reportingname, String testid, String publishedname, String secondtestid, String originallocation, String otherlocation, Boolean testmodifications, String modifications, Boolean referencelab, String referencelabdes, Boolean dlmp, String annualvolume, Boolean nppaaml, String fdaapproved, Boolean fdainstruction, String instructionmodification, Boolean paneltest, String paneltestdetails, String currentreportingname, String currenttestid, String currentpublishedname, String currentsecondtestid, String additionalchanges, Boolean labdevtest, String pretrackingnumber, Boolean inventiondisclosure, Long platformsid, String reagentsavailability, String reagentinalreadyimplementedtest, String reagentslist, String reagentsdesc, String existingrtunbr, String fdaapprovedkitinsert, String termandabbrev, String specimentype, String systemplatform, String protocols, String reagentssupplies, String instrumentssoftware) {
+    public RequestRecord(Object id, Long pcrid, Long specialrequestid, Long regulatoryid, Long assayid, String updtUser, Object updtTime, String testcode, Boolean modstoexistingtest, String moddesc, Object propgolivedt, Boolean sentoutsidemayo, Boolean offeredtoexclients, String techplatform, String proftestingplan, String diseaseclinapps, String sampleprep, Boolean luminexplatform, Boolean pcrbasedtest, String interpretations, Boolean screeningtest, Boolean reflextest, Boolean partofpanel, Boolean notapplicable, Boolean validationip, Boolean prelimformsubmitted, Boolean specialrturequest, Boolean mlpabasedtest, Object regulatoryduedt, Boolean rtuupdate, Boolean regulatoryclassification, Boolean prioritization, String prioritizationdesc, Boolean applyrocheroyalty, String rocheroyaltynotes, Boolean listitreq, Boolean sharedidtest, String reportingname, String testid, String publishedname, String secondtestid, String originallocation, String otherlocation, Boolean testmodifications, String modifications, Boolean referencelab, String referencelabdes, Boolean dlmp, String annualvolume, Boolean nppaaml, String fdaapproved, Boolean fdainstruction, String instructionmodification, Boolean paneltest, String paneltestdetails, String currentreportingname, String currenttestid, String currentpublishedname, String currentsecondtestid, String additionalchanges, Boolean labdevtest, String pretrackingnumber, Boolean inventiondisclosure, Long platformsid, String reagentsavailability, String reagentinalreadyimplementedtest, String reagentslist, String reagentsdesc, String existingrtunbr, String fdaapprovedkitinsert, String termandabbrev, String specimentype, String systemplatform, String protocols, String reagentssupplies, String instrumentssoftware) {
         super(Request.REQUEST);
 
         setId(id);
@@ -1205,7 +1191,6 @@ public class RequestRecord extends UpdatableRecordImpl<RequestRecord> {
         setPrioritizationdesc(prioritizationdesc);
         setApplyrocheroyalty(applyrocheroyalty);
         setRocheroyaltynotes(rocheroyaltynotes);
-        setPrcbasedtest2(prcbasedtest2);
         setListitreq(listitreq);
         setSharedidtest(sharedidtest);
         setReportingname(reportingname);

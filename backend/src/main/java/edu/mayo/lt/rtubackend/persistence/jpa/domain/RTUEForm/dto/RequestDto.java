@@ -67,7 +67,6 @@ public class RequestDto implements Serializable {
     @NotNull
     Boolean applyRocheRoyalty;
     String rocheRoyaltyNotes;
-    Character prcBasedTest2;
     @NotNull
     Boolean listITReq;
     @NotNull
@@ -242,7 +241,6 @@ public class RequestDto implements Serializable {
             entity.getPrioritizationDesc(),
             entity.getApplyRocheRoyalty(),
             entity.getRocheRoyaltyNotes(),
-            entity.getPrcBasedTest2(),
             entity.getListITReq(),
             entity.getSharedIDTest(),
             entity.getReportingName(),
@@ -320,7 +318,6 @@ public class RequestDto implements Serializable {
         entity.setPrioritizationDesc(dto.getPrioritizationDesc());
         entity.setApplyRocheRoyalty(dto.getApplyRocheRoyalty());
         entity.setRocheRoyaltyNotes(dto.getRocheRoyaltyNotes());
-        entity.setPrcBasedTest2(dto.getPrcBasedTest2());
         entity.setListITReq(dto.getListITReq());
         entity.setSharedIDTest(dto.getSharedIDTest());
         entity.setReportingName(dto.getReportingName());

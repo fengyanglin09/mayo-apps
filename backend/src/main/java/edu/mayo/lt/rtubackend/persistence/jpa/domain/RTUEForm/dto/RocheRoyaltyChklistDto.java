@@ -28,7 +28,7 @@ public class RocheRoyaltyChklistDto implements Serializable {
 
         rocheRoyaltyChklist.setUpdtUser(rocheRoyaltyChklistOrig.getUpdtUser());
         rocheRoyaltyChklist.setTextValue(rocheRoyaltyChklistOrig.getValue());
-        rocheRoyaltyChklist.setRocheRoyaltyDefid(rocheRoyaltyChklistOrig.getRocheRoyaltyDef());
+        rocheRoyaltyChklist.setRocheRoyaltyDef(rocheRoyaltyChklistOrig.getRocheRoyaltyDef());
 
         return rocheRoyaltyChklist;
     }

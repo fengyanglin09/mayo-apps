@@ -6,6 +6,7 @@ import {FormDetailBodySection} from './components/form-detail-body-section/form-
 import {FormDetailStatusChange} from './components/form-detail-status-change/form-detail-status-change';
 import {FormDetailResponseLetter} from './components/form-detail-response-letter/form-detail-response-letter';
 import {OriginalForm} from './components/original-form/original-form';
+import {FormDetailBodyEditSection} from './components/form-detail-body-edit-section/form-detail-body-edit-section';
 
 
 export const FORM_VIEWS_ROUTES: Routes = [
@@ -44,6 +45,18 @@ export const FORM_VIEWS_ROUTES: Routes = [
               {label: `form: ${p.type}`, link: ['forms', p.type]},
               {label: `form: ${p.trackId}`, link: ['forms', p.type, 'forms-detail', p.trackId]},
               {label: `header-section`, link: ['forms', p.type, 'forms-detail', p.trackId, 'header-section']},
+            ]
+          }
+        }
+      },
+      {
+        path: 'body-section/edit', component: FormDetailBodyEditSection,
+        data: {
+          breadcrumbs: (p: any) => {
+            return [
+              {label: `form: ${p.type}`, link: ['forms', p.type]},
+              {label: `form: ${p.trackId}`, link: ['forms', p.type, 'forms-detail', p.trackId]},
+              {label: `body-section-edit`, link: ['forms', p.type, 'forms-detail', p.trackId, 'body-section', 'edit']},
             ]
           }
         }

@@ -41,6 +41,28 @@ public class PlatformDto implements Serializable {
     Boolean none;
     Set<RequestDto> requests;
 
+    public static PlatformDto fromEntity(Platform entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        return new PlatformDto(
+                entity.getId(),
+                entity.getUpdtUser(),
+                entity.getUpdtTime(),
+                entity.getLuminex(),
+                entity.getNucleicAcids(),
+                entity.getClickIt(),
+                entity.getEnzymatic(),
+                entity.getBridged(),
+                entity.getTrackerSys(),
+                entity.getProlongGold(),
+                entity.getBioprdictive(),
+                entity.getNone(),
+                null
+        );
+    }
+
     public static Platform platformOrigToPlatform(PlatformsOrig platformsOrig){
         Platform platform = new Platform();
 

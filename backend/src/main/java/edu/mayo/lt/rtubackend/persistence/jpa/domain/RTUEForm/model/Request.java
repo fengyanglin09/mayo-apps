@@ -173,10 +173,6 @@ public class Request {
     @Column(name = "RocheRoyaltyNotes")
     private String rocheRoyaltyNotes;
 
-    @Column(name = "prcBasedTest2")
-    private Character prcBasedTest2;
-
-    
     @Column(name = "listITReq", nullable = false)
     private Boolean listITReq = false;
 

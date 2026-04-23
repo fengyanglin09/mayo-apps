@@ -14,6 +14,8 @@ import {
   RtuDetailPageStatusSectionDto
 } from './detailed-form-page-models/rtu-detail-page-status-section.dto';
 import {RequestOrigFormDto} from './detailed-form-page-models/request-orig-form-dto.model';
+import {RtuDetailPageBodySectionDto} from './detailed-form-page-models/rtu-detail-page-body-section.dto';
+import {RtuDetailPageBodyEditDto} from './detailed-form-page-models/rtu-detail-page-body-edit.dto';
 import {convertDateFields} from '../../../shared';
 import {HttpParams} from '@angular/common/http';
 import {PageResponse} from '../../../shared/models/pageResponse.model';
@@ -79,6 +81,18 @@ export class DetailedFormPageService {
 
   getOriginalFormByTrackingNumber(trackingNumber: string): Observable<RequestOrigFormDto> {
     return this.apiClient.get<RequestOrigFormDto>(`${this.baseUrl}/original-form/${trackingNumber}`);
+  }
+
+  getDetailedFormBodySectionInfo(formTrackingNumber: string): Observable<RtuDetailPageBodySectionDto> {
+    return this.apiClient.get<RtuDetailPageBodySectionDto>(`${this.baseUrl}/body-section/${formTrackingNumber}`);
+  }
+
+  getDetailedFormBodyEditInfo(formTrackingNumber: string): Observable<RtuDetailPageBodyEditDto> {
+    return this.apiClient.get<RtuDetailPageBodyEditDto>(`${this.baseUrl}/body-edit/${formTrackingNumber}`);
+  }
+
+  updateDetailedFormBodyEditInfo(dto: RtuDetailPageBodyEditDto, formTrackingNumber: string): Observable<RtuDetailPageBodyEditDto> {
+    return this.apiClient.put<RtuDetailPageBodyEditDto>(`${this.baseUrl}/body-edit/${formTrackingNumber}`, dto);
   }
 
   /** Get detailed form header section info by tracking number */

@@ -248,12 +248,7 @@ public class Request extends TableImpl<RequestRecord> {
      */
     public final TableField<RequestRecord, String> ROCHEROYALTYNOTES = createField(DSL.name("RocheRoyaltyNotes"), SQLDataType.VARCHAR(2147483647), this, "");
 
-    /**
-     * The column <code>dbo.Request.prcBasedTest2</code>.
-     */
-    public final TableField<RequestRecord, String> PRCBASEDTEST2 = createField(DSL.name("prcBasedTest2"), SQLDataType.CHAR(1), this, "");
-
-    /**
+     /**
      * The column <code>dbo.Request.listITReq</code>.
      */
     public final TableField<RequestRecord, Boolean> LISTITREQ = createField(DSL.name("listITReq"), SQLDataType.BIT.nullable(false), this, "");

@@ -30,7 +30,6 @@ export interface RequestDto {
   prioritizationDesc?: string;
   applyRocheRoyalty: boolean;
   rocheRoyaltyNotes?: string;
-  prcBasedTest2?: string;
   listITReq: boolean;
   sharedIDTest: boolean;
   reportingName?: string;

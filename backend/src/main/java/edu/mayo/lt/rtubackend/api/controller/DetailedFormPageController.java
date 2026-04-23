@@ -1,8 +1,11 @@
 package edu.mayo.lt.rtubackend.api.controller;
 
 import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageHeaderSectionDto;
+import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageBodyEditDto;
+import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageBodySectionDto;
 import edu.mayo.lt.rtubackend.api.dto.RtuDetailPagePhaseHistoryDto;
 import edu.mayo.lt.rtubackend.api.dto.RtuDetailPageStatusSectionDto;
+import edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageBodySectionService;
 import edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageHeaderSectionService;
 import edu.mayo.lt.rtubackend.api.service.detailedFormPage.DetailedFormPageStatusSectionService;
 import edu.mayo.lt.rtubackend.common.model.PageResponse;
@@ -37,6 +40,7 @@ public class DetailedFormPageController {
     private final CliaClassificationDefService cliaClassificationDefService;
     private final InstrumentClassificationDefService instrumentClassificationDefService;
     private final DetailedFormPageHeaderSectionService detailedFormPageService;
+    private final DetailedFormPageBodySectionService detailedFormPageBodySectionService;
     private final DetailedFormPageStatusSectionService detailedFormPageStatusSectionService;
     private final FormService formService;
     private final OriginalFormService originalFormService;
@@ -109,6 +113,28 @@ public class DetailedFormPageController {
         var dto = detailedFormPageStatusSectionService.getDetailedFormPageStatusSection(formTrackingNumber);
         if (dto == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/body-section/{formTrackingNumber}")
+    public ResponseEntity<RtuDetailPageBodySectionDto> getDetailedFormBodySection(@PathVariable String formTrackingNumber) {
+        RtuDetailPageBodySectionDto dto = detailedFormPageBodySectionService.getDetailedFormBodySection(formTrackingNumber);
+        return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/body-edit/{formTrackingNumber}")
+    public ResponseEntity<RtuDetailPageBodyEditDto> getDetailedFormBodyEdit(@PathVariable String formTrackingNumber) {
+        RtuDetailPageBodyEditDto dto = detailedFormPageBodySectionService.getDetailedFormBodyEdit(formTrackingNumber);
+        return ResponseEntity.ok(dto);
+    }
+
+    @PutMapping("/body-edit/{formTrackingNumber}")
+    public ResponseEntity<RtuDetailPageBodyEditDto> updateDetailedFormBodyEdit(
+            @RequestBody RtuDetailPageBodyEditDto dto,
+            @PathVariable String formTrackingNumber,
+            UserEntity user
+    ) {
+        RtuDetailPageBodyEditDto updated = detailedFormPageBodySectionService.updateDetailedFormBodyEdit(dto, formTrackingNumber, user);
+        return ResponseEntity.ok(updated);
     }
 
     @PutMapping("/status-section/{formTrackingNumber}")
