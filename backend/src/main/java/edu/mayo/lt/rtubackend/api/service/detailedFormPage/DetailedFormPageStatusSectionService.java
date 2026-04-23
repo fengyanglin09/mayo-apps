@@ -111,14 +111,18 @@ public class DetailedFormPageStatusSectionService {
 
         long phaseTotalCount = phaseRepository.countByStatus_Form_TrackingNumberIgnoreCase(trackingNumber);
 
-        List<RtuDetailPagePhaseHistoryDto> rtuDetailPagePhaseHistoryDtos = phaseRowByOffsetAndLimit.stream().map(phaseRow -> new RtuDetailPagePhaseHistoryDto(
-                phaseRow.id(),
-                phaseRow.statusId(),
-                phaseRow.phaseDefName(),
-                phaseRow.updtUserLanId(),
-                phaseRow.updtTime().toString(),
-                phaseRow.phaseDesc()
-        )).toList();
+        List<RtuDetailPagePhaseHistoryDto> rtuDetailPagePhaseHistoryDtos = phaseRowByOffsetAndLimit.stream()
+                .map(phaseRow ->
+                        RtuDetailPagePhaseHistoryDto.builder()
+                                .id(phaseRow.id())
+                                .statusId(phaseRow.statusId())
+                                .phaseName(phaseRow.phaseDefName())
+                                .updtUser(phaseRow.updtUserLanId())
+                                .updtTime(phaseRow.updtTime().toString())
+                                .phaseDesc(phaseRow.phaseDesc())
+                                .build()
+
+                ).toList();
 
         List<TimeLineResponse.TimelineEvent> timelineEvents = phaseRowByOffsetAndLimit.stream().map(phaseRow -> new TimeLineResponse.TimelineEvent(
                 phaseRow.id(),

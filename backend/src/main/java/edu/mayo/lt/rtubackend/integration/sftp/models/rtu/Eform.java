@@ -370,7 +370,7 @@ public class Eform {
 
         Eform eform = new Eform();
 
-        eform.setTrackingNumber(form.getSfMain().getSfInstructions().getTrackingNo());
+        eform.setTrackingNumber(form.getSfMain().getSfInstructions().getTrackingNumber().getTrackingNo());
         eform.setLANID4(form.getSfMain().getSfPatientLiaison().getSfSignature().getLANID());
 
         // Consultant 1
@@ -419,7 +419,8 @@ public class Eform {
         eform.setPropSubmissionDate(form.getSfMain().getSfTestInfo().getProposedDate());
         eform.setTestName(form.getSfMain().getSfTestInfo().getTestName());
         eform.setThirdPartyYes(form.getSfMain().getSfTestInfo().getSfThirdPartyRights().getYesNoThirdPartyRights());
-        eform.setAnalytes(form.getSfMain().getSfTestInfo().getAnalyte());
+
+//   todo     eform.setAnalytes(form.getSfMain().getSfTestInfo().getAnalyte());
         eform.setURLDetail("");
         eform.setURL("false");
         eform.setIntraClinicMail("false");
@@ -453,19 +454,19 @@ public class Eform {
 
         //Platforms
         eform.setLuminex(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getLuminex()));
-        eform.setNucleicAcids(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getNucleicAcids()));
+//  todo      eform.setNucleicAcids(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getNucleicAcids()));
         eform.setClickIt(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getClickIt()));
         eform.setEnzymatic(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getEnzymatic()));
         eform.setBridged(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getBridged()));
         eform.setTrackerSys(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getTrackerSys()));
         eform.setProlongGold(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getProlongGold()));
-        eform.setBioprdictive(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getBioprdictive()));
+//  todo      eform.setBioprdictive(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getBioprdictive()));
         eform.setNone(getBooleanFromInteger(form.getSfMain().getSfTestInfo().getSfPlatforms().getNone()));
 
         // RTU
         eform.setModifyExistTestYes(form.getSfMain().getSfTestInfo().getSfExistingTestMod().getYesNoList());
-        eform.setPCRbasedYes(form.getSfMain().getSfTestInfo().getSfPCRBasedTest().getYesNoPCRBasedTest());
-        eform.setDiseaseClinicUtilityApps(form.getSfMain().getSfTestInfo().getDiseases());
+//   todo     eform.setPCRbasedYes(form.getSfMain().getSfTestInfo().getSfPCRBasedTest().getYesNoPCRBasedTest());
+//   todo     eform.setDiseaseClinicUtilityApps(form.getSfMain().getSfTestInfo().getDiseases());
         eform.setSopPublicationYes(form.getSfMain().getSfTestInfo().getSfSOP().getYesNoSOP());
 
         // RTU New
@@ -481,27 +482,27 @@ public class Eform {
         eform.setTestReferenceLab(form.getSfMain().getSfTestInfo().getSfReferenceLab().getYesNoReferenceLab());
         eform.setReferenceLab(form.getSfMain().getSfTestInfo().getReferralLab());
         eform.setSentOutsideYes(form.getSfMain().getSfTestInfo().getSfReferenceLab().getYesNoReferenceLab());
-        eform.setDlmp(form.getSfMain().getSfTestInfo().getSfDLMP().getYesNoDLMP());
-        eform.setAnnualVolume(form.getSfMain().getSfTestInfo().getAnnualVolume());
-        eform.setNPPAML(form.getSfMain().getSfTestInfo().getSfNPPAML().getYesNoNPPAAML());
+//  todo      eform.setDlmp(form.getSfMain().getSfTestInfo().getSfDLMP().getYesNoDLMP());
+//  todo      eform.setAnnualVolume(form.getSfMain().getSfTestInfo().getAnnualVolume());
+//  todo      eform.setNPPAML(form.getSfMain().getSfTestInfo().getSfNPPAML().getYesNoNPPAAML());
         eform.setFDAApproved(form.getSfMain().getSfTestInfo().getSfFDAApproved().getFDAYesNo());
         eform.setInstructions(form.getSfMain().getSfTestInfo().getSfManufacturerInstructions().getInstructionYesNo());
         eform.setInstructionModifications(form.getSfMain().getSfTestInfo().getModification());
-        eform.setPanelTest(form.getSfMain().getSfTestInfo().getSfPanelTest().getYesNoNAPanelTest());
-        eform.setPanelTestDetails(form.getSfMain().getSfTestInfo().getSfPanelTest().getPanelTestTxt());
+//  todo      eform.setPanelTest(form.getSfMain().getSfTestInfo().getSfPanelTest().getYesNoNAPanelTest());
+//  todo      eform.setPanelTestDetails(form.getSfMain().getSfTestInfo().getSfPanelTest().getPanelTestTxt());
         eform.setCurrentReportingName(form.getSfMain().getSfTestInfo().getCurrentReportingName());
         eform.setCurrentTestID(form.getSfMain().getSfTestInfo().getCurrentTestID());
         eform.setCurrentPublishedName(form.getSfMain().getSfTestInfo().getCurrentPublishedName());
         eform.setCurrentSecondTestID(form.getSfMain().getSfTestInfo().getCurrentSecondTestID());
         eform.setExistingRtuNbr(form.getSfMain().getSfTestInfo().getRTUNo());
         eform.setAdditionalChanges(form.getSfMain().getSfTestInfo().getAdditionalChanges());
-        eform.setLabTest(form.getSfMain().getSfTestInfo().getSfLabTest().getYesNoLabTest());
+//  todo      eform.setLabTest(form.getSfMain().getSfTestInfo().getSfLabTest().getYesNoLabTest());
         eform.setKitInsert(form.getSfMain().getSfTestInfo().getSfKitInsert().getYesNoInsert());
 
-        eform.setReagentsAvailability(form.getSfMain().getSfTestInfo().getSfReagents().getYesNoReagents());
-        eform.setReagentsList(form.getSfMain().getSfTestInfo().getSfReagents().getListReagents());
-        eform.setReagentInAlreadyImplementedTest(form.getSfMain().getSfTestInfo().getSfReagentsSubQA().getYesNoReagents());
-        eform.setReagentsDesc(form.getSfMain().getSfTestInfo().getSfReagentsSubQA().getReagentsKits());
+//  todo      eform.setReagentsAvailability(form.getSfMain().getSfTestInfo().getSfReagents().getYesNoReagents());
+//  todo      eform.setReagentsList(form.getSfMain().getSfTestInfo().getSfReagents().getListReagents());
+//  todo      eform.setReagentInAlreadyImplementedTest(form.getSfMain().getSfTestInfo().getSfReagentsSubQA().getYesNoReagents());
+//  todo      eform.setReagentsDesc(form.getSfMain().getSfTestInfo().getSfReagentsSubQA().getReagentsKits());
         eform.setType(LIFE_CYCLE);
         eform.setVersion(LIFE_CYCLE_VERSION);
 
@@ -510,8 +511,8 @@ public class Eform {
         }
 
         // Roche Royalty
-        eform.setTCF1Yes(form.getSfMain().getSfTestInfo().getSfRocheRoyaltyChecklist().getYesNoDetected());
-        eform.setMRNAYes(form.getSfMain().getSfTestInfo().getSfRocheRoyaltyChecklist().getYesNoMeasured());
+//  todo      eform.setTCF1Yes(form.getSfMain().getSfTestInfo().getSfRocheRoyaltyChecklist().getYesNoDetected());
+//  todo      eform.setMRNAYes(form.getSfMain().getSfTestInfo().getSfRocheRoyaltyChecklist().getYesNoMeasured());
 
 
         return eform;

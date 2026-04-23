@@ -6,6 +6,7 @@ import edu.mayo.lt.rtubackend.integration.sftp.persistence.InboundFileService;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpFileProcessor;
 import edu.mayo.lt.rtubackend.integration.sftp.service.SftpOps;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.dsl.IntegrationFlow;
@@ -26,19 +27,27 @@ public class SftpIntegrationFlowConfig {
     public IntegrationFlow sftpInboundClaimProcessFlow(
             SftpProps props,
             SftpOps sftpOps,
-            MessageChannel sftpProcessingChannel,
+            @Qualifier("sftpProcessingChannel") MessageChannel sftpProcessingChannel,
+            @Qualifier("sftpErrorChannel") MessageChannel sftpErrorChannel,
             InboundFileService inboundFileService,
             SftpFileProcessor processor
     ) {
+
+        log.info("Creating IntegrationFlow bean: sftpInboundClaimProcessFlow; thread={}, classloader={}",
+                Thread.currentThread().getName(),
+                Thread.currentThread().getContextClassLoader());
+
+
         return IntegrationFlow
                 .fromSupplier(
                         () -> sftpOps.listFileNames(props.remote().inboundDir()),
                         c -> c
                                 .id("sftpInboundPoller")
                                 .autoStartup(props.poll().autoStartup())
-//                                .autoStartup(true)
                                 .poller(Pollers.fixedDelay(props.poll().fixedDelay() )
-                                .maxMessagesPerPoll(props.poll().maxFilesPerPoll())) // supplier returns a list; we will split it
+                                .maxMessagesPerPoll(props.poll().maxFilesPerPoll())
+//                                                .errorChannel(sftpErrorChannel)
+                                ) // supplier returns a list; we will split it
                 )
                 .split() // List<String> -> individual String messages
                 .filter(String.class, name -> {
@@ -46,6 +55,7 @@ public class SftpIntegrationFlowConfig {
                     String n = name.toLowerCase();
                     return n.endsWith(".xml") || n.endsWith(".csv");
                 })
+                .enrichHeaders(h -> h.errorChannel(sftpErrorChannel, true)) // any exception from here down goes to error channel
                 .channel(sftpProcessingChannel) // concurrency begins here
                 .handle(String.class, (fileName, headers) -> {
 
@@ -126,7 +136,7 @@ public class SftpIntegrationFlowConfig {
                         // ---- 7) Delete local temp file (always) ----
                         if (localFile.exists() && !localFile.delete()) {
                             // Prefer a logger; do not fail the flow because cleanup failed
-                            log.info("WARN: failed to delete local file: " + localFile.getAbsolutePath());
+                            log.info("WARN: failed to delete local file: {}", localFile.getAbsolutePath());
                         }
                     }
 

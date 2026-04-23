@@ -1,0 +1,75 @@
+
+
+spring:
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+      client:
+        registration:
+          entra:        # you can name it "azure" or "entra"
+            client-id: ${AZURE_CLIENT_ID}
+            client-secret: ${AZURE_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            #            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+              - offline_access  #this is what tells Azure AD to issue a refresh token.
+        #              - User.Read
+        #              - Group.Read.All
+        provider:
+          entra:
+            issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+
+
+
+  datasource:
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    url: jdbc:jtds:sqlserver://ROEFDN827Q/dlmp_rtu_dev;domain=MFAD;useNTLMv2=true
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false  #flip to true only for debugging purpose
+    properties:
+      hibernate:
+        format_sql: true
+
+
+app:
+  sftp:
+    host: dev.imftportal.mayo.edu
+    port: 22
+    username: ${CLEO_USER}
+    password: ${CLEO_PASS}   # or use privateKey below
+    # privateKey: classpath:/keys/id_rsa
+    # privateKeyPassphrase: ""
+    remote:
+      inboundDir: /Development/inbound
+      archiveDir: /Development/archive
+      errorDir: /Development/error
+      processingDir: /Development/processing
+    local:
+      workDir: ./sftpLocal/temp
+    poll:
+      fixedDelay: 1m   # ms
+      maxFilesPerPoll: 5
+      autoStartup: false  # set to false for tests, true for production
+    concurrency:
+      corePoolSize: 5
+      maxPoolSize: 10
+      queueCapacity: 200
+    pattern: "*.mxl"
+
+logging:
+  level:
+    ROOT: INFO
+    edu.mayo.lt: INFO
+    edu.mayo.lt.rtubackend.integration.sftp: INFO
+#    org.springframework.integration: DEBUG
+

@@ -154,10 +154,10 @@ public class DetailedFormPageController {
     @GetMapping("/status-section/phase-history")
     public ResponseEntity<TimeLineResponse<RtuDetailPagePhaseHistoryDto>> getDetailedFormPhaseHistory(
             @RequestParam String trackingNumber,
-            @RequestParam int page,
-            @RequestParam int size
+            @RequestParam int offset,
+            @RequestParam int limit
     ) {
-        TimeLineResponse<RtuDetailPagePhaseHistoryDto> detailedFormPagePhaseHistory = detailedFormPageStatusSectionService.getDetailedFormPagePhaseHistory(trackingNumber, page, size);
+        TimeLineResponse<RtuDetailPagePhaseHistoryDto> detailedFormPagePhaseHistory = detailedFormPageStatusSectionService.getDetailedFormPagePhaseHistory(trackingNumber, offset, limit);
         return ResponseEntity.ok(detailedFormPagePhaseHistory);
     }
 

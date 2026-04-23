@@ -33,7 +33,7 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
           }
 
           //2. Backend unreachable / stalled/ network error
-          if (err.status === 0) {
+          else if (err.status === 0) {
             // Optional: only redirect for non-auth endpoints
             if (!isAuthCheck && !redirecting) {
               redirecting = true;

@@ -560,574 +560,574 @@ public class RequestRecord extends UpdatableRecordImpl<RequestRecord> {
      * Setter for <code>dbo.Request.listITReq</code>.
      */
     public void setListitreq(Boolean value) {
-        set(36, value);
+        set(35, value);
     }
 
     /**
      * Getter for <code>dbo.Request.listITReq</code>.
      */
     public Boolean getListitreq() {
-        return (Boolean) get(36);
+        return (Boolean) get(35);
     }
 
     /**
      * Setter for <code>dbo.Request.sharedIDTest</code>.
      */
     public void setSharedidtest(Boolean value) {
-        set(37, value);
+        set(36, value);
     }
 
     /**
      * Getter for <code>dbo.Request.sharedIDTest</code>.
      */
     public Boolean getSharedidtest() {
-        return (Boolean) get(37);
+        return (Boolean) get(36);
     }
 
     /**
      * Setter for <code>dbo.Request.reportingName</code>.
      */
     public void setReportingname(String value) {
-        set(38, value);
+        set(37, value);
     }
 
     /**
      * Getter for <code>dbo.Request.reportingName</code>.
      */
     public String getReportingname() {
-        return (String) get(38);
+        return (String) get(37);
     }
 
     /**
      * Setter for <code>dbo.Request.testID</code>.
      */
     public void setTestid(String value) {
-        set(39, value);
+        set(38, value);
     }
 
     /**
      * Getter for <code>dbo.Request.testID</code>.
      */
     public String getTestid() {
-        return (String) get(39);
+        return (String) get(38);
     }
 
     /**
      * Setter for <code>dbo.Request.publishedName</code>.
      */
     public void setPublishedname(String value) {
-        set(40, value);
+        set(39, value);
     }
 
     /**
      * Getter for <code>dbo.Request.publishedName</code>.
      */
     public String getPublishedname() {
-        return (String) get(40);
+        return (String) get(39);
     }
 
     /**
      * Setter for <code>dbo.Request.secondTestID</code>.
      */
     public void setSecondtestid(String value) {
-        set(41, value);
+        set(40, value);
     }
 
     /**
      * Getter for <code>dbo.Request.secondTestID</code>.
      */
     public String getSecondtestid() {
-        return (String) get(41);
+        return (String) get(40);
     }
 
     /**
      * Setter for <code>dbo.Request.originalLocation</code>.
      */
     public void setOriginallocation(String value) {
-        set(42, value);
+        set(41, value);
     }
 
     /**
      * Getter for <code>dbo.Request.originalLocation</code>.
      */
     public String getOriginallocation() {
-        return (String) get(42);
+        return (String) get(41);
     }
 
     /**
      * Setter for <code>dbo.Request.otherLocation</code>.
      */
     public void setOtherlocation(String value) {
-        set(43, value);
+        set(42, value);
     }
 
     /**
      * Getter for <code>dbo.Request.otherLocation</code>.
      */
     public String getOtherlocation() {
-        return (String) get(43);
+        return (String) get(42);
     }
 
     /**
      * Setter for <code>dbo.Request.testModifications</code>.
      */
     public void setTestmodifications(Boolean value) {
-        set(44, value);
+        set(43, value);
     }
 
     /**
      * Getter for <code>dbo.Request.testModifications</code>.
      */
     public Boolean getTestmodifications() {
-        return (Boolean) get(44);
+        return (Boolean) get(43);
     }
 
     /**
      * Setter for <code>dbo.Request.modifications</code>.
      */
     public void setModifications(String value) {
-        set(45, value);
+        set(44, value);
     }
 
     /**
      * Getter for <code>dbo.Request.modifications</code>.
      */
     public String getModifications() {
-        return (String) get(45);
+        return (String) get(44);
     }
 
     /**
      * Setter for <code>dbo.Request.referenceLab</code>.
      */
     public void setReferencelab(Boolean value) {
-        set(46, value);
+        set(45, value);
     }
 
     /**
      * Getter for <code>dbo.Request.referenceLab</code>.
      */
     public Boolean getReferencelab() {
-        return (Boolean) get(46);
+        return (Boolean) get(45);
     }
 
     /**
      * Setter for <code>dbo.Request.referenceLabDes</code>.
      */
     public void setReferencelabdes(String value) {
-        set(47, value);
+        set(46, value);
     }
 
     /**
      * Getter for <code>dbo.Request.referenceLabDes</code>.
      */
     public String getReferencelabdes() {
-        return (String) get(47);
+        return (String) get(46);
     }
 
     /**
      * Setter for <code>dbo.Request.dlmp</code>.
      */
     public void setDlmp(Boolean value) {
-        set(48, value);
+        set(47, value);
     }
 
     /**
      * Getter for <code>dbo.Request.dlmp</code>.
      */
     public Boolean getDlmp() {
-        return (Boolean) get(48);
+        return (Boolean) get(47);
     }
 
     /**
      * Setter for <code>dbo.Request.annualVolume</code>.
      */
     public void setAnnualvolume(String value) {
-        set(49, value);
+        set(48, value);
     }
 
     /**
      * Getter for <code>dbo.Request.annualVolume</code>.
      */
     public String getAnnualvolume() {
-        return (String) get(49);
+        return (String) get(48);
     }
 
     /**
      * Setter for <code>dbo.Request.nppaaml</code>.
      */
     public void setNppaaml(Boolean value) {
-        set(50, value);
+        set(49, value);
     }
 
     /**
      * Getter for <code>dbo.Request.nppaaml</code>.
      */
     public Boolean getNppaaml() {
-        return (Boolean) get(50);
+        return (Boolean) get(49);
     }
 
     /**
      * Setter for <code>dbo.Request.fdaApproved</code>.
      */
     public void setFdaapproved(String value) {
-        set(51, value);
+        set(50, value);
     }
 
     /**
      * Getter for <code>dbo.Request.fdaApproved</code>.
      */
     public String getFdaapproved() {
-        return (String) get(51);
+        return (String) get(50);
     }
 
     /**
      * Setter for <code>dbo.Request.fdaInstruction</code>.
      */
     public void setFdainstruction(Boolean value) {
-        set(52, value);
+        set(51, value);
     }
 
     /**
      * Getter for <code>dbo.Request.fdaInstruction</code>.
      */
     public Boolean getFdainstruction() {
-        return (Boolean) get(52);
+        return (Boolean) get(51);
     }
 
     /**
      * Setter for <code>dbo.Request.instructionModification</code>.
      */
     public void setInstructionmodification(String value) {
-        set(53, value);
+        set(52, value);
     }
 
     /**
      * Getter for <code>dbo.Request.instructionModification</code>.
      */
     public String getInstructionmodification() {
-        return (String) get(53);
+        return (String) get(52);
     }
 
     /**
      * Setter for <code>dbo.Request.panelTest</code>.
      */
     public void setPaneltest(Boolean value) {
-        set(54, value);
+        set(53, value);
     }
 
     /**
      * Getter for <code>dbo.Request.panelTest</code>.
      */
     public Boolean getPaneltest() {
-        return (Boolean) get(54);
+        return (Boolean) get(53);
     }
 
     /**
      * Setter for <code>dbo.Request.panelTestDetails</code>.
      */
     public void setPaneltestdetails(String value) {
-        set(55, value);
+        set(54, value);
     }
 
     /**
      * Getter for <code>dbo.Request.panelTestDetails</code>.
      */
     public String getPaneltestdetails() {
-        return (String) get(55);
+        return (String) get(54);
     }
 
     /**
      * Setter for <code>dbo.Request.currentReportingName</code>.
      */
     public void setCurrentreportingname(String value) {
-        set(56, value);
+        set(55, value);
     }
 
     /**
      * Getter for <code>dbo.Request.currentReportingName</code>.
      */
     public String getCurrentreportingname() {
-        return (String) get(56);
+        return (String) get(55);
     }
 
     /**
      * Setter for <code>dbo.Request.currentTestID</code>.
      */
     public void setCurrenttestid(String value) {
-        set(57, value);
+        set(56, value);
     }
 
     /**
      * Getter for <code>dbo.Request.currentTestID</code>.
      */
     public String getCurrenttestid() {
-        return (String) get(57);
+        return (String) get(56);
     }
 
     /**
      * Setter for <code>dbo.Request.currentPublishedName</code>.
      */
     public void setCurrentpublishedname(String value) {
-        set(58, value);
+        set(57, value);
     }
 
     /**
      * Getter for <code>dbo.Request.currentPublishedName</code>.
      */
     public String getCurrentpublishedname() {
-        return (String) get(58);
+        return (String) get(57);
     }
 
     /**
      * Setter for <code>dbo.Request.currentSecondTestID</code>.
      */
     public void setCurrentsecondtestid(String value) {
-        set(59, value);
+        set(58, value);
     }
 
     /**
      * Getter for <code>dbo.Request.currentSecondTestID</code>.
      */
     public String getCurrentsecondtestid() {
-        return (String) get(59);
+        return (String) get(58);
     }
 
     /**
      * Setter for <code>dbo.Request.additionalChanges</code>.
      */
     public void setAdditionalchanges(String value) {
-        set(60, value);
+        set(59, value);
     }
 
     /**
      * Getter for <code>dbo.Request.additionalChanges</code>.
      */
     public String getAdditionalchanges() {
-        return (String) get(60);
+        return (String) get(59);
     }
 
     /**
      * Setter for <code>dbo.Request.labDevTest</code>.
      */
     public void setLabdevtest(Boolean value) {
-        set(61, value);
+        set(60, value);
     }
 
     /**
      * Getter for <code>dbo.Request.labDevTest</code>.
      */
     public Boolean getLabdevtest() {
-        return (Boolean) get(61);
+        return (Boolean) get(60);
     }
 
     /**
      * Setter for <code>dbo.Request.preTrackingNumber</code>.
      */
     public void setPretrackingnumber(String value) {
-        set(62, value);
+        set(61, value);
     }
 
     /**
      * Getter for <code>dbo.Request.preTrackingNumber</code>.
      */
     public String getPretrackingnumber() {
-        return (String) get(62);
+        return (String) get(61);
     }
 
     /**
      * Setter for <code>dbo.Request.inventionDisclosure</code>.
      */
     public void setInventiondisclosure(Boolean value) {
-        set(63, value);
+        set(62, value);
     }
 
     /**
      * Getter for <code>dbo.Request.inventionDisclosure</code>.
      */
     public Boolean getInventiondisclosure() {
-        return (Boolean) get(63);
+        return (Boolean) get(62);
     }
 
     /**
      * Setter for <code>dbo.Request.platformsId</code>.
      */
     public void setPlatformsid(Long value) {
-        set(64, value);
+        set(63, value);
     }
 
     /**
      * Getter for <code>dbo.Request.platformsId</code>.
      */
     public Long getPlatformsid() {
-        return (Long) get(64);
+        return (Long) get(63);
     }
 
     /**
      * Setter for <code>dbo.Request.reagentsAvailability</code>.
      */
     public void setReagentsavailability(String value) {
-        set(65, value);
+        set(64, value);
     }
 
     /**
      * Getter for <code>dbo.Request.reagentsAvailability</code>.
      */
     public String getReagentsavailability() {
-        return (String) get(65);
+        return (String) get(64);
     }
 
     /**
      * Setter for <code>dbo.Request.reagentInAlreadyImplementedTest</code>.
      */
     public void setReagentinalreadyimplementedtest(String value) {
-        set(66, value);
+        set(65, value);
     }
 
     /**
      * Getter for <code>dbo.Request.reagentInAlreadyImplementedTest</code>.
      */
     public String getReagentinalreadyimplementedtest() {
-        return (String) get(66);
+        return (String) get(65);
     }
 
     /**
      * Setter for <code>dbo.Request.reagentsList</code>.
      */
     public void setReagentslist(String value) {
-        set(67, value);
+        set(66, value);
     }
 
     /**
      * Getter for <code>dbo.Request.reagentsList</code>.
      */
     public String getReagentslist() {
-        return (String) get(67);
+        return (String) get(66);
     }
 
     /**
      * Setter for <code>dbo.Request.reagentsDesc</code>.
      */
     public void setReagentsdesc(String value) {
-        set(68, value);
+        set(67, value);
     }
 
     /**
      * Getter for <code>dbo.Request.reagentsDesc</code>.
      */
     public String getReagentsdesc() {
-        return (String) get(68);
+        return (String) get(67);
     }
 
     /**
      * Setter for <code>dbo.Request.existingRtuNbr</code>.
      */
     public void setExistingrtunbr(String value) {
-        set(69, value);
+        set(68, value);
     }
 
     /**
      * Getter for <code>dbo.Request.existingRtuNbr</code>.
      */
     public String getExistingrtunbr() {
-        return (String) get(69);
+        return (String) get(68);
     }
 
     /**
      * Setter for <code>dbo.Request.fdaApprovedKitInsert</code>.
      */
     public void setFdaapprovedkitinsert(String value) {
-        set(70, value);
+        set(69, value);
     }
 
     /**
      * Getter for <code>dbo.Request.fdaApprovedKitInsert</code>.
      */
     public String getFdaapprovedkitinsert() {
-        return (String) get(70);
+        return (String) get(69);
     }
 
     /**
      * Setter for <code>dbo.Request.termAndAbbrev</code>.
      */
     public void setTermandabbrev(String value) {
-        set(71, value);
+        set(70, value);
     }
 
     /**
      * Getter for <code>dbo.Request.termAndAbbrev</code>.
      */
     public String getTermandabbrev() {
-        return (String) get(71);
+        return (String) get(70);
     }
 
     /**
      * Setter for <code>dbo.Request.specimenType</code>.
      */
     public void setSpecimentype(String value) {
-        set(72, value);
+        set(71, value);
     }
 
     /**
      * Getter for <code>dbo.Request.specimenType</code>.
      */
     public String getSpecimentype() {
-        return (String) get(72);
+        return (String) get(71);
     }
 
     /**
      * Setter for <code>dbo.Request.systemPlatform</code>.
      */
     public void setSystemplatform(String value) {
-        set(73, value);
+        set(72, value);
     }
 
     /**
      * Getter for <code>dbo.Request.systemPlatform</code>.
      */
     public String getSystemplatform() {
-        return (String) get(73);
+        return (String) get(72);
     }
 
     /**
      * Setter for <code>dbo.Request.protocols</code>.
      */
     public void setProtocols(String value) {
-        set(74, value);
+        set(73, value);
     }
 
     /**
      * Getter for <code>dbo.Request.protocols</code>.
      */
     public String getProtocols() {
-        return (String) get(74);
+        return (String) get(73);
     }
 
     /**
      * Setter for <code>dbo.Request.reagentsSupplies</code>.
      */
     public void setReagentssupplies(String value) {
-        set(75, value);
+        set(74, value);
     }
 
     /**
      * Getter for <code>dbo.Request.reagentsSupplies</code>.
      */
     public String getReagentssupplies() {
-        return (String) get(75);
+        return (String) get(74);
     }
 
     /**
      * Setter for <code>dbo.Request.instrumentsSoftware</code>.
      */
     public void setInstrumentssoftware(String value) {
-        set(76, value);
+        set(75, value);
     }
 
     /**
      * Getter for <code>dbo.Request.instrumentsSoftware</code>.
      */
     public String getInstrumentssoftware() {
-        return (String) get(76);
+        return (String) get(75);
     }
 
     // -------------------------------------------------------------------------

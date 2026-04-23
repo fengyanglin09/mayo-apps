@@ -1,0 +1,368 @@
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="MCeform">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="sf_Main">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="sf_Instructions">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="versionCheck"/>
+                    <xs:element name="TrackingNumber">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="TrackingNo"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_ConsultantOne">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="LANID"/>
+                    <xs:element type="xs:string" name="Name"/>
+                    <xs:element type="xs:string" name="TodayDate"/>
+                    <xs:element name="sf_hidden">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="LANReturnCode"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="WorkPhone"/>
+                    <xs:element type="xs:string" name="Consultant1Email"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_SiteInfoConsultantOne">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="Site"/>
+                    <xs:element type="xs:string" name="OtherSite"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_DivLabConsultantOne">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="Division"/>
+                    <xs:element type="xs:string" name="Laboratory"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_ConsultantTwo">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="LANID"/>
+                    <xs:element type="xs:string" name="Name"/>
+                    <xs:element name="sf_hidden">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="LANReturnCode"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="WorkPhone"/>
+                    <xs:element type="xs:string" name="Consultant1Email"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_SiteInfoConsultantTwo">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="Site"/>
+                    <xs:element type="xs:string" name="OtherSite"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_DivLabConsultantTwo">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="Division"/>
+                    <xs:element type="xs:string" name="Laboratory"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_Submitter">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sf_hidden">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="LANReturnCode"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="SubmitterLANID"/>
+                    <xs:element type="xs:string" name="SubmitterName"/>
+                    <xs:element type="xs:string" name="SubmitterPhone"/>
+                    <xs:element type="xs:string" name="SubmitterEmail"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_AdditionalContact">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sf_hidden">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="LANReturnCode"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="ContactLANID"/>
+                    <xs:element type="xs:string" name="ContactName"/>
+                    <xs:element type="xs:string" name="ContactJobTitle"/>
+                    <xs:element type="xs:string" name="ContactPhone"/>
+                    <xs:element type="xs:string" name="ContactEmail"/>
+                    <xs:element type="xs:string" name="OtherTitle"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_TestInfo">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="TestName"/>
+                    <xs:element type="xs:string" name="TestNameTruncated"/>
+                    <xs:element type="xs:string" name="ProposedDate"/>
+                    <xs:element name="sf_SharedIDTest">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoList"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="ReportingName"/>
+                    <xs:element type="xs:string" name="TestID"/>
+                    <xs:element type="xs:string" name="PublishedName"/>
+                    <xs:element type="xs:string" name="SecondTestID"/>
+                    <xs:element type="xs:string" name="OriginalLocation"/>
+                    <xs:element type="xs:string" name="OtherLocation"/>
+                    <xs:element name="sf_ModifiedSharedIDTest">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoList"/>
+                          <xs:element type="xs:string" name="Modifications"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_ReferenceLab">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoReferenceLab"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="ReferralLab"/>
+                    <xs:element name="sf_FDAApproved">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="FDAYesNo"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_ManufacturerInstructions">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="InstructionYesNo"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="Modification"/>
+                    <xs:element name="sf_ExistingTestMod">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoList"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="CurrentReportingName"/>
+                    <xs:element type="xs:string" name="CurrentTestID"/>
+                    <xs:element type="xs:string" name="CurrentPublishedName"/>
+                    <xs:element type="xs:string" name="CurrentSecondTestID"/>
+                    <xs:element type="xs:string" name="RTUNo"/>
+                    <xs:element type="xs:string" name="AdditionalChanges"/>
+                    <xs:element name="sf_AssayType">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:byte" name="CGHArrayCheck"/>
+                          <xs:element type="xs:byte" name="CISHCheck"/>
+                          <xs:element type="xs:byte" name="CulturesCheck"/>
+                          <xs:element type="xs:byte" name="DNACheck"/>
+                          <xs:element type="xs:byte" name="ELISACheck"/>
+                          <xs:element type="xs:byte" name="EnzymaticCheck"/>
+                          <xs:element type="xs:byte" name="FISHCheck"/>
+                          <xs:element type="xs:byte" name="CytometryCheck"/>
+                          <xs:element type="xs:byte" name="GenotypingCheck"/>
+                          <xs:element type="xs:byte" name="HPLCCheck"/>
+                          <xs:element type="xs:byte" name="ImmunoassayCheck"/>
+                          <xs:element type="xs:byte" name="ImmunofluorescenceCheck"/>
+                          <xs:element type="xs:byte" name="MassSpectrometryCheck"/>
+                          <xs:element type="xs:byte" name="MLPACheck"/>
+                          <xs:element type="xs:byte" name="MultiplexCheck"/>
+                          <xs:element type="xs:byte" name="NextGenCheck"/>
+                          <xs:element type="xs:byte" name="PCRCheck"/>
+                          <xs:element type="xs:byte" name="OtherCheck"/>
+                          <xs:element type="xs:string" name="Other"/>
+                          <xs:element type="xs:byte" name="Counter"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_Platforms">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:byte" name="Luminex"/>
+                          <xs:element type="xs:byte" name="AlexaFluor"/>
+                          <xs:element type="xs:byte" name="ClickIt"/>
+                          <xs:element type="xs:byte" name="Enzymatic"/>
+                          <xs:element type="xs:byte" name="Bridged"/>
+                          <xs:element type="xs:byte" name="TrackerSys"/>
+                          <xs:element type="xs:byte" name="ProlongGold"/>
+                          <xs:element type="xs:byte" name="CellSignaling"/>
+                          <xs:element type="xs:byte" name="None"/>
+                          <xs:element type="xs:byte" name="Counter"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_InventionDisclosure">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoInventionDisclosure"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_ThirdPartyRights">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoThirdPartyRights"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_KitInsert">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoInsert"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="sf_SOP">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="YesNoSOP"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_DesignPlan">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="TermsAbbreviations"/>
+                    <xs:element type="xs:string" name="SpecimenTypes"/>
+                    <xs:element type="xs:string" name="SystemsPlatforms"/>
+                    <xs:element type="xs:string" name="Protocols"/>
+                    <xs:element type="xs:string" name="ReagentsSupplies"/>
+                    <xs:element type="xs:string" name="InstrumentsSoftware"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="MAYO_ATTACHMENTS__">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sf_AttachmentHeader">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="attachmentListId"/>
+                          <xs:element type="xs:string" name="allowChanges"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="AttachmentTable">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="Header"/>
+                          <xs:element name="Attachments" maxOccurs="unbounded" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element type="xs:string" name="Filename"/>
+                                <xs:element type="xs:string" name="FilenameBtn"/>
+                                <xs:element type="xs:string" name="DisplaySize"/>
+                                <xs:element type="xs:string" name="Date"/>
+                                <xs:element type="xs:string" name="RemoveBtn"/>
+                                <xs:element type="xs:string" name="TaskId"/>
+                                <xs:element type="xs:string" name="UserId"/>
+                                <xs:element type="xs:string" name="Size"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_PatientLiaison">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sf_Accepted">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="AcceptedNotAccepted"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element type="xs:string" name="Details"/>
+                    <xs:element name="sf_Signature">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="LANID"/>
+                          <xs:element type="xs:string" name="Name"/>
+                          <xs:element type="xs:string" name="SignatureFrame"/>
+                          <xs:element name="sf_Signed">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element type="xs:string" name="Signature"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element type="xs:string" name="sf_SignButton"/>
+                          <xs:element name="sf_Hidden">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element type="xs:string" name="SignedFlag"/>
+                                <xs:element type="xs:string" name="SignedDate"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sf_Footer">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="Processing"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element type="xs:string" name="Step"/>
+        <xs:element type="xs:string" name="AWS_ACTION"/>
+        <xs:element type="xs:string" name="AWS_PROCESSTYPE"/>
+        <xs:element type="xs:string" name="AWS_ASSIGNED_ID"/>
+        <xs:element type="xs:string" name="AWS_TASKID"/>
+        <xs:element type="xs:string" name="AWS_CHOICE"/>
+        <xs:element type="xs:string" name="AWS_MAILTO"/>
+        <xs:element type="xs:string" name="AWS_SUBMIT_TYPE"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

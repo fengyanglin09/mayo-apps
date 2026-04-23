@@ -374,4 +374,123 @@
         </rollback>
     </changeSet>
 
+
+    <changeSet id="20260421-1" author="m261943">
+        <addColumn tableName="Request" schemaName="dbo">
+            <column name="fdaApprovedKitInsert" type="varchar(1000)"/>
+            <column name="termAndAbbrev" type="varchar(1000)"/>
+            <column name="specimenType" type="varchar(1000)"/>
+            <column name="systemPlatform" type="varchar(1000)"/>
+            <column name="protocols" type="varchar(1000)"/>
+            <column name="reagentsSupplies" type="varchar(1000)"/>
+            <column name="instrumentsSoftware" type="varchar(1000)"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="fdaApprovedKitInsert"/>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="termAndAbbrev"/>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="specimenType"/>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="systemPlatform"/>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="protocols"/>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="reagentsSupplies"/>
+            <dropColumn tableName="Request" schemaName="dbo" columnName="instrumentsSoftware"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="20260421-2" author="m261943">
+        <createTable tableName="RTUQuestion" schemaName="dbo">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_rtuquestion"/>
+            </column>
+            <column name="code" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="section" type="varchar(100)"/>
+            <column name="questionOrder" type="int"/>
+            <column name="question" type="varchar(1000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quesType" type="varchar(1000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="typeContent" type="varchar(1000)"/>
+            <column name="updt_user" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updt_time" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="bit" defaultValue="1">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint tableName="RTUQuestion" schemaName="dbo" columnNames="code" constraintName="ux_rtuquestion_code"/>
+
+        <rollback>
+            <dropTable tableName="RTUQuestion" schemaName="dbo"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="20260421-3" author="m261943" runOnChange="true">
+        <insert tableName="RTUQuestion" schemaName="dbo">
+            <column name="code" value="TERM_AND_ABBREV"/>
+            <column name="question" value="Terms and Abbreviations - Please explain any special terms used and describe all abbreviations/acronyms used."/>
+            <column name="quesType" value="text"/>
+            <column name="updt_user" value="m261943"/>
+            <column name="updt_time" valueComputed="GETDATE()"/>
+            <column name="active" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="RTUQuestion" schemaName="dbo">
+            <column name="code" value="SPECIMEN_TYPE"/>
+            <column name="question" value="Specimen Type(s) - Please list all specimen types that will be used for the test."/>
+            <column name="quesType" value="text"/>
+            <column name="updt_user" value="m261943"/>
+            <column name="updt_time" valueComputed="GETDATE()"/>
+            <column name="active" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="RTUQuestion" schemaName="dbo">
+            <column name="code" value="SYSTEM_PLATFORM"/>
+            <column name="question" value="Systems/Platforms - Please describe all platforms that will be used."/>
+            <column name="quesType" value="text"/>
+            <column name="updt_user" value="m261943"/>
+            <column name="updt_time" valueComputed="GETDATE()"/>
+            <column name="active" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="RTUQuestion" schemaName="dbo">
+            <column name="code" value="PROTOCOLS"/>
+            <column name="question" value="Protocols - Please include protocols for all steps of the test."/>
+            <column name="quesType" value="text"/>
+            <column name="updt_user" value="m261943"/>
+            <column name="updt_time" valueComputed="GETDATE()"/>
+            <column name="active" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="RTUQuestion" schemaName="dbo">
+            <column name="code" value="REAGENTS_SUPPLIES"/>
+            <column name="question" value="Reagents/Supplies - Please list reagents and supplies, be sure to attach product inserts."/>
+            <column name="quesType" value="text"/>
+            <column name="updt_user" value="m261943"/>
+            <column name="updt_time" valueComputed="GETDATE()"/>
+            <column name="active" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="RTUQuestion" schemaName="dbo">
+            <column name="code" value="INSTRUMENTS_SOFTWARE"/>
+            <column name="question" value="Instruments/Software - Please list all instruments and software, including those used for data analysis."/>
+            <column name="quesType" value="text"/>
+            <column name="updt_user" value="m261943"/>
+            <column name="updt_time" valueComputed="GETDATE()"/>
+            <column name="active" valueNumeric="1"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="RTUQuestion" schemaName="dbo">
+                <where>code IN ('TERM_AND_ABBREV','SPECIMEN_TYPE','SYSTEM_PLATFORM','PROTOCOLS','REAGENTS_SUPPLIES','INSTRUMENTS_SOFTWARE')</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

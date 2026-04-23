@@ -1,10 +1,11 @@
 package edu.mayo.lt.rtubackend.exception;
 
-import edu.mayo.lt.rtubackend.integration.mail.EmailComposeService;
+
 import edu.mayo.lt.rtubackend.integration.mail.EmailSenderService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -17,8 +18,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import lombok.extern.slf4j.Slf4j;
-
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -29,6 +28,8 @@ import java.util.List;
 public class GlobalExceptionHandler {
 
     /**
+     * Note: this handler works only for REST requests from MVC - HTTP controller path
+     *
      * For Cloud Run / distributed tracing, you may already have a trace id from logging.
      * If you don't, this gracefully returns null.
      *
@@ -39,7 +40,7 @@ public class GlobalExceptionHandler {
      */
 
     private final EmailSenderService emailSenderService;
-    private final EmailComposeService emailComposeService;
+//    private final EmailComposeService emailComposeService;
 
     private String traceId() {
         // Use whatever your logging setup uses, e.g. "traceId" in MDC
@@ -127,13 +128,6 @@ public class GlobalExceptionHandler {
      * */
     @ExceptionHandler(SftpProcessingException.class)
     public ResponseEntity<ApiError> handleSftpProcessingException(SftpProcessingException ex, HttpServletRequest req) {
-
-        String subject = "SftpProcessingException occurred";
-        String body = this.emailComposeService.buildEmailBody(ex, req);
-
-        this.emailSenderService.sendExceptionAlertEmail(subject, body);
-
-
 
         ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Error processing SFTP file: " + ex.getMessage());
         HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;

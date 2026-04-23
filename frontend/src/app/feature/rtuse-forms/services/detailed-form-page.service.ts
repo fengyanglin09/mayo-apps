@@ -164,8 +164,8 @@ export class DetailedFormPageService {
   getDetailedFormPhaseHistory(trackingNumber: string, offset: number, limit: number): Observable<TimeLineResponse<RtuDetailPagePhaseHistoryDto>>{
     const params = new HttpParams()
       .set('trackingNumber', trackingNumber)
-      .set('page', offset.toString())
-      .set('size', limit.toString());
+      .set('offset', offset.toString())
+      .set('limit', limit.toString());
 
     return this.apiClient.get<TimeLineResponse<RtuDetailPagePhaseHistoryDto>>(
       `${this.baseUrl}/status-section/phase-history`, {params: params}

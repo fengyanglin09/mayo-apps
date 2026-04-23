@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MCeform>
+   <sf_Main>
+      <sf_Instructions>
+         <versionCheck>Ego ille</versionCheck>
+         <TrackingNumber>
+            <TrackingNo>Si manu vacuas</TrackingNo>
+         </TrackingNumber>
+      </sf_Instructions>
+      <sf_ConsultantOne>
+         <LANID>Apros tres et quidem</LANID>
+         <Name>Mirum est</Name>
+         <TodayDate>June 6, 2004</TodayDate>
+         <sf_hidden>
+            <LANReturnCode>Licebit auctore</LANReturnCode>
+         </sf_hidden>
+         <WorkPhone>Proinde</WorkPhone>
+         <Consultant1Email>Am undique</Consultant1Email>
+      </sf_ConsultantOne>
+      <sf_SiteInfoConsultantOne>
+         <Site>Florida</Site>
+         <OtherSite>Ad retia sedebam</OtherSite>
+      </sf_SiteInfoConsultantOne>
+      <sf_DivLabConsultantOne>
+         <Division>Clinical Core Laboratory Services</Division>
+         <Laboratory/>
+      </sf_DivLabConsultantOne>
+      <sf_ConsultantTwo>
+         <LANID>Vale</LANID>
+         <Name>Ego ille</Name>
+         <sf_hidden>
+            <LANReturnCode>Si manu vacuas</LANReturnCode>
+         </sf_hidden>
+         <WorkPhone>Apros tres et quidem</WorkPhone>
+         <Consultant1Email>Mirum est</Consultant1Email>
+      </sf_ConsultantTwo>
+      <sf_SiteInfoConsultantTwo>
+         <Site>Other</Site>
+         <OtherSite>Licebit auctore</OtherSite>
+      </sf_SiteInfoConsultantTwo>
+      <sf_DivLabConsultantTwo>
+         <Division>Experimental Pathology</Division>
+         <Laboratory/>
+      </sf_DivLabConsultantTwo>
+      <sf_Submitter>
+         <sf_hidden>
+            <LANReturnCode>Proinde</LANReturnCode>
+         </sf_hidden>
+         <SubmitterLANID>Am undique</SubmitterLANID>
+         <SubmitterName>Ad retia sedebam</SubmitterName>
+         <SubmitterPhone>Vale</SubmitterPhone>
+         <SubmitterEmail>Ego ille</SubmitterEmail>
+      </sf_Submitter>
+      <sf_AdditionalContact>
+         <sf_hidden>
+            <LANReturnCode>Si manu vacuas</LANReturnCode>
+         </sf_hidden>
+         <ContactLANID>Apros tres et quidem</ContactLANID>
+         <ContactName>Mirum est</ContactName>
+         <ContactJobTitle>Other</ContactJobTitle>
+         <ContactPhone>Licebit auctore</ContactPhone>
+         <ContactEmail>Proinde</ContactEmail>
+         <OtherTitle>Am undique</OtherTitle>
+      </sf_AdditionalContact>
+      <sf_TestInfo>
+         <TestName>Mirum est ut animus agitatione motuque corporis excitetut.</TestName>
+         <TestNameTruncated>Ad retia sedebam: erat in proximo non venabulum aut lancea, sed stilus et pugilares:</TestNameTruncated>
+         <ProposedDate>06/06/2004</ProposedDate>
+         <sf_SharedIDTest>
+            <YesNoList>No</YesNoList>
+         </sf_SharedIDTest>
+         <ReportingName>Ad retia sedebam</ReportingName>
+         <TestID>Vale</TestID>
+         <PublishedName>Ego ille</PublishedName>
+         <SecondTestID>Si manu vacuas</SecondTestID>
+         <OriginalLocation>Florida</OriginalLocation>
+         <OtherLocation>Apros tres et quidem</OtherLocation>
+         <sf_ModifiedSharedIDTest>
+            <YesNoList>Yes</YesNoList>
+            <Modifications>meditabar aliquid enotabamque, ut, si manus vacuas, plenas tamen ceras reportarem.</Modifications>
+         </sf_ModifiedSharedIDTest>
+         <sf_ReferenceLab>
+            <YesNoReferenceLab>No</YesNoReferenceLab>
+         </sf_ReferenceLab>
+         <ReferralLab>Iam undique silvae et solitudo ipsumque illud silentium quod venationi datur magna cogitationis incitamenta sunt.</ReferralLab>
+         <sf_FDAApproved>
+            <FDAYesNo>Unknown</FDAYesNo>
+         </sf_FDAApproved>
+         <sf_ManufacturerInstructions>
+            <InstructionYesNo>No</InstructionYesNo>
+         </sf_ManufacturerInstructions>
+         <Modification>Proinde cum venabere, licebit, auctore me, ut panarium et lagunculam sic etiam pugillares feras.</Modification>
+         <sf_ExistingTestMod>
+            <YesNoList>Yes</YesNoList>
+         </sf_ExistingTestMod>
+         <CurrentReportingName>Mirum est</CurrentReportingName>
+         <CurrentTestID>Licebit auctore</CurrentTestID>
+         <CurrentPublishedName>Proinde</CurrentPublishedName>
+         <CurrentSecondTestID>Am undique</CurrentSecondTestID>
+         <RTUNo>Ad retia sedebam</RTUNo>
+         <AdditionalChanges>Experieris non Dianam magis montibus quam Minervam inerare.</AdditionalChanges>
+         <sf_AssayType>
+            <CGHArrayCheck>0</CGHArrayCheck>
+            <CISHCheck>0</CISHCheck>
+            <CulturesCheck>0</CulturesCheck>
+            <DNACheck>0</DNACheck>
+            <ELISACheck>0</ELISACheck>
+            <EnzymaticCheck>0</EnzymaticCheck>
+            <FISHCheck>0</FISHCheck>
+            <CytometryCheck>0</CytometryCheck>
+            <GenotypingCheck>0</GenotypingCheck>
+            <HPLCCheck>0</HPLCCheck>
+            <ImmunoassayCheck>0</ImmunoassayCheck>
+            <ImmunofluorescenceCheck>0</ImmunofluorescenceCheck>
+            <MassSpectrometryCheck>0</MassSpectrometryCheck>
+            <MLPACheck>0</MLPACheck>
+            <MultiplexCheck>0</MultiplexCheck>
+            <NextGenCheck>0</NextGenCheck>
+            <PCRCheck>0</PCRCheck>
+            <OtherCheck>0</OtherCheck>
+            <Other>Vale</Other>
+            <Counter>0</Counter>
+         </sf_AssayType>
+         <sf_Platforms>
+            <Luminex>0</Luminex>
+            <AlexaFluor>0</AlexaFluor>
+            <ClickIt>0</ClickIt>
+            <Enzymatic>0</Enzymatic>
+            <Bridged>0</Bridged>
+            <TrackerSys>0</TrackerSys>
+            <ProlongGold>0</ProlongGold>
+            <CellSignaling>0</CellSignaling>
+            <None>0</None>
+            <Counter>0</Counter>
+         </sf_Platforms>
+         <sf_InventionDisclosure>
+            <YesNoInventionDisclosure>No</YesNoInventionDisclosure>
+         </sf_InventionDisclosure>
+         <sf_ThirdPartyRights>
+            <YesNoThirdPartyRights>Yes</YesNoThirdPartyRights>
+         </sf_ThirdPartyRights>
+         <sf_KitInsert>
+            <YesNoInsert>No</YesNoInsert>
+         </sf_KitInsert>
+         <sf_SOP>
+            <YesNoSOP>Yes</YesNoSOP>
+         </sf_SOP>
+      </sf_TestInfo>
+      <sf_DesignPlan>
+         <TermsAbbreviations>Mirum est ut animus agitatione motuque corporis excitetut.</TermsAbbreviations>
+         <SpecimenTypes>Ad retia sedebam: erat in proximo non venabulum aut lancea, sed stilus et pugilares:</SpecimenTypes>
+         <SystemsPlatforms>meditabar aliquid enotabamque, ut, si manus vacuas, plenas tamen ceras reportarem.</SystemsPlatforms>
+         <Protocols>Iam undique silvae et solitudo ipsumque illud silentium quod venationi datur magna cogitationis incitamenta sunt.</Protocols>
+         <ReagentsSupplies>Proinde cum venabere, licebit, auctore me, ut panarium et lagunculam sic etiam pugillares feras.</ReagentsSupplies>
+         <InstrumentsSoftware>Experieris non Dianam magis montibus quam Minervam inerare.</InstrumentsSoftware>
+      </sf_DesignPlan>
+      <MAYO_ATTACHMENTS__>
+         <sf_AttachmentHeader>
+            <attachmentListId>Ego ille</attachmentListId>
+            <allowChanges>false</allowChanges>
+         </sf_AttachmentHeader>
+         <AttachmentTable>
+            <Header/>
+            <Attachments>
+               <Filename>Mirum est ut animus agitatione motuque corporis excitetut.</Filename>
+               <FilenameBtn/>
+               <DisplaySize>Apros tres et quidem</DisplaySize>
+               <Date>Mirum est</Date>
+               <RemoveBtn/>
+               <TaskId>Licebit auctore</TaskId>
+               <UserId>Proinde</UserId>
+               <Size>Am undique</Size>
+            </Attachments>
+            <Attachments>
+               <Filename>Ad retia sedebam: erat in proximo non venabulum aut lancea, sed stilus et pugilares:</Filename>
+               <FilenameBtn/>
+               <DisplaySize>Ad retia sedebam</DisplaySize>
+               <Date>Vale</Date>
+               <RemoveBtn/>
+               <TaskId>Ego ille</TaskId>
+               <UserId>Si manu vacuas</UserId>
+               <Size>Apros tres et quidem</Size>
+            </Attachments>
+            <Attachments>
+               <Filename>meditabar aliquid enotabamque, ut, si manus vacuas, plenas tamen ceras reportarem.</Filename>
+               <FilenameBtn/>
+               <DisplaySize>Mirum est</DisplaySize>
+               <Date>Licebit auctore</Date>
+               <RemoveBtn/>
+               <TaskId>Proinde</TaskId>
+               <UserId>Am undique</UserId>
+               <Size>Ad retia sedebam</Size>
+            </Attachments>
+         </AttachmentTable>
+      </MAYO_ATTACHMENTS__>
+      <sf_PatientLiaison>
+         <sf_Accepted>
+            <AcceptedNotAccepted>Not Accepted</AcceptedNotAccepted>
+         </sf_Accepted>
+         <Details>Iam undique silvae et solitudo ipsumque illud silentium quod venationi datur magna cogitationis incitamenta sunt.</Details>
+         <sf_Signature>
+            <LANID>Vale</LANID>
+            <Name>Ego ille</Name>
+            <SignatureFrame>Si manu vacuas</SignatureFrame>
+            <sf_Signed>
+               <Signature>Apros tres et quidem</Signature>
+            </sf_Signed>
+            <sf_SignButton/>
+            <sf_Hidden>
+               <SignedFlag>open</SignedFlag>
+               <SignedDate>Licebit auctore</SignedDate>
+            </sf_Hidden>
+         </sf_Signature>
+      </sf_PatientLiaison>
+      <sf_Footer>
+         <Processing/>
+      </sf_Footer>
+   </sf_Main>
+   <Step>Step1</Step>
+   <AWS_ACTION/>
+   <AWS_PROCESSTYPE>Proinde</AWS_PROCESSTYPE>
+   <AWS_ASSIGNED_ID>Am undique</AWS_ASSIGNED_ID>
+   <AWS_TASKID>Ad retia sedebam</AWS_TASKID>
+   <AWS_CHOICE>Vale</AWS_CHOICE>
+   <AWS_MAILTO>Ego ille</AWS_MAILTO>
+   <AWS_SUBMIT_TYPE>XDP</AWS_SUBMIT_TYPE>
+</MCeform>
