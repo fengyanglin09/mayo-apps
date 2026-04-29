@@ -9,6 +9,7 @@ import {DialogRouteRefreshService} from '../../services/dialog-route-refresh-ser
   imports: [],
   templateUrl: './dialog-route.html',
   styleUrl: './dialog-route.css',
+  standalone: true
 })
 export class DialogRoute implements OnInit, OnDestroy {
 

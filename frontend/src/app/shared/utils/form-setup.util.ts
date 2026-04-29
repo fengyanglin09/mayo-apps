@@ -148,7 +148,7 @@ export function addArrayItem(form: FormGroup, field: ReactiveFormFieldConfig, fb
 export function removeArrayItem(form: FormGroup, arrayName: string, index: number): boolean {
   const arr = getFormArray(form, arrayName);
   if (!arr) return false;
-  if (index <= 0 || index >= arr.length) return false;
+  if (index < 0 || index >= arr.length) return false;
   arr.removeAt(index);
   return true;
 }

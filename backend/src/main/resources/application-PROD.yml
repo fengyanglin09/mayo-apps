@@ -29,8 +29,8 @@ spring:
 
 
   datasource:
-    username: ${LANID_PROD}
-    password: ${LANPW_PROD}
+    username: ${DB_USER_PROD}
+    password: ${DB_PASS_PROD}
     url: jdbc:jtds:sqlserver://ROEFDN927Q/dlmp_rtu_int;domain=MFAD;useNTLMv2=true
 
   jpa:
@@ -44,7 +44,7 @@ spring:
 
 app:
   sftp:
-    host: test.imftportal.mayo.edu
+    host: imftportal.mayo.edu
     port: 22
     username: ${CLEO_USER_PROD}
     password: ${CLEO_PASS_PROD}   # or use privateKey below
