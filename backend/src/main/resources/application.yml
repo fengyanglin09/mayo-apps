@@ -7,7 +7,7 @@ app:
 
   mail-info:
     from: ${MAIL_FROM:no-reply@mayo.edu}
-    alert-to: ${MAIL_ALERT_TO:lin.pengpeng@mayo.edu,saliba.stephen@mayo.edu}
+    alert-to: ${MAIL_ALERT_TO:DLCADEMPIRICALS@mayo.edu}
 
 logging:
   # Set a safe, moderate global level. Change to WARN if you prefer less verbosity.
